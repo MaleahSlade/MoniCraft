@@ -1,4 +1,4 @@
-//Home of the GitHub OAuth 
+// Home of the GitHub OAuth strategy
 import passport from 'passport';
 import { Strategy as GitHubStrategy } from 'passport-github2';
 import User from '../models/User.js';
@@ -15,7 +15,7 @@ passport.use(
     async (accessToken, refreshToken, profile, done) => {
       try {
         const githubId = profile.id;
-        // Private emails come back empty, so fall back to GitHub's noreply address
+        // Private emails may come back empty, so fall back to a noreply address
         const email = (
           profile.emails?.[0]?.value || `${profile.username}@users.noreply.github.com`
         ).toLowerCase();
@@ -24,12 +24,11 @@ passport.use(
         let user = await User.findOne({ githubId });
         if (user) return done(null, user);
 
-        // 2. Same email already registered locally? Link the accounts.
-        user = await User.findOne({ email });
-        if (user) {
-          user.githubId = githubId;
-          await user.save();
-          return done(null, user);
+        // 2. Email already registered? Don't link automatically
+        if (await User.exists({ email })) {
+          return done(null, false, {
+            message: 'Email already registered. Log in with your password.',
+          });
         }
 
         // 3. Brand new user: create them (no password needed)
@@ -43,5 +42,17 @@ passport.use(
     }
   )
 );
+
+// Store only the user's ID in the session
+passport.serializeUser((user, done) => done(null, user.id));
+
+// On later requests, load the user from that ID
+passport.deserializeUser(async (id, done) => {
+  try {
+    done(null, await User.findById(id));
+  } catch (err) {
+    done(err);
+  }
+});
 
 export default passport;

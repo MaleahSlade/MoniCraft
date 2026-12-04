@@ -6,6 +6,7 @@ const userSchema = new mongoose.Schema(
     username: { type: String, required: true, unique: true, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     // Required for email sign-ups; GitHub users can add it after logging in
+    //Designates users on the site 
    classification: {
     type: String,
     enum: ['Reviewer', 'Site Owner'],

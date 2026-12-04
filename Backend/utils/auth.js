@@ -1,3 +1,4 @@
+import User from '../models/User.js';
 import jwt from 'jsonwebtoken';
 
 // Sign a token for a user (used by local login AND the GitHub callback)
@@ -21,5 +22,18 @@ export const authMiddleware = (req, res, next) => {
     next();
   } catch (err) {
     return res.status(401).json({ message: 'Invalid or expired token.' });
+  }
+};
+
+// AUTHORIZATION: Site Owner only. Use after authMiddleware
+export const requireOwner = async (req, res, next) => {
+  try {
+    const user = await User.findById(req.user._id);
+    if (user?.classification !== 'Site Owner') {
+      return res.status(403).json({ message: 'Site Owner access only.' });
+    }
+    next();
+  } catch (err) {
+    next(err);
   }
 };

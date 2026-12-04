@@ -15,15 +15,15 @@ const publicUser = (user) => ({
 // POST /api/users/register
 router.post('/register', async (req, res) => {
   try {
-    const { username, email, password, classification } = req.body;
-    if (!username || !email || !password || !classification) {
-      return res.status(400).json({ message: 'Username, email, password, and classification are required.' });
+    const { username, email, password } = req.body;
+    if (!username || !email || !password) {
+      return res.status(400).json({ message: 'Username, email, and password are required.' });
     }
     const existingUser = await User.findOne({ $or: [{ email }, { username }] });
     if (existingUser) {
       return res.status(400).json({ message: 'That email or username is already taken.' });
     }
-    const user = await User.create({ username, email, password, classification });
+    const user = await User.create({ username, email, password });
     res.status(201).json({ token: signToken(user), user: publicUser(user) });
   } catch (err) {
     if (err.name === 'ValidationError') {

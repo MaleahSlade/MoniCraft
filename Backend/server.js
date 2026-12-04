@@ -2,12 +2,14 @@ import 'dotenv/config'; // must stay first
 import express from 'express';
 import mongoose from 'mongoose';
 import passport from './config/passport.js';
-import userRoutes from './routes/userRoutes.js'; 
+import userRoutes from './routes/userRoutes.js';
+import testimonialRoutes from './routes/testimonialRoutes.js'; 
 
 const app = express();
 
 app.use(express.json());
 app.use(passport.initialize());
+app.use('/api/testimonials', testimonialRoutes);
 
 
 app.use('/api/users', userRoutes);

@@ -49,4 +49,29 @@ router.delete('/:id', authMiddleware, requireOwner, async (req, res) => {
   }
 });
 
+// PUT /api/testimonials/:id : only the author can edit
+router.put('/:id', authMiddleware, async (req, res) => {
+  try {
+    const found = await Testimonial.findById(req.params.id);
+    if (!found) return res.status(404).json({ message: 'Not found.' });
+
+    if (found.user.toString() !== req.user._id) {
+      return res.status(403).json({ message: 'You can only edit your own testimonial.' });
+    }
+
+    found.testimonial = req.body?.testimonial; // only the text can change
+    await found.save();
+    res.json(found);
+  } catch (err) {
+    if (err.name === 'ValidationError') {
+      return res.status(400).json({ message: err.message });
+    }
+    if (err.name === 'CastError') {
+      return res.status(400).json({ message: 'Invalid testimonial ID.' });
+    }
+    console.error(err);
+    res.status(500).json({ message: 'Something went wrong.' });
+  }
+});
+
 export default router;

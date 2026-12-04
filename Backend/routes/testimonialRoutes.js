@@ -1,8 +1,16 @@
 import express from 'express';
 import Testimonial from '../models/Testimonial.js';
-import { authMiddleware, requireOwner } from '../utils/auth.js';
+import User from '../models/User.js';
+import { authMiddleware } from '../utils/auth.js';
 
 const router = express.Router();
+
+// The author or the Site Owner may change a testimonial
+const canChange = async (testimonial, userId) => {
+  const user = await User.findById(userId);
+  if (!user) return false;
+  return user.classification === 'Site Owner' || testimonial.user.toString() === user.id;
+};
 
 // GET /api/testimonials : anyone can read
 router.get('/', async (req, res) => {
@@ -34,28 +42,13 @@ router.post('/', authMiddleware, async (req, res) => {
   }
 });
 
-// DELETE /api/testimonials/:id : Site Owner only
-router.delete('/:id', authMiddleware, requireOwner, async (req, res) => {
-  try {
-    const deleted = await Testimonial.findByIdAndDelete(req.params.id);
-    if (!deleted) return res.status(404).json({ message: 'Not found.' });
-    res.json({ message: 'Deleted.' });
-  } catch (err) {
-    if (err.name === 'CastError') {
-      return res.status(400).json({ message: 'Invalid testimonial ID.' });
-    }
-    console.error(err);
-    res.status(500).json({ message: 'Something went wrong.' });
-  }
-});
-
-// PUT /api/testimonials/:id : only the author can edit
+// PUT /api/testimonials/:id : author or Site Owner
 router.put('/:id', authMiddleware, async (req, res) => {
   try {
     const found = await Testimonial.findById(req.params.id);
     if (!found) return res.status(404).json({ message: 'Not found.' });
 
-    if (found.user.toString() !== req.user._id) {
+    if (!(await canChange(found, req.user._id))) {
       return res.status(403).json({ message: 'You can only edit your own testimonial.' });
     }
 
@@ -66,6 +59,27 @@ router.put('/:id', authMiddleware, async (req, res) => {
     if (err.name === 'ValidationError') {
       return res.status(400).json({ message: err.message });
     }
+    if (err.name === 'CastError') {
+      return res.status(400).json({ message: 'Invalid testimonial ID.' });
+    }
+    console.error(err);
+    res.status(500).json({ message: 'Something went wrong.' });
+  }
+});
+
+// DELETE /api/testimonials/:id : author or Site Owner
+router.delete('/:id', authMiddleware, async (req, res) => {
+  try {
+    const found = await Testimonial.findById(req.params.id);
+    if (!found) return res.status(404).json({ message: 'Not found.' });
+
+    if (!(await canChange(found, req.user._id))) {
+      return res.status(403).json({ message: 'You can only delete your own testimonial.' });
+    }
+
+    await found.deleteOne();
+    res.json({ message: 'Deleted.' });
+  } catch (err) {
     if (err.name === 'CastError') {
       return res.status(400).json({ message: 'Invalid testimonial ID.' });
     }

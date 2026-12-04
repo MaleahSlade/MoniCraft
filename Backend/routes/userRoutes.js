@@ -1,7 +1,8 @@
 import express from 'express';
 import User from '../models/User.js';
+import Testimonial from '../models/Testimonial.js';
 import passport from '../config/passport.js';
-import { signToken, authMiddleware } from '../utils/auth.js';
+import { signToken, authMiddleware, requireOwner } from '../utils/auth.js';
 
 const router = express.Router();
 
@@ -81,5 +82,57 @@ router.get(
 );
 
 router.get('/auth/failure', (req, res) => res.status(401).json({ message: 'GitHub login failed.' }));
+
+// ----- Site Owner only: manage users -----
+const handleError = (res, err) => {
+  if (err.name === 'CastError') return res.status(400).json({ message: 'Invalid user ID.' });
+  if (err.name === 'ValidationError') return res.status(400).json({ message: err.message });
+  if (err.code === 11000) return res.status(400).json({ message: 'That email or username is already taken.' });
+  console.error(err);
+  res.status(500).json({ message: 'Something went wrong.' });
+};
+
+// GET /api/users : list all users
+router.get('/', authMiddleware, requireOwner, async (req, res) => {
+  try {
+    const users = await User.find().select('username email classification');
+    res.json(users);
+  } catch (err) {
+    handleError(res, err);
+  }
+});
+
+// PUT /api/users/:id : edit username or email (not classification)
+router.put('/:id', authMiddleware, requireOwner, async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id);
+    if (!user) return res.status(404).json({ message: 'User not found.' });
+
+    const { username, email } = req.body ?? {};
+    if (username !== undefined) user.username = username;
+    if (email !== undefined) user.email = email;
+    await user.save();
+    res.json(publicUser(user));
+  } catch (err) {
+    handleError(res, err);
+  }
+});
+
+// DELETE /api/users/:id : remove a user and their testimonials
+router.delete('/:id', authMiddleware, requireOwner, async (req, res) => {
+  try {
+    if (req.params.id === req.user._id) {
+      return res.status(400).json({ message: 'You cannot delete your own account.' });
+    }
+    const user = await User.findById(req.params.id);
+    if (!user) return res.status(404).json({ message: 'User not found.' });
+
+    await Testimonial.deleteMany({ user: user._id });
+    await user.deleteOne();
+    res.json({ message: 'User deleted.' });
+  } catch (err) {
+    handleError(res, err);
+  }
+});
 
 export default router;

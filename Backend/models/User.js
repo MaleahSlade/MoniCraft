@@ -6,12 +6,11 @@ const userSchema = new mongoose.Schema(
     username: { type: String, required: true, unique: true, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     // Required for email sign-ups; GitHub users can add it after logging in
-    classification: {
-      type: String,
-      trim: true,
-      required: function () {
-        return !this.githubId;
-      },
+   classification: {
+    type: String,
+    enum: ['Reviewer', 'Site Owner'],
+    default: 'Reviewer',
+    required: true,
     },
     // Email sign-ups only. select: false keeps it out of query results
     password: {

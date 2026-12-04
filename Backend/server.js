@@ -4,14 +4,14 @@ import mongoose from 'mongoose';
 import passport from './config/passport.js';
 import userRoutes from './routes/userRoutes.js';
 import testimonialRoutes from './routes/testimonialRoutes.js'; 
+import projectRoutes from './routes/projectRoutes.js';
 
 const app = express();
 
 app.use(express.json());
 app.use(passport.initialize());
 app.use('/api/testimonials', testimonialRoutes);
-
-
+app.use('/api/projects', projectRoutes);
 app.use('/api/users', userRoutes);
 
 try {

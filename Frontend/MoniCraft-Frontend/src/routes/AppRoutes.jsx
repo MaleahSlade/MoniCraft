@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
 import ProtectedRoute from '../components/routing/ProtectedRoute';
 import OwnerRoute from '../components/routing/OwnerRoute';
@@ -6,7 +6,6 @@ import Home from '../pages/Home';
 import WebDev from '../pages/WebDev';
 import GraphicArt from '../pages/GraphicArt';
 import Login from '../pages/Login';
-import Register from '../pages/Register';
 import AuthCallback from '../pages/AuthCallback';
 import Testimonials from '../pages/Testimonials';
 import ManageProjects from '../pages/admin/ManageProjects';
@@ -21,7 +20,7 @@ export default function AppRoutes() {
         <Route path="/web-development" element={<WebDev />} />
         <Route path="/graphic-design" element={<GraphicArt />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route path="/register" element={<Navigate to="/login" replace />} />
         <Route path="/auth/callback" element={<AuthCallback />} />
 
         {/* Logged-in users only */}

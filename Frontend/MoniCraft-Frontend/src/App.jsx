@@ -1,27 +1,24 @@
-import { useState } from 'react'
-
-import './App.css'
+import { useEffect } from 'react';
+import { getProjects } from './api/projectsApi';
+import { getTestimonials } from './api/testimonialsApi';
+import { getMe } from './api/usersApi';
 
 function App() {
-  const [count, setCount] = useState(0)
+  useEffect(() => {
+    getProjects()
+      .then((data) => console.log('projects:', data))
+      .catch((err) => console.log('projects ERROR:', err.message));
 
-  return (
-    <>
-      <section id="center">
-        
-          <h1>Maleah Slade's Portfolio</h1>
-          
-     
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-     </section>
-    </>
-  )
+    getTestimonials()
+      .then((data) => console.log('testimonials:', data))
+      .catch((err) => console.log('testimonials ERROR:', err.message));
+
+    getMe()
+      .then((data) => console.log('me:', data))
+      .catch((err) => console.log('me (expected error):', err.response?.data?.message));
+  }, []);
+
+  return <h1>MoniCraft</h1>;
 }
 
-export default App
+export default App;

@@ -5,12 +5,13 @@ import passport from './config/passport.js';
 import userRoutes from './routes/userRoutes.js';
 import testimonialRoutes from './routes/testimonialRoutes.js'; 
 import projectRoutes from './routes/projectRoutes.js';
-
+import cors from 'cors'; 
 
 const app = express();
 
 app.use(express.json());
 app.use(passport.initialize());
+app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use('/api/testimonials', testimonialRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/users', userRoutes);

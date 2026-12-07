@@ -3,8 +3,20 @@ import User from '../models/User.js';
 import Testimonial from '../models/Testimonial.js';
 import passport from '../config/passport.js';
 import { signToken, authMiddleware, requireOwner } from '../utils/auth.js';
+//Rate limiting stops someone from guessing by trying thousands of times.
+import rateLimit from 'express-rate-limit';
 
 const router = express.Router();
+
+// Max 10 login or register attempts per IP every 15 minutes
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  message: { message: 'Too many attempts. Please try again later.' },
+});
+
+
+
 
 // Only send safe fields back
 const publicUser = (user) => ({
@@ -14,7 +26,7 @@ const publicUser = (user) => ({
 });
 
 // POST /api/users/register
-router.post('/register', async (req, res) => {
+router.post('/register', authLimiter, async (req, res) => {
   try {
     const { username, email, password } = req.body;
     if (!username || !email || !password) {
@@ -36,7 +48,7 @@ router.post('/register', async (req, res) => {
 });
 
 // POST /api/users/login
-router.post('/login', async (req, res) => {
+router.post('/login', authLimiter, async (req, res) => {
   try {
     const { email, password } = req.body;
     if (!email || !password) {

@@ -1,0 +1,52 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: #0f1115;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: inherit;
+}
+
+.hamburger {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  min-width: 200px;
+  background: #1b1e24;
+  border-radius: 0.5rem;
+}
+
+.menu a,
+.menu button {
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.menu a.active {
+  font-weight: 700;
+}

@@ -1,3 +1,98 @@
+import { useEffect, useState } from 'react';
+import ProjectForm from '../../components/projects/ProjectForm';
+import {
+  getProjects,
+  createProject,
+  updateProject,
+  deleteProject,
+} from '../../api/projectsApi';
+
 export default function ManageProjects() {
-  return <h1>ManageProjects</h1>;
+  const [projects, setProjects] = useState([]);
+  const [editing, setEditing] = useState(null); // the project being edited, or null
+  const [formKey, setFormKey] = useState(0); // changing this resets the form
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    getProjects()
+      .then(setProjects)
+      .catch(() => setError('Could not load projects.'))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const handleSubmit = async (data) => {
+    setError('');
+    setSubmitting(true);
+    try {
+      if (editing) {
+        const updated = await updateProject(editing._id, data);
+        setProjects(projects.map((p) => (p._id === updated._id ? updated : p)));
+        setEditing(null);
+      } else {
+        const created = await createProject(data);
+        setProjects([created, ...projects]);
+      }
+      setFormKey((k) => k + 1); // clear the form
+    } catch (err) {
+      setError(err.response?.data?.message || 'Something went wrong.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm('Delete this project? This cannot be undone.')) return;
+    setError('');
+    try {
+      await deleteProject(id);
+      setProjects(projects.filter((p) => p._id !== id));
+      if (editing?._id === id) setEditing(null);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Could not delete that project.');
+    }
+  };
+
+  const startEdit = (project) => {
+    setEditing(project);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <section className="manage-page">
+      <h1>Manage Projects</h1>
+
+      {error && <p role="alert" className="form-error">{error}</p>}
+
+      <ProjectForm
+        key={`${editing?._id ?? 'new'}-${formKey}`}
+        initialValues={editing}
+        onSubmit={handleSubmit}
+        onCancel={() => setEditing(null)}
+        submitting={submitting}
+      />
+
+      <h2>Your projects</h2>
+      {loading ? (
+        <p>Loading...</p>
+      ) : projects.length === 0 ? (
+        <p>No projects yet. Add your first one above!</p>
+      ) : (
+        <ul className="project-admin-list">
+          {projects.map((p) => (
+            <li key={p._id}>
+              <img src={p.projectThumbnail} alt="" width="80" />
+              <div>
+                <strong>{p.projectTitle || '(untitled)'}</strong>
+                <span>{p.category === 'webdev' ? 'Web Development' : 'Graphic Design'}</span>
+              </div>
+              <button onClick={() => startEdit(p)}>Edit</button>
+              <button onClick={() => handleDelete(p._id)}>Delete</button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
 }

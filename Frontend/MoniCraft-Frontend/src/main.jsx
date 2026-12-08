@@ -5,12 +5,15 @@ import './index.css';
 import './styles/globals.css';
 import App from './App.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
+import { SectionsProvider } from './context/SectionsContext.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <App />
+        <SectionsProvider>
+          <App />
+        </SectionsProvider>
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>

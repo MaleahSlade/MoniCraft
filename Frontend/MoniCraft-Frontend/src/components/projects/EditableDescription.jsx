@@ -1,34 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { getSection, saveSection, deleteSection } from '../../api/sectionsApi';
+import { useSections } from '../../context/SectionsContext';
 
-export default function EditableDescription({ section, defaultText }) {
+export default function EditableDescription({ section }) {
   const { isOwner } = useAuth();
-  const [custom, setCustom] = useState(null); // saved text, or null if there isn't any
-  const [loading, setLoading] = useState(true);
+  const { loading, getDescription, hasCustomDescription, save, resetDescription } = useSections();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    let ignore = false;
+  // Hold the space while loading
+  if (loading) return <p aria-busy="true">&nbsp;</p>;
 
-    getSection(section)
-      .then((data) => {
-        if (!ignore) setCustom(data.description);
-      })
-      .catch(() => {}) // if it fails, the default text is shown
-      .finally(() => {
-        if (!ignore) setLoading(false);
-      });
-
-    return () => {
-      ignore = true;
-    };
-  }, [section]);
-
-  const shown = custom ?? defaultText;
+  const shown = getDescription(section);
+  const custom = hasCustomDescription(section);
 
   const startEdit = () => {
     setDraft(shown);
@@ -41,8 +27,7 @@ export default function EditableDescription({ section, defaultText }) {
     setError('');
     setSaving(true);
     try {
-      const data = await saveSection(section, draft.trim());
-      setCustom(data.description);
+      await save(section, { description: draft.trim() });
       setEditing(false);
     } catch (err) {
       setError(err.response?.data?.message || 'Could not save the description.');
@@ -56,8 +41,7 @@ export default function EditableDescription({ section, defaultText }) {
     setError('');
     setSaving(true);
     try {
-      await deleteSection(section);
-      setCustom(null);
+      await resetDescription(section);
       setEditing(false);
     } catch (err) {
       setError(err.response?.data?.message || 'Could not delete the description.');
@@ -65,9 +49,6 @@ export default function EditableDescription({ section, defaultText }) {
       setSaving(false);
     }
   };
-
-  // Hold the space while loading, so the default text doesn't flash before yours
-  if (loading) return <p aria-busy="true">&nbsp;</p>;
 
   if (editing) {
     return (
@@ -91,7 +72,7 @@ export default function EditableDescription({ section, defaultText }) {
           <button type="button" onClick={() => setEditing(false)} disabled={saving}>
             Cancel
           </button>
-          {custom !== null && (
+          {custom && (
             <button type="button" onClick={handleReset} disabled={saving}>
               Delete custom text
             </button>
@@ -106,7 +87,7 @@ export default function EditableDescription({ section, defaultText }) {
       <p>{shown}</p>
       {isOwner && (
         <button type="button" className="btn-link" onClick={startEdit}>
-          {custom === null ? 'Add custom description' : 'Edit description'}
+          {custom ? 'Edit description' : 'Add custom description'}
         </button>
       )}
     </>

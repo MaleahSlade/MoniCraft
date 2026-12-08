@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useSections } from '../../context/SectionsContext';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { user, isLoggedIn, isOwner, logout } = useAuth();
+  const { getTitle } = useSections();
   const navigate = useNavigate();
 
   const close = () => setOpen(false);
@@ -33,8 +35,8 @@ export default function Navbar() {
       {open && (
         <nav className="menu">
           <NavLink to="/" onClick={close}>Home</NavLink>
-          <NavLink to="/web-development" onClick={close}>Web Development</NavLink>
-          <NavLink to="/graphic-design" onClick={close}>Graphic Design</NavLink>
+          <NavLink to="/web-development" onClick={close}>{getTitle('webdev')}</NavLink>
+          <NavLink to="/graphic-design" onClick={close}>{getTitle('graphicart')}</NavLink>
 
           {isOwner && (
             <>

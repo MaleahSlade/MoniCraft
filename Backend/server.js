@@ -6,6 +6,7 @@ import userRoutes from './routes/userRoutes.js';
 import testimonialRoutes from './routes/testimonialRoutes.js'; 
 import projectRoutes from './routes/projectRoutes.js';
 import sectionRoutes from './routes/sectionRoutes.js';
+import footerRoutes from './routes/footerRoutes.js';
 import cors from 'cors'; 
 
 const app = express();
@@ -17,6 +18,7 @@ app.use('/api/testimonials', testimonialRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/sections', sectionRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/footer', footerRoutes);
 
 try {
   await mongoose.connect(process.env.MONGO_URI);

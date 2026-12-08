@@ -13,32 +13,49 @@ const validateSection = (req, res, next) => {
   next();
 };
 
+// What we send back. null means "nothing custom saved, use the default".
+const shape = (section, content) => ({
+  section,
+  title: content?.title ?? null,
+  description: content?.description ?? null,
+});
+
 // GET /api/sections/:section : anyone can read
-// description is null when no custom text has been saved
 router.get('/:section', validateSection, async (req, res) => {
   try {
     const content = await SectionContent.findOne({ section: req.params.section });
-    res.json({ section: req.params.section, description: content?.description ?? null });
+    res.json(shape(req.params.section, content));
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Something went wrong.' });
   }
 });
 
-// PUT /api/sections/:section : Site Owner only (creates it the first time, edits after)
+// PUT /api/sections/:section : Site Owner only
+// Send title, description, or both. Only what you send is changed.
 router.put('/:section', authMiddleware, requireOwner, validateSection, async (req, res) => {
   try {
-    const description = req.body?.description;
-    if (typeof description !== 'string' || !description.trim()) {
-      return res.status(400).json({ message: 'Description is required.' });
+    const { title, description } = req.body ?? {};
+    const update = {};
+
+    for (const [field, value] of Object.entries({ title, description })) {
+      if (value === undefined) continue;
+      if (typeof value !== 'string' || !value.trim()) {
+        return res.status(400).json({ message: `The ${field} cannot be empty.` });
+      }
+      update[field] = value.trim();
+    }
+
+    if (Object.keys(update).length === 0) {
+      return res.status(400).json({ message: 'Nothing to update.' });
     }
 
     const content = await SectionContent.findOneAndUpdate(
       { section: req.params.section },
-      { description: description.trim() },
+      update,
       { new: true, upsert: true, runValidators: true }
     );
-    res.json({ section: content.section, description: content.description });
+    res.json(shape(req.params.section, content));
   } catch (err) {
     if (err.name === 'ValidationError') {
       return res.status(400).json({ message: err.message });
@@ -48,11 +65,16 @@ router.put('/:section', authMiddleware, requireOwner, validateSection, async (re
   }
 });
 
-// DELETE /api/sections/:section : Site Owner only (the page goes back to its default text)
+// DELETE /api/sections/:section : Site Owner only
+// Removes the custom DESCRIPTION only. Headings can never be deleted.
 router.delete('/:section', authMiddleware, requireOwner, validateSection, async (req, res) => {
   try {
-    await SectionContent.findOneAndDelete({ section: req.params.section });
-    res.json({ message: 'Deleted.' });
+    const content = await SectionContent.findOneAndUpdate(
+      { section: req.params.section },
+      { $unset: { description: 1 } },
+      { new: true }
+    );
+    res.json(shape(req.params.section, content));
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Something went wrong.' });

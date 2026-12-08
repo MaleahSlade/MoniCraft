@@ -6,9 +6,11 @@ const sectionContentSchema = new mongoose.Schema(
       type: String,
       enum: ['webdev', 'graphicart'],
       required: true,
-      unique: true, // only one description per section
+      unique: true, // only one record per section
     },
-    description: { type: String, required: true, trim: true },
+    // Both are optional: when missing, the site falls back to its default text
+    title: { type: String, trim: true, maxlength: 80 },
+    description: { type: String, trim: true },
   },
   { timestamps: true }
 );

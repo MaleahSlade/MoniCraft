@@ -19,6 +19,8 @@
   --color-footer: #2B1747;
   --color-footer-heading: #F3E8FF;
   --color-footer-link: #E2C7FF;
+  --color-text: #6b6375;
+  --color-heading: #08060d;
 
   /* Fonts */
    --font-heading: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -26,7 +28,7 @@
 }
 
 body {
-  font-family: var(--font-body);
+  color: var(--color-text);
 }
 
 h1,
@@ -34,6 +36,7 @@ h2,
 h3 {
   font-family: var(--font-heading);
   font-weight: 800;
+  color: #000;
 }
 
 h1 {
@@ -410,4 +413,39 @@ h1 {
   align-items: center;
   gap: 0.5rem;
   width: 100%;
+}
+
+/* Navbar + footer text */
+header,
+header a,
+header button,
+nav,
+nav a,
+footer,
+footer a,
+footer h1,
+footer h2,
+footer h3,
+footer p {
+  color: #fff;
+}
+
+/* Page colors */
+body[data-theme='webdev'] {
+  background: var(--color-webdev);
+  color: var(--color-ink);
+}
+
+body[data-theme='graphicart'] {
+  background: var(--color-graphic);
+  color: var(--color-ink);
+}
+
+/* Paint the html layer too, so no dark edge shows through */
+html:has(body[data-theme='webdev']) {
+  background: var(--color-webdev);
+}
+
+html:has(body[data-theme='graphicart']) {
+  background: var(--color-graphic);
 }

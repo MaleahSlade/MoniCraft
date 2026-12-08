@@ -18,6 +18,14 @@ export default function ManageUsers() {
       .finally(() => setLoading(false));
   }, []);
 
+  // Gives this page its soft yellow background (see globals.css)
+  useEffect(() => {
+    document.body.dataset.theme = 'manageusers';
+    return () => {
+      delete document.body.dataset.theme;
+    };
+  }, []);
+
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const startEdit = (u) => {

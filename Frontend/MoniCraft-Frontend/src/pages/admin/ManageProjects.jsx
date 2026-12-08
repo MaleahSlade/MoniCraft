@@ -22,6 +22,14 @@ export default function ManageProjects() {
       .finally(() => setLoading(false));
   }, []);
 
+  // Gives this page its light blue background (see globals.css)
+  useEffect(() => {
+    document.body.dataset.theme = 'manageprojects';
+    return () => {
+      delete document.body.dataset.theme;
+    };
+  }, []);
+
   const handleSubmit = async (data) => {
     setError('');
     setSubmitting(true);

@@ -244,3 +244,24 @@
 .testimonial-byline {
   margin: 0;
 }
+
+/* Keep paragraph breaks you type into a description */
+.projects-intro p {
+  white-space: pre-line;
+}
+
+.description-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.description-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.btn-link {
+  margin-top: 0.5rem;
+}

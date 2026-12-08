@@ -62,36 +62,53 @@ export default function Login() {
       </div>
 
       <form onSubmit={handleSubmit}>
-        {mode === 'register' && (
-          <label>
-            Username
-            <input name="username" value={form.username} onChange={handleChange} required />
-          </label>
-        )}
+  {mode === 'register' && (
+    <label>
+      Username
+      <input
+        name="username"
+        value={form.username}
+        onChange={handleChange}
+        placeholder="e.g. turtlelover"
+        autoComplete="username"
+        required
+      />
+    </label>
+  )}
 
-        <label>
-          Email
-          <input type="email" name="email" value={form.email} onChange={handleChange} required />
-        </label>
+  <label>
+    Email
+    <input
+      type="email"
+      name="email"
+      value={form.email}
+      onChange={handleChange}
+      placeholder="you@example.com"
+      autoComplete="email"
+      required
+    />
+  </label>
 
-        <label>
-          Password
-          <input
-            type="password"
-            name="password"
-            value={form.password}
-            onChange={handleChange}
-            minLength={mode === 'register' ? 8 : undefined}
-            required
-          />
-        </label>
+  <label>
+    Password
+    <input
+      type="password"
+      name="password"
+      value={form.password}
+      onChange={handleChange}
+      placeholder={mode === 'register' ? 'At least 8 characters' : 'Your password'}
+      autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+      minLength={mode === 'register' ? 8 : undefined}
+      required
+    />
+  </label>
 
-        {error && <p role="alert" className="form-error">{error}</p>}
+  {error && <p role="alert" className="form-error">{error}</p>}
 
-        <button type="submit" disabled={submitting}>
-          {submitting ? 'Please wait...' : mode === 'login' ? 'Log in' : 'Register'}
-        </button>
-      </form>
+  <button type="submit" disabled={submitting}>
+    {submitting ? 'Please wait...' : mode === 'login' ? 'Log in' : 'Register'}
+  </button>
+</form>
 
       <p className="auth-divider">or</p>
 

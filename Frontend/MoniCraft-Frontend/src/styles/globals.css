@@ -106,6 +106,21 @@ html:has(body[data-theme='manageprojects']) {
   background: var(--color-projects-admin);
 }
 
+body[data-theme='home'] {
+  color: var(--color-heading);
+}
+
+html:has(body[data-theme='home']) {
+  background:
+    url('https://res.cloudinary.com/l5rpfuut/image/upload/c_limit,w_2400,f_auto,q_auto:good/v1796746877/Purple_Gradient_W_White_Dots.png')
+    center top / cover no-repeat fixed;
+  background-color: var(--color-water-deep);
+}
+
+.home h1 {
+  color: var(--color-heading);
+}
+
 /* ---------- 4. Navbar and menu ---------- */
 .navbar {
   position: sticky;

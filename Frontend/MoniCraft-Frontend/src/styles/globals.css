@@ -278,3 +278,9 @@
   flex-direction: column;
   gap: 0.25rem;
 }
+
+.navbar-logo {
+  display: block;
+  height: 2.5rem;
+  width: auto;
+}

@@ -3,6 +3,9 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useSections } from '../../context/SectionsContext';
 
+const LOGO_URL =
+  'https://res.cloudinary.com/l5rpfuut/image/upload/v1796690087/M_Logo.png';
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { user, isLoggedIn, isOwner, logout } = useAuth();
@@ -20,7 +23,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <Link to="/" className="navbar-brand" onClick={close}>
-        MoniCraft
+        <img src={LOGO_URL} alt="MoniCraft home" className="navbar-logo" />
       </Link>
 
       <button

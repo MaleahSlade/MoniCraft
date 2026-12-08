@@ -1,3 +1,45 @@
+:root {
+  /* Page colors: each one matches a turtle */
+  --color-webdev: #9DB550;
+  --color-graphic: #FFB3D6;
+  --color-testimonials: #FFC59A;
+
+  /* Home page "water" (lavender) */
+  --color-water-light: #F1EAFD;
+  --color-water-mid: #E3D6FA;
+  --color-water-deep: #CDBBF3;
+
+  /* Text, cards and brand purples */
+  --color-ink: #1F1B2E;
+  --color-card: #FFFDF8;
+  --color-purple: #7B3FE4;
+  --color-purple-button: #6B2FD0;
+
+  /* Footer */
+  --color-footer: #2B1747;
+  --color-footer-heading: #F3E8FF;
+  --color-footer-link: #E2C7FF;
+
+  /* Fonts */
+   --font-heading: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+}
+
+h1 {
+  letter-spacing: -0.02em;
+}
+
 .navbar {
   position: sticky;
   top: 0;

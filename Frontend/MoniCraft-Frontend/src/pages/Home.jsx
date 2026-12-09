@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import TestimonialsSection from '../components/testimonials/TestimonialsSection';
+import TurtleTank from '../components/TurtleTank';
 
 export default function Home() {
   const location = useLocation();
@@ -16,6 +17,15 @@ export default function Home() {
     };
   }, []);
 
+  const testimonialsRef = useRef(null);
+
+const openTestimonials = () => {
+  setShowTestimonials(true);
+  requestAnimationFrame(() =>
+    testimonialsRef.current?.scrollIntoView({ behavior: 'smooth' })
+  );
+};
+
   return (
     <section className="home">
       <header className="home-hero">
@@ -24,17 +34,15 @@ export default function Home() {
         <p>Full Stack Developer &amp; Graphic Designer</p>
       </header>
 
-      {/* TEMPORARY: the terrarium and turtles will replace this box */}
       <div className="terrarium-placeholder">
-        <p>🐢 The terrarium is coming soon!</p>
-        <button type="button" onClick={() => setShowTestimonials(true)}>
-          Testimonials
-        </button>
-      </div>
+  <TurtleTank onShowTestimonials={openTestimonials} />
+</div>
 
-      {showTestimonials && (
-        <TestimonialsSection onClose={() => setShowTestimonials(false)} />
-      )}
+<div ref={testimonialsRef} style={{ minHeight: showTestimonials ? '60vh' : 0 }}>
+  {showTestimonials && (
+    <TestimonialsSection onClose={() => setShowTestimonials(false)} />
+  )}
+</div>
     </section>
   );
 }

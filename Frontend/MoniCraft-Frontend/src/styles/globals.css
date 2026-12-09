@@ -58,6 +58,8 @@ h3 {
 
 h1 {
   letter-spacing: -0.02em;
+  -webkit-text-stroke: 0.1em white;
+  paint-order: stroke fill; /* keeps the outline behind the letters */
 }
 
 button,
@@ -379,9 +381,6 @@ button:disabled {
 
 .terrarium-placeholder {
   margin: 2rem 0;
-  padding: 3rem 1rem;
-  border: 2px dashed currentColor;
-  border-radius: 1rem;
 }
 
 .testimonials-section {
@@ -465,6 +464,11 @@ button:disabled {
 .auth-page h1,
 .auth-page label {
   color: #fff;
+}
+
+/* white heading here, so no white outline */
+.auth-page h1 {
+  -webkit-text-stroke: 0;
 }
 
 .auth-tabs {

@@ -14,7 +14,12 @@ const app = express();
 
 app.use(express.json());
 app.use(passport.initialize());
-app.use(cors({ origin: process.env.CLIENT_URL }));
+// CLIENT_URL can list several sites, separated by commas
+const allowedOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((url) => url.trim())
+  .filter(Boolean);
+app.use(cors(allowedOrigins.length ? { origin: allowedOrigins } : {}));
 app.use('/api/testimonials', testimonialRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/sections', sectionRoutes);
@@ -25,7 +30,9 @@ app.use('/api/home', homeRoutes);
 try {
   await mongoose.connect(process.env.MONGO_URI);
   console.log('MongoDB connected');
-  app.listen(3001, () => console.log("Maleah's server running on port 3001"));
+  // Hosting services choose the port and pass it in PORT
+  const port = process.env.PORT || 3001;
+  app.listen(port, () => console.log(`Maleah's server running on port ${port}`));
 } catch (err) {
   console.error('MongoDB connection failed:', err.message);
 }

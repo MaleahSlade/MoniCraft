@@ -113,10 +113,7 @@ body[data-theme='home'] {
 }
 
 html:has(body[data-theme='home']) {
-  background:
-    url('https://res.cloudinary.com/l5rpfuut/image/upload/c_limit,w_2400,f_auto,q_auto:good/v1796746877/Purple_Gradient_W_White_Dots.png')
-    center top / cover no-repeat fixed;
-  background-color: var(--color-water-deep);
+  background: #D9B8FA;
 }
 
 .home h1 {

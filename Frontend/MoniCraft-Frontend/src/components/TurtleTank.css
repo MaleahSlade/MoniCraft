@@ -136,10 +136,31 @@
 .turtle-label.pink   { left: 73%; top: 73cqw; }
 .turtle-label.orange { left: 50%; top: 101cqw; }
 
+/* ---------- Bubbles ---------- */
+.bubbles span {
+  position: absolute;
+  bottom: 7%;              /* start at the bottom of the tank */
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: radial-gradient(circle at 32% 30%, white 0 12%, rgba(255, 255, 255, 0.2) 40%);
+  opacity: 0;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  10%  { opacity: 0.9; }
+  35%  { transform: translate(1.2cqw, -14cqw); }
+  65%  { transform: translate(-1.2cqw, -27cqw); }
+  100% { transform: translate(0.6cqw, -42cqw); opacity: 0.8; }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .water,
   .turtle.green,
   .turtle.pink,
   .turtle.orange { animation: none; }
+  .bubbles { display: none; }
 }

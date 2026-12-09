@@ -11,6 +11,19 @@ import waterMask from "../assets/turtle/water-mask.png";
 import jarFront from "../assets/turtle/jar-front.png";
 import "./TurtleTank.css";
 
+// left = position across the jar, size = width, time and delay are in seconds
+const BUBBLES = [
+  { left: 34, size: 2.4, time: 5, delay: 0 },
+  { left: 39, size: 1.4, time: 4, delay: -2.5 },
+  { left: 47, size: 3, time: 6.5, delay: -1 },
+  { left: 53, size: 1.8, time: 4.5, delay: -3.5 },
+  { left: 59, size: 1.2, time: 3.8, delay: -0.5 },
+  { left: 65, size: 2.6, time: 5.8, delay: -4 },
+  { left: 71, size: 1.6, time: 4.2, delay: -1.8 },
+  { left: 77, size: 2.2, time: 5.4, delay: -3 },
+  { left: 81, size: 1.3, time: 4.8, delay: -4.4 },
+];
+
 export default function TurtleTank({ onShowTestimonials }) {
   const navigate = useNavigate();
   const { getTitle } = useSections();
@@ -50,7 +63,19 @@ export default function TurtleTank({ onShowTestimonials }) {
       <div className="layer masked" style={mask}>
         <img className="water" src={water} alt="" />
       </div>
-      <div className="layer masked bubbles" style={mask} />
+      <div className="layer masked bubbles" style={mask}>
+        {BUBBLES.map((b) => (
+          <span
+            key={b.left}
+            style={{
+              left: `${b.left}%`,
+              width: `${b.size}cqw`,
+              animationDuration: `${b.time}s`,
+              animationDelay: `${b.delay}s`,
+            }}
+          />
+        ))}
+      </div>
       <img src={jarFront} alt="" />
       {turtles.map((t) => (
         <span

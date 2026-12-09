@@ -200,6 +200,14 @@ html:has(body[data-theme='home']) {
   margin: 0 0 1rem;
 }
 
+/* Tiny credit line at the very bottom */
+.footer-credit {
+  margin: 2rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  opacity: 0.7;
+}
+
 /* Slightly larger than the other footer text */
 .footer-name {
   margin: 0 0 0.5rem;

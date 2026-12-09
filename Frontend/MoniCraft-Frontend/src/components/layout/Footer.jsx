@@ -150,6 +150,12 @@ export default function Footer() {
           Edit footer
         </button>
       )}
+
+      <p className="footer-credit">
+        My Digital Terrarium is powered by MoniCraft &copy;
+        <br />
+        Product of Maleah Slade, 2026
+      </p>
     </footer>
   );
 }

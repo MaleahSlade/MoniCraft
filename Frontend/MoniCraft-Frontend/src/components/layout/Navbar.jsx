@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useSections } from '../../context/SectionsContext';
 
 const LOGO_URL =
-  'https://res.cloudinary.com/l5rpfuut/image/upload/v1796690087/M_Logo.png';
+  'https://res.cloudinary.com/l5rpfuut/image/upload/v1796829067/FOLDING-M-Logo_LARGE.png';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);

@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useSections } from "../context/SectionsContext";
 import jarBack from "../assets/turtle/jar-back.png";
 import scenery from "../assets/turtle/scenery.png";
 import green from "../assets/turtle/turtle-green.png";
@@ -11,14 +13,16 @@ import "./TurtleTank.css";
 
 export default function TurtleTank({ onShowTestimonials }) {
   const navigate = useNavigate();
+  const { getTitle } = useSections();
+  const [hovered, setHovered] = useState(null);
   const mask = {
     maskImage: `url(${waterMask})`,
     WebkitMaskImage: `url(${waterMask})`,
   };
 
   const turtles = [
-    { name: "green", src: green, label: "Web Development", onClick: () => navigate("/web-development") },
-    { name: "pink", src: pink, label: "Graphic Design", onClick: () => navigate("/graphic-design") },
+    { name: "green", src: green, label: getTitle("webdev"), onClick: () => navigate("/web-development") },
+    { name: "pink", src: pink, label: getTitle("graphicart"), onClick: () => navigate("/graphic-design") },
     { name: "orange", src: orange, label: "Testimonials", onClick: onShowTestimonials },
   ];
 
@@ -34,7 +38,10 @@ export default function TurtleTank({ onShowTestimonials }) {
               type="button"
               className="hotspot"
               aria-label={t.label}
-              title={t.label}
+              onMouseEnter={() => setHovered(t.name)}
+              onMouseLeave={() => setHovered(null)}
+              onFocus={() => setHovered(t.name)}
+              onBlur={() => setHovered(null)}
               onClick={t.onClick}
             />
           </div>
@@ -45,9 +52,16 @@ export default function TurtleTank({ onShowTestimonials }) {
       </div>
       <div className="layer masked bubbles" style={mask} />
       <img src={jarFront} alt="" />
-        <p className="lid-text">Click on a turtle to explore my work!</p>
-        <img src={jarFront} alt="" />
+      {turtles.map((t) => (
+        <span
+          key={t.name}
+          className={`turtle-label ${t.name} ${hovered === t.name ? "show" : ""}`}
+          aria-hidden="true"
+        >
+          {t.label}
+        </span>
+      ))}
+      <p className="lid-text">Click on a turtle to explore my work!</p>
     </div>
-
   );
 }

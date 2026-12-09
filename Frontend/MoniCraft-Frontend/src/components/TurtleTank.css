@@ -1,15 +1,23 @@
-.tank { position: relative; width: min(100%, 500px); margin: 0 auto; }
+/* ---------- Jar and layers ---------- */
+.tank {
+  position: relative;
+  width: min(100%, 500px);
+  margin: calc(min(100%, 500px) * -0.17) auto 0;
+  transform: translateX(-7.2%);   /* centers the jar */
+  container-type: inline-size;
+}
 .tank > img:first-child { display: block; width: 100%; }
 .tank > img:not(:first-child),
 .layer,
-.layer img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.layer img { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 2048 / 2732; }
 .masked { mask-size: 100% 100%; -webkit-mask-size: 100% 100%; }
-.water { opacity: 0.3; }
-.tank {
-  transform: translateX(-7.2%);
-  margin-top: calc(min(100%, 500px) * -0.17);
-}
+
+/* let clicks pass through the artwork to the turtle buttons */
+.tank img, .tank .layer { pointer-events: none; }
+
+/* ---------- Water ---------- */
 .water {
+  opacity: 0.3;
   transform-origin: 57% 80%;
   animation: water-sway 4s ease-in-out infinite alternate;
 }
@@ -19,16 +27,28 @@
   to   { transform: scale(1.08) translate(1%, 0.4%); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .water { animation: none; }
+/* ---------- Turtles ---------- */
+.turtle { position: absolute; inset: 0; }
+
+/* green climbs: dx and dy = how far and which way */
+.turtle.green {
+  transform-origin: 42% 49%;
+  --dx: 1.2%;
+  --dy: -1%;
+  animation: climb 5s ease-in-out infinite;
 }
 
-.turtle { animation: climb 5s ease-in-out infinite; }
+/* pink climbs and slides */
+.turtle.pink {
+  transform-origin: 75% 62%;
+  animation: climb-and-slide 6s ease-in-out -2s infinite;
+}
 
-/* origin = middle of each turtle; dx and dy = how far and which way it climbs */
-.turtle.green  { transform-origin: 42% 49%; --dx: 1.2%; --dy: -1%; }
-.turtle.pink   { transform-origin: 75% 62%; --dx: -1.8%; --dy: -3%; animation-duration: 6s; animation-delay: -2s; }
-.turtle.orange { transform-origin: 50% 83%; --dx: -1%; --dy: -1.1%; animation-duration: 7s; animation-delay: -4s; }
+/* orange hops */
+.turtle.orange {
+  transform-origin: 50% 83%;
+  animation: hop 3s ease-in-out infinite;
+}
 
 @keyframes climb {
   0%, 100% { transform: translate(0, 0) rotate(0deg); }
@@ -36,14 +56,6 @@
   40% { transform: translate(calc(var(--dx) * 0.7), calc(var(--dy) * 0.7)) rotate(-2deg); }
   60% { transform: translate(var(--dx), var(--dy)) rotate(2deg); }
   80% { transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * 0.5)) rotate(-1deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .turtle { animation: none; }
-}
-
-.turtle.pink {
-  animation-name: climb-and-slide;
 }
 
 @keyframes climb-and-slide {
@@ -54,22 +66,15 @@
   75% { transform: translate(-1.6%, -2.7%) rotate(-5deg); }
 }
 
-.turtle.orange {
-  animation: hop 3s ease-in-out infinite;
-}
-
 @keyframes hop {
   0%, 55%, 100% { transform: translate(0, 0) scale(1, 1); }
-  62% { transform: translate(0, 0.4%) scale(1.02, 0.97); }          /* crouch */
+  62% { transform: translate(0, 0.4%) scale(1.02, 0.97); }                  /* crouch */
   74% { transform: translate(-0.5%, -4%) scale(0.99, 1.02) rotate(-6deg); } /* up */
-  86% { transform: translate(0, 0.3%) scale(1.02, 0.98); }          /* land */
-  92% { transform: translate(0, -0.7%) scale(1, 1); }               /* little bounce */
+  86% { transform: translate(0, 0.3%) scale(1.02, 0.98); }                  /* land */
+  92% { transform: translate(0, -0.7%) scale(1, 1); }                       /* little bounce */
 }
 
-/* let clicks pass through the artwork to the turtle buttons */
-.tank img, .tank .layer { pointer-events: none; }
-.turtle { position: absolute; inset: 0; }
-
+/* ---------- Clickable areas ---------- */
 .tank .hotspot {
   position: absolute;
   pointer-events: auto;
@@ -93,27 +98,48 @@
   filter: drop-shadow(0 0 6px white);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .turtle.green, .turtle.pink, .turtle.orange { animation: none; }
-}
-
-.tank { container-type: inline-size; }
-
+/* ---------- Text under the jar ---------- */
 .tank .lid-text {
-  position: absolute;
-  left: 37%;
-  top: 23%;
-  width: 40%;
-  transform: translateY(-50%);
   margin: 0;
+  padding-left: 14.4%;   /* centers the text under the jar */
   text-align: center;
-  font-size: 3.2cqw;   /* grows and shrinks with the jar */
-    font-family: var(--font-heading);
+  font-size: 3.2cqw;     /* grows and shrinks with the jar */
+  font-family: var(--font-heading);
   font-weight: 800;
-  font-weight: 700;
   line-height: 1.25;
   color: black;
-  pointer-events: none;
   -webkit-text-stroke: 0.1em white;
-  paint-order: stroke fill;   
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+
+/* ---------- Hover titles ---------- */
+.turtle-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 0.35em 0.8em;
+  background: white;
+  color: black;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 3.2cqw;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.turtle-label.show { opacity: 1; }
+/* where each title sits: just above its turtle */
+.turtle-label.green  { left: 42%; top: 55cqw; }
+.turtle-label.pink   { left: 73%; top: 73cqw; }
+.turtle-label.orange { left: 50%; top: 101cqw; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .water,
+  .turtle.green,
+  .turtle.pink,
+  .turtle.orange { animation: none; }
 }

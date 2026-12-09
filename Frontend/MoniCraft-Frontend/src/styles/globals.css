@@ -435,7 +435,8 @@ button:disabled {
   flex: 0 0 22rem;
   margin: 0;
   padding: 1.25rem;
-  background: #1b1e24;
+  background: #fff;
+  color: #000;
   border-radius: 1rem;
   text-align: left;
 }

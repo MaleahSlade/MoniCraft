@@ -16,7 +16,6 @@ The home page is a tiny aquatic world: an interactive jar with three animated tu
 | --- | --- |
 | GitHub repository | https://github.com/MaleahSlade/MoniCraft |
 | Frontend (deployed site) | https://moni-craft.vercel.app |
-| Custom domain | https://www.maleahmslade.com |
 | Backend (Render web service) | https://monicraft-api.onrender.com |
 
 ## ✨ Features

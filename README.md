@@ -17,8 +17,6 @@ The home page is an interactive aquatic terrarium with three animated turtles, d
 | Custom domain | https://www.maleahmslade.com |
 | Backend (Render web service) | https://monicraft-api.onrender.com |
 
-> The backend runs on Render's free plan, so the first request after a period of inactivity can take up to a minute while the service wakes up.
-
 ## Features
 
 - Interactive animated terrarium (moving turtles, swaying water, rising bubbles, hover labels)

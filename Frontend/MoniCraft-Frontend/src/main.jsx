@@ -6,13 +6,16 @@ import './styles/globals.css';
 import App from './App.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { SectionsProvider } from './context/SectionsContext.jsx';
+import { HomeProvider } from './context/HomeContext.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
         <SectionsProvider>
-          <App />
+          <HomeProvider>
+            <App />
+          </HomeProvider>
         </SectionsProvider>
       </AuthProvider>
     </BrowserRouter>

@@ -120,6 +120,12 @@ html:has(body[data-theme='home']) {
   color: var(--color-heading);
 }
 
+/* keep the title and its edit button above the jar */
+.home-hero {
+  position: relative;
+  z-index: 1;
+}
+
 /* ---------- 4. Navbar and menu ---------- */
 .navbar {
   position: sticky;

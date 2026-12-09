@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import TestimonialsSection from '../components/testimonials/TestimonialsSection';
 import TurtleTank from '../components/TurtleTank';
+import HomeHero from '../components/HomeHero';
 
 export default function Home() {
   const location = useLocation();
@@ -28,11 +29,7 @@ const openTestimonials = () => {
 
   return (
     <section className="home">
-      <header className="home-hero">
-        <h1>My Digital Terrarium</h1>
-        <h3>A Living Portfolio by Maleah Slade</h3>
-        <p>Full Stack Developer &amp; Graphic Designer</p>
-      </header>
+      <HomeHero />
 
       <div className="terrarium-placeholder">
   <TurtleTank onShowTestimonials={openTestimonials} />

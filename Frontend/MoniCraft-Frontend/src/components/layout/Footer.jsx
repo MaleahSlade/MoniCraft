@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
+import { useHome } from '../../context/HomeContext';
 import { getFooter, saveFooter } from '../../api/footerApi';
 import { FOOTER_DEFAULTS } from '../../constants/footerDefaults';
 
@@ -8,6 +9,7 @@ const safeLink = (url) => (/^https?:\/\//i.test(url || '') ? url : null);
 
 export default function Footer() {
   const { isOwner } = useAuth();
+  const { loading: homeLoading, view: home } = useHome();
   const [content, setContent] = useState(null); // what's saved in the database
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
@@ -152,8 +154,7 @@ export default function Footer() {
       )}
 
       <p className="footer-credit">
-        My Digital Terrarium is powered by MoniCraft &copy;
-        <br />
+        {!homeLoading && <>{home.title} is powered by MoniCraft &copy;<br /></>}
         Product of Maleah Slade, 2026
       </p>
     </footer>

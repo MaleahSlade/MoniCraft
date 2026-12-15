@@ -590,3 +590,141 @@ button:disabled {
   .navbar-logo { transition: none; }
   .navbar-logo:hover { transform: none; }
 }
+
+
+/* ---------- 11. Single project page ---------- */
+body[data-theme='projectpage'] {
+  background: #fff;
+  color: var(--color-ink);
+  color-scheme: light;
+}
+
+html:has(body[data-theme='projectpage']) {
+  background: #fff;
+}
+
+.project-page {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.project-page h1 {
+  line-height: 1.15;
+}
+
+.project-page-intro,
+.project-page-description {
+  margin-bottom: 3rem;
+}
+
+/* Keeps paragraph breaks you type */
+.project-page p {
+  white-space: pre-line;
+}
+
+.project-page-intro p,
+.project-page-description p {
+  margin: 0 0 20px;
+  max-width: 760px;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.project-page-description h2 {
+  margin-bottom: 16px;
+}
+
+.project-page a {
+  color: inherit;
+}
+
+/* Image and text side by side, switching sides */
+.page-block {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  padding: 1rem;
+  background: #f4f4f5;
+  border: 1px solid #e5e4e7;
+  border-radius: 1rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+}
+
+.page-block:nth-of-type(even) {
+  flex-direction: row-reverse;
+}
+
+.page-block img {
+  width: 58%;
+  flex: 0 0 58%;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.page-block-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 700px) {
+  .page-block,
+  .page-block:nth-of-type(even) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .page-block img {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* Page editor */
+.project-page-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.project-page-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.project-page-form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: #f4f4f5;
+  border: 1px solid #e5e4e7;
+  border-radius: 1rem;
+}
+
+.project-page input,
+.project-page textarea {
+  padding: 0.5rem;
+  border: 1px solid #b9b7bf;
+  border-radius: 0.5rem;
+}
+
+/* White buttons need an outline on a white page */
+.project-page button {
+  align-self: flex-start;
+  border-color: #b9b7bf;
+}
+
+/* Space between typed paragraphs */
+.paragraphs p + p {
+  margin-top: 0.8em;
+}

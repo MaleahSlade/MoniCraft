@@ -1,0 +1,126 @@
+import { useEffect, useState } from 'react';
+import { useLocation, useParams } from 'react-router-dom';
+import Paragraphs from '../components/common/Paragraphs';
+import { useAuth } from '../context/AuthContext';
+import { getProject, updateProject } from '../api/projectsApi';
+import ProjectPageForm from '../components/projects/ProjectPageForm';
+
+// Only allow real web links (blocks things like javascript: URLs)
+const safeLink = (url) => (/^https?:\/\//i.test(url || '') ? url : null);
+
+function ProjectView({ id }) {
+  const { isOwner } = useAuth();
+  const { state } = useLocation();
+  const [project, setProject] = useState(null);
+  const [error, setError] = useState('');
+  const [editing, setEditing] = useState(Boolean(state?.edit));
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
+
+  useEffect(() => {
+    let ignore = false;
+
+    getProject(id)
+      .then((data) => {
+        if (!ignore) setProject(data);
+      })
+      .catch(() => {
+        if (!ignore) setError('Could not load that project.');
+      });
+
+    return () => {
+      ignore = true;
+    };
+  }, [id]);
+
+  const handleSave = async (data) => {
+    setSaveError('');
+    setSaving(true);
+    try {
+      setProject(await updateProject(id, data));
+      setEditing(false);
+      window.scrollTo({ top: 0 });
+    } catch (err) {
+      setSaveError(err.response?.data?.message || 'Could not save the page.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (error) return <p role="alert" className="form-error">{error}</p>;
+  if (!project) return <p>Loading project...</p>;
+
+  if (isOwner && editing) {
+    return (
+      <ProjectPageForm
+        project={project}
+        onSave={handleSave}
+        onCancel={() => setEditing(false)}
+        saving={saving}
+        error={saveError}
+      />
+    );
+  }
+
+  const liveUrl = safeLink(project.projectUrl);
+  const sections = project.sections ?? [];
+
+  return (
+    <>
+      <header className="project-page-intro">
+        <h1>{project.projectTitle || 'Untitled project'}</h1>
+        <Paragraphs text={project.projectDescription} />
+        {isOwner && (
+          <button type="button" onClick={() => setEditing(true)}>
+            Edit page
+          </button>
+        )}
+      </header>
+
+      {(project.pageDescription || liveUrl) && (
+        <section className="project-page-description">
+          {project.pageDescription && (
+            <>
+              <h2>Project Description</h2>
+              <Paragraphs text={project.pageDescription} />
+            </>
+          )}
+          {liveUrl && (
+            <a href={liveUrl} target="_blank" rel="noopener noreferrer">
+              View live project →
+            </a>
+          )}
+        </section>
+      )}
+
+      {sections.map((s, i) => (
+        <article className="page-block" key={i}>
+          {safeLink(s.image) && <img src={s.image} alt={s.title || `Project image ${i + 1}`} />}
+          <div className="page-block-text">
+            {s.title && <h2>{s.title}</h2>}
+            <Paragraphs text={s.text} />
+          </div>
+        </article>
+      ))}
+    </>
+  );
+}
+
+export default function ProjectPage() {
+  const { id } = useParams();
+
+  // White background for project pages (see globals.css)
+  useEffect(() => {
+    document.body.dataset.theme = 'projectpage';
+    window.scrollTo({ top: 0 });
+    return () => {
+      delete document.body.dataset.theme;
+    };
+  }, []);
+
+  return (
+    <section className="project-page">
+      <ProjectView key={id} id={id} />
+    </section>
+  );
+}

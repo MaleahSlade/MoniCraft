@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import ProjectForm from '../../components/projects/ProjectForm';
 import {
   getProjects,
@@ -14,6 +15,7 @@ export default function ManageProjects() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const navigate = useNavigate();
 
   useEffect(() => {
     getProjects()
@@ -40,7 +42,9 @@ export default function ManageProjects() {
         setEditing(null);
       } else {
         const created = await createProject(data);
-        setProjects([created, ...projects]);
+        // Open the new project's page, ready to fill in
+        navigate(`/projects/${created._id}`, { state: { edit: true } });
+        return;
       }
       setFormKey((k) => k + 1); // clear the form
     } catch (err) {
@@ -95,6 +99,7 @@ export default function ManageProjects() {
                 <strong>{p.projectTitle || '(untitled)'}</strong>
                 <span>{p.category === 'webdev' ? 'Web Development' : 'Graphic Design'}</span>
               </div>
+              <Link to={`/projects/${p._id}`} className="btn">View page</Link>
               <button onClick={() => startEdit(p)}>Edit</button>
               <button onClick={() => handleDelete(p._id)}>Delete</button>
             </li>

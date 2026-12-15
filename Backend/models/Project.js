@@ -1,5 +1,15 @@
 import mongoose from 'mongoose';
 
+// One image-and-text block on a project's own page
+const sectionSchema = new mongoose.Schema(
+  {
+    image: { type: String, trim: true }, // image URL
+    title: { type: String, trim: true },
+    text: { type: String, trim: true },
+  },
+  { _id: false }
+);
+
 const projectSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -15,6 +25,9 @@ const projectSchema = new mongoose.Schema(
       },
     },
     projectDescription: { type: String, trim: true },
+    // Shown only on the project's own page
+    pageDescription: { type: String, trim: true },
+    sections: [sectionSchema],
   },
   { timestamps: true }
 );

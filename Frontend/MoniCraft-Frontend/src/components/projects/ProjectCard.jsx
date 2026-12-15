@@ -1,31 +1,23 @@
+import { Link } from 'react-router-dom';
+import Paragraphs from '../common/Paragraphs';
+
 export default function ProjectCard({ project, index }) {
-  const { projectTitle, projectThumbnail, projectUrl, projectDescription } = project;
+  const { projectTitle, projectThumbnail, projectDescription } = project;
 
-  // Only allow real web links (blocks things like javascript: URLs)
-  const safeUrl = /^https?:\/\//i.test(projectUrl || '') ? projectUrl : null;
-
-  const image = (
-    <img src={projectThumbnail} alt={projectTitle || 'Project thumbnail'} />
-  );
+  const pagePath = `/projects/${project._id}`;
 
   return (
     <article className="project-card" style={{ '--i': index }}>
-      {safeUrl ? (
-        <a href={safeUrl} target="_blank" rel="noopener noreferrer">
-          {image}
-        </a>
-      ) : (
-        image
-      )}
+      <Link to={pagePath}>
+        <img src={projectThumbnail} alt={projectTitle || 'Project thumbnail'} />
+      </Link>
 
       <div className="project-card-body">
         {projectTitle && <h2>{projectTitle}</h2>}
-        <p>{projectDescription}</p>
-        {safeUrl && (
-          <a href={safeUrl} target="_blank" rel="noopener noreferrer" className="project-link">
-            Visit project →
-          </a>
-        )}
+        <Paragraphs text={projectDescription} />
+        <Link to={pagePath} className="project-link">
+          Visit project →
+        </Link>
       </div>
     </article>
   );

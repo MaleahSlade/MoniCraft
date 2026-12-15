@@ -37,8 +37,8 @@
   --color-footer-link: #E2C7FF;
 
   /* Fonts */
-  --font-heading: 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-heading: 'Jost', system-ui, sans-serif;
+  --font-body: 'Libre Franklin', system-ui, sans-serif;
 }
 
 
@@ -726,4 +726,25 @@ html:has(body[data-theme='projectpage']) {
 /* Space between typed paragraphs */
 .paragraphs p + p {
   margin-top: 0.8em;
+}
+
+/* Bold text uses the heading font */
+strong,
+b,
+.footer-name,
+.menu a.active {
+  font-family: var(--font-heading);
+}
+
+/* Navbar, menu and buttons use Jost */
+.navbar,
+button,
+.btn,
+.github-btn {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.menu a.active {
+  font-weight: 800; /* current page stands out */
 }

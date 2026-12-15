@@ -3,6 +3,7 @@ import Layout from '../components/layout/Layout';
 import ProtectedRoute from '../components/routing/ProtectedRoute';
 import OwnerRoute from '../components/routing/OwnerRoute';
 import Home from '../pages/Home';
+import About from '../pages/About';
 import WebDev from '../pages/WebDev';
 import GraphicArt from '../pages/GraphicArt';
 import ProjectPage from '../pages/ProjectPage';
@@ -21,6 +22,7 @@ export default function AppRoutes() {
         <Route path="/web-development" element={<WebDev />} />
         <Route path="/graphic-design" element={<GraphicArt />} />
         <Route path="/projects/:id" element={<ProjectPage />} />
+        <Route path="/about" element={<About />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Navigate to="/login" replace />} />
         <Route path="/auth/callback" element={<AuthCallback />} />

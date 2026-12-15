@@ -40,6 +40,7 @@ export default function Navbar() {
           <NavLink to="/" onClick={close}>Home</NavLink>
           <NavLink to="/web-development" onClick={close}>{getTitle('webdev')}</NavLink>
           <NavLink to="/graphic-design" onClick={close}>{getTitle('graphicart')}</NavLink>
+          <NavLink to="/about" onClick={close}>About Me</NavLink>
 
           {isOwner && (
             <>

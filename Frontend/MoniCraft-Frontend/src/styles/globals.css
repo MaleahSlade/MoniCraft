@@ -149,7 +149,6 @@ html:has(body[data-theme='home']) {
   display: block;
   height: 2.75rem;
   width: auto;
-  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.35)); /* soft highlight */
   transition: transform 0.2s;
 }
 

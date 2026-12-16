@@ -777,7 +777,7 @@ html:has(body[data-theme='projectpage']) {
 
 /* Artisual Deco is all capitals, so headings are set larger */
 h1 {
-  font-size: 80px;
+  font-size: 60px;
   line-height: 1.05; /* stops wrapped titles from overlapping */
   letter-spacing: 0.05em;
   -webkit-text-stroke-width: 0.03em;
@@ -792,7 +792,7 @@ h3 {
 
 @media (max-width: 600px) {
   h1 {
-    font-size: 52px;
+    font-size: 40px;
   }
 
   h2,

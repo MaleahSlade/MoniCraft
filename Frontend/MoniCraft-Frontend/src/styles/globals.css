@@ -37,8 +37,8 @@
   --color-footer-link: #E2C7FF;
 
   /* Fonts */
-  --font-heading: 'Jost', system-ui, sans-serif;
-  --font-body: 'Libre Franklin', system-ui, sans-serif;
+  --font-heading: 'Artisual Deco', system-ui, sans-serif;
+  --font-body: 'Jost', system-ui, sans-serif;
 }
 
 
@@ -728,27 +728,6 @@ html:has(body[data-theme='projectpage']) {
   margin-top: 0.8em;
 }
 
-/* Bold text uses the heading font */
-strong,
-b,
-.footer-name,
-.menu a.active {
-  font-family: var(--font-heading);
-}
-
-/* Navbar, menu and buttons use Jost */
-.navbar,
-button,
-.btn,
-.github-btn {
-  font-family: var(--font-heading);
-  font-weight: 600;
-}
-
-.menu a.active {
-  font-weight: 800; /* current page stands out */
-}
-
 /* ---------- About Me page ---------- */
 .about {
   width: 100%;
@@ -781,4 +760,81 @@ button,
 .about-form input,
 .about-form textarea {
   padding: 0.5rem;
+}
+
+/* ---------- Fonts: Artisual Deco Black headings, Jost everything else ---------- */
+/* Artisual Deco is free for personal use only. A license is needed for commercial use. */
+@font-face {
+  font-family: 'Artisual Deco';
+  src: url('../assets/ArtisualDecoBlack_PERSONAL_USE_ONLY.otf') format('opentype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Artisual Deco is all capitals, so headings are set larger */
+h1 {
+  font-size: 80px;
+  line-height: 1.05; /* stops wrapped titles from overlapping */
+  letter-spacing: 0.05em;
+  -webkit-text-stroke-width: 0.03em;
+}
+
+h2,
+h3 {
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 52px;
+  }
+
+  h2,
+  h3 {
+    font-size: 28px;
+  }
+}
+
+/* Bold navbar, menu and buttons */
+.navbar,
+button,
+.btn,
+.github-btn {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.menu a.active {
+  text-decoration: underline; /* marks the current page */
+  text-underline-offset: 4px;
+}
+
+/* Home page title and subtitle (the About page shares .home-hero, so it is left out) */
+.home:not(.about) .home-hero h1 {
+  margin-bottom: 44px;
+}
+
+.home:not(.about) .home-hero h3 {
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@media (max-width: 600px) {
+  .home:not(.about) .home-hero h1 {
+    margin-bottom: 32px;
+  }
+
+  .home:not(.about) .home-hero h3 {
+    font-size: 19px;
+  }
+}
+
+/* Footer name and links are bold, like the navbar */
+.site-footer .footer-name,
+.site-footer .footer-links a {
+  font-weight: 700;
 }

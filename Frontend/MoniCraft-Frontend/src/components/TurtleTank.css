@@ -108,7 +108,7 @@
   font-weight: 800;
   line-height: 1.25;
   color: black;
-  -webkit-text-stroke: 0.1em white;
+  -webkit-text-stroke: 0.1em #fbf0dc;
   paint-order: stroke fill;
   pointer-events: none;
 }

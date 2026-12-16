@@ -58,7 +58,7 @@ h3 {
 
 h1 {
   letter-spacing: -0.02em;
-  -webkit-text-stroke: 0.1em white;
+  -webkit-text-stroke: 0.1em #fbf0dc;
   paint-order: stroke fill; /* keeps the outline behind the letters */
 }
 

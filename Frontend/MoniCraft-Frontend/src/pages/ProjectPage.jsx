@@ -1,15 +1,23 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import Paragraphs from '../components/common/Paragraphs';
 import { useAuth } from '../context/AuthContext';
+import { useSections } from '../context/SectionsContext';
 import { getProject, updateProject } from '../api/projectsApi';
 import ProjectPageForm from '../components/projects/ProjectPageForm';
+
+// The general project page for each category
+const CATEGORY_PAGES = {
+  webdev: '/web-development',
+  graphicart: '/graphic-design',
+};
 
 // Only allow real web links (blocks things like javascript: URLs)
 const safeLink = (url) => (/^https?:\/\//i.test(url || '') ? url : null);
 
 function ProjectView({ id }) {
   const { isOwner } = useAuth();
+  const { getTitle } = useSections();
   const { state } = useLocation();
   const [project, setProject] = useState(null);
   const [error, setError] = useState('');
@@ -68,6 +76,11 @@ function ProjectView({ id }) {
   return (
     <>
       <header className="project-page-intro">
+        {CATEGORY_PAGES[project.category] && (
+          <Link className="back-link" to={CATEGORY_PAGES[project.category]}>
+            ← Back to {getTitle(project.category)}
+          </Link>
+        )}
         <h1>{project.projectTitle || 'Untitled project'}</h1>
         <Paragraphs text={project.projectDescription} />
         {isOwner && (

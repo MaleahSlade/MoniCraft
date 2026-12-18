@@ -15,7 +15,7 @@
   --color-webdev: #9DB550;
   --color-graphic: #FFB3D6;
   --color-testimonials: #FFC59A;
-  --color-users: #FFEB99;
+  --color-users: #E6D9FA;
   --color-projects-admin: #8EC5FA;
 
   /* Home page water (lavender) */
@@ -113,6 +113,15 @@ body[data-theme='home'] {
 }
 
 html:has(body[data-theme='home']) {
+  background: #F7F2D6;
+}
+
+body[data-theme='about'] {
+  background: #D9B8FA;
+  color: var(--color-heading);
+}
+
+html:has(body[data-theme='about']) {
   background: #D9B8FA;
 }
 
@@ -848,4 +857,24 @@ button,
   display: inline-block;
   margin-bottom: 1rem;
   font-weight: 700;
+}
+
+/* ---------- Page texture ---------- */
+/* Multiply keeps each page's own background color and adds the texture on top.
+   Listed last so it wins over the per-page backgrounds above. */
+html,
+html:has(body[data-theme]) {
+  background-image: url('../assets/texture.png');
+  background-size: 310px 310px;
+  background-repeat: repeat;
+  background-blend-mode: multiply;
+}
+
+/* Pages that paint their own body color need the texture on the body too.
+   Home is left out: its body is see-through, so the html texture shows. */
+body[data-theme]:not([data-theme='home']) {
+  background-image: url('../assets/texture.png');
+  background-size: 310px 310px;
+  background-repeat: repeat;
+  background-blend-mode: multiply;
 }

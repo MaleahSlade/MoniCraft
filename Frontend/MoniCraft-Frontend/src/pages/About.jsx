@@ -26,9 +26,9 @@ export default function About() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
-  // Original lavender background (see globals.css)
+  // Same background as the Home page (see globals.css)
   useEffect(() => {
-    document.body.dataset.theme = 'about';
+    document.body.dataset.theme = 'home';
     return () => {
       delete document.body.dataset.theme;
     };

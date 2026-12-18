@@ -113,16 +113,7 @@ body[data-theme='home'] {
 }
 
 html:has(body[data-theme='home']) {
-  background: #F7F2D6;
-}
-
-body[data-theme='about'] {
-  background: #D9B8FA;
-  color: var(--color-heading);
-}
-
-html:has(body[data-theme='about']) {
-  background: #D9B8FA;
+  background: #C2DAF2;
 }
 
 .home h1 {
@@ -877,4 +868,13 @@ body[data-theme]:not([data-theme='home']) {
   background-size: 310px 310px;
   background-repeat: repeat;
   background-blend-mode: multiply;
+}
+
+/* Home page texture: faint white waves. The image is see-through white, so it is
+   laid over the cream color normally (multiply would hide it). */
+html:has(body[data-theme='home']) {
+  background-image: url('../assets/home-texture.png');
+  background-size: auto;
+  background-repeat: repeat;
+  background-blend-mode: normal;
 }

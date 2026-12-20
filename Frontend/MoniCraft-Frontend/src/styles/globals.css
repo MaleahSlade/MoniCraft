@@ -12,8 +12,8 @@
 /* ---------- 1. Variables ---------- */
 :root {
   /* Page colors (each one matches a turtle) */
-  --color-webdev: #9DB550;
-  --color-graphic: #FFB3D6;
+  --color-webdev: #35523F;
+  --color-graphic: #A64B66;
   --color-testimonials: #FFC59A;
   --color-users: #E6D9FA;
   --color-projects-admin: #8EC5FA;
@@ -76,14 +76,20 @@ select {
 /* ---------- 3. Page themes ----------
    Each page sets data-theme on <body>. The html rules
    paint the layer behind it so no dark edge shows. */
+/* Web Development (forest) and Graphic Design (dusty rose) are dark enough for the cream text */
 body[data-theme='webdev'] {
   background: var(--color-webdev);
-  color: var(--color-ink);
+  color: var(--color-home-text);
 }
 
 body[data-theme='graphicart'] {
   background: var(--color-graphic);
-  color: var(--color-ink);
+  color: var(--color-home-text);
+}
+
+body[data-theme='webdev'] :is(h1, h2, h3, .projects-intro p),
+body[data-theme='graphicart'] :is(h1, h2, h3, .projects-intro p) {
+  color: var(--color-home-text);
 }
 
 html:has(body[data-theme='webdev']) {
@@ -881,6 +887,17 @@ body[data-theme]:not([data-theme='home']) {
    laid over the cream color normally (multiply would hide it). */
 html:has(body[data-theme='home']) {
   background-image: url('../assets/home-texture-soft.png');
+  background-size: auto;
+  background-repeat: repeat;
+  background-blend-mode: normal;
+}
+
+/* Web Development and Graphic Design texture: small white waves laid over the page color.
+   The body paints the color, so the texture goes on the body, and it is laid on normally
+   (multiply would hide it on these dark colors). */
+body[data-theme='webdev']:not([data-theme='home']),
+body[data-theme='graphicart']:not([data-theme='home']) {
+  background-image: url('../assets/white-wave.png');
   background-size: auto;
   background-repeat: repeat;
   background-blend-mode: normal;

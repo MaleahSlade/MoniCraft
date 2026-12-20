@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { useSections } from '../context/SectionsContext';
 import darkThird from '../assets/brownstone/dark-3rd.png';
 import darkSecond from '../assets/brownstone/dark-2nd.png';
 import darkFirst from '../assets/brownstone/dark-1st.png';
@@ -70,6 +72,8 @@ const pctH = (v) => `${(v / VIEW.h) * 100}%`;
 const START_TEXT = 'Pull the lever. Light the way for your community.';
 
 export default function BrownstoneLights() {
+  const { getTitle } = useSections();
+  const figureRef = useRef(null);
   const els = useRef({});
   const hitRef = useRef(null);
   const statusRef = useRef(null);
@@ -81,6 +85,7 @@ export default function BrownstoneLights() {
     const r = run.current;
     const hit = hitRef.current;
     const status = statusRef.current;
+    const figure = figureRef.current;
 
     const flicker = (el, delay) =>
       reduce
@@ -116,6 +121,7 @@ export default function BrownstoneLights() {
     const reset = (fade) => {
       if (r.state !== 'running') return;
       r.state = 'resetting';
+      figure.removeAttribute('data-lit');
       clearInterval(r.tick);
       r.timers.forEach(clearTimeout);
       r.timers = [];
@@ -144,6 +150,7 @@ export default function BrownstoneLights() {
     const start = () => {
       if (r.state !== 'idle') return;
       r.state = 'running';
+      figure.setAttribute('data-lit', 'true');
       r.t0 = performance.now();
       hit.setAttribute('aria-disabled', 'true');
       hit.setAttribute('aria-label', 'Lights are on');
@@ -176,11 +183,12 @@ export default function BrownstoneLights() {
       r.anims.forEach((a) => a.cancel());
       r.anims = [];
       r.state = 'idle';
+      figure.removeAttribute('data-lit');
     };
   }, []);
 
   return (
-    <figure className="brownstone">
+    <figure className="brownstone" ref={figureRef}>
       <div
         className="brownstone-stage"
         role="group"
@@ -222,6 +230,14 @@ export default function BrownstoneLights() {
       <figcaption ref={statusRef} className="brownstone-status" role="status">
         {START_TEXT}
       </figcaption>
+      <nav className="brownstone-actions" aria-label="Explore my work">
+        <Link to="/web-development" className="brownstone-cta">
+          Explore {getTitle('webdev')}
+        </Link>
+        <Link to="/graphic-design" className="brownstone-cta">
+          Explore {getTitle('graphicart')}
+        </Link>
+      </nav>
     </figure>
   );
 }

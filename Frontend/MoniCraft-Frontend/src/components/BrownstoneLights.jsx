@@ -67,7 +67,7 @@ const pctY = (v) => `${((v - VIEW.y) / VIEW.h) * 100}%`;
 const pctW = (v) => `${(v / VIEW.w) * 100}%`;
 const pctH = (v) => `${(v / VIEW.h) * 100}%`;
 
-const START_TEXT = 'Click the dial on the switch box to turn on the lights.';
+const START_TEXT = 'Pull the lever. Light the way for your community.';
 
 export default function BrownstoneLights() {
   const els = useRef({});
@@ -184,7 +184,7 @@ export default function BrownstoneLights() {
       <div
         className="brownstone-stage"
         role="group"
-        aria-label="A brownstone building with a switch box. Use the dial to turn on the lights."
+        aria-label="A brownstone building with a switch box. Use the lever to turn on the lights."
         style={{ aspectRatio: `${VIEW.w} / ${VIEW.h}` }}
       >
         {LAYERS.map((l) => (

@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getAbout, saveAbout } from '../api/aboutApi';
 import Paragraphs from '../components/common/Paragraphs';
+import TestimonialsSection from '../components/testimonials/TestimonialsSection';
 
 const DEFAULTS = {
   title: 'About Me',
@@ -25,6 +27,13 @@ export default function About() {
   const [form, setForm] = useState(DEFAULTS);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const location = useLocation();
+  // Open when arriving from the testimonials form (it sends showTestimonials)
+  const [showTestimonials, setShowTestimonials] = useState(
+    Boolean(location.state?.showTestimonials)
+  );
+  const testimonialsRef = useRef(null);
+  const scrolled = useRef(false);
 
   // Same background as the Home page (see globals.css)
   useEffect(() => {
@@ -49,6 +58,22 @@ export default function About() {
       ignore = true;
     };
   }, []);
+
+  // After saving a testimonial, scroll down to the testimonials once the page has loaded
+  useEffect(() => {
+    if (!view || scrolled.current || !location.state?.showTestimonials) return;
+    scrolled.current = true;
+    requestAnimationFrame(() =>
+      testimonialsRef.current?.scrollIntoView({ behavior: 'smooth' })
+    );
+  }, [view, location.state]);
+
+  const openTestimonials = () => {
+    setShowTestimonials(true);
+    requestAnimationFrame(() =>
+      testimonialsRef.current?.scrollIntoView({ behavior: 'smooth' })
+    );
+  };
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -135,6 +160,16 @@ export default function About() {
       {safeLink(view.photo) && (
         <img className="about-photo" src={view.photo} alt="Maleah Slade" />
       )}
+
+      <div ref={testimonialsRef} className="about-testimonials">
+        {showTestimonials ? (
+          <TestimonialsSection onClose={() => setShowTestimonials(false)} />
+        ) : (
+          <button type="button" className="cta-button" onClick={openTestimonials}>
+            Read Testimonials
+          </button>
+        )}
+      </div>
     </section>
   );
 }

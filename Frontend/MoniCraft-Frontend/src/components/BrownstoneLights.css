@@ -87,30 +87,6 @@
   margin-top: 1rem;
 }
 
-.brownstone-cta {
-  padding: 0.6rem 1.1rem;
-  border: 1px solid var(--color-home-text);
-  border-radius: 0.5rem;
-  background: transparent;
-  color: var(--color-home-text);
-  font-weight: 700;
-  text-decoration: none;
-  opacity: 0.75;
-  transition: background 0.4s, color 0.4s, opacity 0.4s;
-}
-
-.brownstone-cta:hover,
-.brownstone-cta:focus-visible {
-  opacity: 1;
-  background: var(--color-home-text);
-  color: var(--color-ink);
-}
-
-.brownstone-cta:focus-visible {
-  outline: 3px solid var(--color-home-text);
-  outline-offset: 3px;
-}
-
 .brownstone[data-lit] .brownstone-cta {
   opacity: 1;
   background: var(--color-home-text);
@@ -118,9 +94,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brownstone-cta {
-    transition: none;
-  }
   .brownstone-hit::before {
     animation: none;
   }

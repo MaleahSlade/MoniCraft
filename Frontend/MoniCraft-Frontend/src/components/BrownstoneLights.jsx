@@ -231,10 +231,10 @@ export default function BrownstoneLights() {
         {START_TEXT}
       </figcaption>
       <nav className="brownstone-actions" aria-label="Explore my work">
-        <Link to="/web-development" className="brownstone-cta">
+        <Link to="/web-development" className="cta-button brownstone-cta">
           Explore {getTitle('webdev')}
         </Link>
-        <Link to="/graphic-design" className="brownstone-cta">
+        <Link to="/graphic-design" className="cta-button brownstone-cta">
           Explore {getTitle('graphicart')}
         </Link>
       </nav>

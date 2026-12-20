@@ -937,3 +937,41 @@ html:has(body[data-theme='home'] .about) {
   background-repeat: repeat;
   background-blend-mode: normal;
 }
+
+/* Testimonials on the About Me page */
+.about-testimonials {
+  margin: 3rem auto 0;
+  padding-bottom: 2rem;
+}
+
+/* Outlined call-to-action button (Home explore buttons and the About testimonials button):
+   soft cream outline that fills in on hover or keyboard focus */
+.cta-button {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--color-home-text);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--color-home-text);
+  font-weight: 700;
+  text-decoration: none;
+  opacity: 0.75;
+  transition: background 0.4s, color 0.4s, opacity 0.4s;
+}
+
+.cta-button:hover,
+.cta-button:focus-visible {
+  opacity: 1;
+  background: var(--color-home-text);
+  color: var(--color-ink);
+}
+
+.cta-button:focus-visible {
+  outline: 3px solid var(--color-home-text);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-button {
+    transition: none;
+  }
+}

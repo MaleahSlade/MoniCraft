@@ -21,7 +21,7 @@ export default function Testimonials() {
   // Your testimonial, if you've already written one
   const mine = testimonials.find((t) => t.user?._id === user._id);
 
-  const goHome = () => navigate('/', { state: { showTestimonials: true } });
+  const goToAbout = () => navigate('/about', { state: { showTestimonials: true } });
 
   const handleSave = async (text) => {
     setError('');
@@ -32,7 +32,7 @@ export default function Testimonials() {
       } else {
         await createTestimonial(text);
       }
-      goHome();
+      goToAbout();
     } catch (err) {
       setError(err.response?.data?.message || 'Something went wrong.');
       setSubmitting(false);
@@ -45,7 +45,7 @@ export default function Testimonials() {
     setSubmitting(true);
     try {
       await deleteTestimonial(mine._id);
-      goHome();
+      goToAbout();
     } catch (err) {
       setError(err.response?.data?.message || 'Could not delete your testimonial.');
       setSubmitting(false);
@@ -64,7 +64,7 @@ export default function Testimonials() {
         isEdit={Boolean(mine)}
         onSave={handleSave}
         onDelete={handleDelete}
-        onCancel={() => navigate('/')}
+        onCancel={() => navigate('/about')}
         submitting={submitting}
       />
     </section>

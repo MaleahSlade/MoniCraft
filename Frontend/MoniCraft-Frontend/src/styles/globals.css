@@ -912,3 +912,16 @@ body[data-theme='manageprojects']:not([data-theme='home']) {
   background-repeat: repeat;
   background-blend-mode: normal;
 }
+
+/* "Back to Home" link at the bottom of the Web Development and Graphic Design pages */
+.projects-footer {
+  margin-top: 1rem;
+  padding-bottom: 2rem;
+  text-align: center;
+}
+
+.projects-footer .back-link {
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}

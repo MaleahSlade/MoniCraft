@@ -1,4 +1,5 @@
 import { useEffect } from 'react';                                   // ← NEW
+import { Link } from 'react-router-dom';
 import useProjects from '../hooks/useProjects';
 import ProjectGrid from '../components/projects/ProjectGrid';
 import EditableHeading from '../components/projects/EditableHeading';
@@ -22,6 +23,10 @@ export default function GraphicArt() {
       </header>
 
       <ProjectGrid projects={projects} loading={loading} error={error} />
+
+      <footer className="projects-footer">
+        <Link className="back-link" to="/">Back to Home</Link>
+      </footer>
     </section>
   );
 }

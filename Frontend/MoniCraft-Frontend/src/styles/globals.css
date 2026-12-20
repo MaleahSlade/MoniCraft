@@ -143,7 +143,7 @@ html:has(body[data-theme='home']) {
   justify-content: space-between;
   padding: 1rem 1.5rem;
   background: #0f1115;
-  color: #fff;
+  color: var(--color-home-text);
 }
 
 .navbar-brand {
@@ -206,7 +206,7 @@ html:has(body[data-theme='home']) {
   padding: 3rem 1rem;
   text-align: center;
   background: #0f1115;
-  color: #fff;
+  color: var(--color-home-text);
 }
 
 .site-footer :is(h1, h2, h3),
@@ -372,7 +372,7 @@ button:disabled {
   border-radius: 1rem;
   box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
   text-align: left;
-  color: #fff;
+  color: var(--color-home-text);
 }
 
 .project-card h2 {
@@ -491,7 +491,7 @@ button:disabled {
 
 .auth-page h1,
 .auth-page label {
-  color: #fff;
+  color: var(--color-home-text);
 }
 
 /* white heading here, so no white outline */
@@ -580,7 +580,7 @@ button:disabled {
   background: #1b1e24;
   border-radius: 0.5rem;
   text-align: left;
-  color: #fff; 
+  color: var(--color-home-text); 
 }
 
 .user-info {

@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useSections } from '../../context/SectionsContext';
 
 const LOGO_URL =
-  'https://res.cloudinary.com/l5rpfuut/image/upload/v1797799147/Cream_Folded_M.png';
+  'https://res.cloudinary.com/l5rpfuut/image/upload/v1797808638/Cream_Folded_M_2.png';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);

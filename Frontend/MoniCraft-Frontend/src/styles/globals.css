@@ -18,6 +18,10 @@
   --color-users: #E6D9FA;
   --color-projects-admin: #8EC5FA;
 
+  /* Home page: night navy background with warm off-white text */
+  --color-home-bg: #1E2A47;
+  --color-home-text: #FFF8E7;
+
   /* Home page water (lavender) */
   --color-water-light: #F1EAFD;
   --color-water-mid: #E3D6FA;
@@ -109,15 +113,18 @@ html:has(body[data-theme='manageprojects']) {
 }
 
 body[data-theme='home'] {
-  color: var(--color-heading);
+  color: var(--color-home-text);
 }
 
 html:has(body[data-theme='home']) {
-  background: #C2DAF2;
+  background: var(--color-home-bg);
 }
 
-.home h1 {
-  color: var(--color-heading);
+/* Home page title, subtitle and professional title (the About page shares .home) */
+.home h1,
+.home h3,
+.home .home-hero p {
+  color: var(--color-home-text);
 }
 
 /* keep the title and its edit button above the jar */
@@ -873,7 +880,7 @@ body[data-theme]:not([data-theme='home']) {
 /* Home page texture: faint white waves. The image is see-through white, so it is
    laid over the cream color normally (multiply would hide it). */
 html:has(body[data-theme='home']) {
-  background-image: url('../assets/home-texture.png');
+  background-image: url('../assets/home-texture-soft.png');
   background-size: auto;
   background-repeat: repeat;
   background-blend-mode: normal;

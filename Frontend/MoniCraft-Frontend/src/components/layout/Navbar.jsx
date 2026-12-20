@@ -38,9 +38,9 @@ export default function Navbar() {
       {open && (
         <nav className="menu">
           <NavLink to="/" onClick={close}>Home</NavLink>
+          <NavLink to="/about" onClick={close}>About Me</NavLink>
           <NavLink to="/web-development" onClick={close}>{getTitle('webdev')}</NavLink>
           <NavLink to="/graphic-design" onClick={close}>{getTitle('graphicart')}</NavLink>
-          <NavLink to="/about" onClick={close}>About Me</NavLink>
 
           {isOwner && (
             <>

@@ -1,0 +1,85 @@
+/* Brownstone light switch (Home page) */
+.brownstone {
+  margin: 1.5rem auto;
+  width: min(100%, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brownstone-stage {
+  position: relative;
+  width: 100%;
+}
+
+.brownstone-stage img {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.brownstone-lit {
+  opacity: 0;
+}
+
+/* the needle turns around the dot on the left of the dial */
+#brownstone-needle {
+  transform-origin: 8.7% 46.43%;
+  will-change: transform;
+}
+
+.brownstone-hit {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* pulsing ring that invites a click */
+.brownstone-hit::before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  opacity: 0;
+  animation: brownstone-pulse 2.2s ease-out infinite;
+}
+
+.brownstone-hit:focus-visible {
+  outline: 3px solid #1b2a41;
+  outline-offset: 3px;
+}
+
+.brownstone-hit[aria-disabled='true'] {
+  cursor: default;
+}
+
+.brownstone-hit[aria-disabled='true']::before {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes brownstone-pulse {
+  0% { transform: scale(0.7); opacity: 0.95; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.brownstone-status {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  text-align: center;
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brownstone-hit::before {
+    animation: none;
+  }
+}

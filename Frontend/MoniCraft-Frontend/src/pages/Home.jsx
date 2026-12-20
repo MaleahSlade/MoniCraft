@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import TestimonialsSection from '../components/testimonials/TestimonialsSection';
-import TurtleTank from '../components/TurtleTank';
 import HomeHero from '../components/HomeHero';
+import BrownstoneLights from '../components/BrownstoneLights';
 
 export default function Home() {
   const location = useLocation();
@@ -31,9 +31,7 @@ const openTestimonials = () => {
     <section className="home">
       <HomeHero />
 
-      <div className="terrarium-placeholder">
-  <TurtleTank onShowTestimonials={openTestimonials} />
-</div>
+      <BrownstoneLights />
 
 <div ref={testimonialsRef} style={{ minHeight: showTestimonials ? '60vh' : 0 }}>
   {showTestimonials && (

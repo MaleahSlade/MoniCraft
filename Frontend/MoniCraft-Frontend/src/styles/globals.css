@@ -925,3 +925,11 @@ body[data-theme='manageprojects']:not([data-theme='home']) {
   font-weight: 700;
   text-underline-offset: 4px;
 }
+
+/* About Me page: shares the Home colors, but uses a dimmer version of the wave texture from the other pages */
+html:has(body[data-theme='home'] .about) {
+  background-image: url('../assets/white-wave-dim.png');
+  background-size: auto;
+  background-repeat: repeat;
+  background-blend-mode: normal;
+}

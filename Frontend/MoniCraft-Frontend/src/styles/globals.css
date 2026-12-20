@@ -892,11 +892,12 @@ html:has(body[data-theme='home']) {
   background-blend-mode: normal;
 }
 
-/* Web Development and Graphic Design texture: small white waves laid over the page color.
+/* Web Development, Graphic Design and single project pages texture: small waves laid over the page color.
    The body paints the color, so the texture goes on the body, and it is laid on normally
    (multiply would hide it on these dark colors). */
 body[data-theme='webdev']:not([data-theme='home']),
-body[data-theme='graphicart']:not([data-theme='home']) {
+body[data-theme='graphicart']:not([data-theme='home']),
+body[data-theme='projectpage']:not([data-theme='home']) {
   background-image: url('../assets/white-wave.png');
   background-size: auto;
   background-repeat: repeat;

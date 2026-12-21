@@ -78,7 +78,7 @@ const pctY = (v) => `${((v - VIEW.y) / VIEW.h) * 100}%`;
 const pctW = (v) => `${(v / VIEW.w) * 100}%`;
 const pctH = (v) => `${(v / VIEW.h) * 100}%`;
 
-const START_TEXT = 'Pull the lever. Light the way for your community.';
+const START_TEXT = 'Pull the lever. Light the way for your neighbors.';
 
 export default function BrownstoneLights() {
   const { getTitle } = useSections();

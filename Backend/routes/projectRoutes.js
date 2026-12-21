@@ -5,7 +5,8 @@ import { authMiddleware, requireOwner } from '../utils/auth.js';
 const router = express.Router();
 
 // Only these fields can be set from a request
-const FIELDS = ['category', 'projectTitle', 'projectThumbnail', 'projectUrl', 'repoUrl',
+const FIELDS = ['category', 'projectTitle', 'projectThumbnail', 'detailImages',
+  'projectUrl', 'repoUrl',
   'projectDescription',
   'pageDescription', 'sections'];
 

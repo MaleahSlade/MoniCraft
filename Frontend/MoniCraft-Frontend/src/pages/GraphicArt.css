@@ -1,0 +1,130 @@
+/* Graphic Design page: one spread per project */
+.graphic-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 2rem;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.graphic-page .projects-intro {
+  margin-bottom: 3.5rem;
+}
+
+.graphic-page h1 {
+  margin-top: 0;
+}
+
+.graphic-page .projects-intro p {
+  max-width: 860px;
+  margin-bottom: 0;
+}
+
+.graphic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.graphic-project {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 36px;
+  padding-top: 32px;
+  border-top: 2px solid var(--color-home-text);
+}
+
+.graphic-project-text {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.graphic-project-text h2 {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.graphic-number {
+  /* The heading font has no real digits, so numbers use the body font */
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.graphic-page .graphic-project-text .paragraphs p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.graphic-link {
+  padding: 10px 0;
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+/* ---------- 1 to 4 pictures ---------- */
+.graphic-images {
+  flex: 2 1 560px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.graphic-images > a {
+  grid-column: span 6;
+}
+
+.graphic-images img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Two: side by side */
+.graphic-images.count-2 > a { grid-column: span 3; }
+.graphic-images.count-2 img { aspect-ratio: 4 / 5; }
+
+/* Three: one large, two below */
+.graphic-images.count-3 > a:not(:first-child) { grid-column: span 3; }
+.graphic-images.count-3 > a:not(:first-child) img { aspect-ratio: 4 / 3; }
+
+/* Four: one large, three below */
+.graphic-images.count-4 > a:not(:first-child) { grid-column: span 2; }
+.graphic-images.count-4 > a:not(:first-child) img { aspect-ratio: 1; }
+
+@media (max-width: 600px) {
+  .graphic-page {
+    padding: 2rem 1.25rem;
+  }
+
+  .graphic-page .projects-intro {
+    margin-bottom: 2rem;
+  }
+
+  .graphic-page .projects-intro p {
+    font-size: 17px;
+  }
+
+  .graphic-project {
+    gap: 20px;
+  }
+
+  .graphic-images {
+    gap: 10px;
+  }
+}
+
+/* The toolkit already ends with a line, so the first project doesn't need another */
+.graphic-page .projects-intro:has(.toolkit) ~ .graphic-list .graphic-project:first-child {
+  padding-top: 0;
+  border-top: 0;
+}

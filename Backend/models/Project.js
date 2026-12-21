@@ -16,6 +16,14 @@ const projectSchema = new mongoose.Schema(
     category: { type: String, enum: ['webdev', 'graphicart'], required: true },
     projectTitle: { type: String, trim: true },
     projectThumbnail: { type: String, required: true, trim: true }, // image URL
+    // Extra preview images for the overview card (graphic design shows 1-4 in total)
+    detailImages: {
+      type: [{ type: String, trim: true }],
+      validate: {
+        validator: (images) => images.length <= 3,
+        message: 'A project can have up to 4 preview images.',
+      },
+    },
     projectUrl: {
       type: String,
       trim: true,

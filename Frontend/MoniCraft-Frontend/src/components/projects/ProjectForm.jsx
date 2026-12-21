@@ -1,12 +1,14 @@
 import { useState } from 'react';
 
-// Only these six fields exist in your Project model
+// The fields this form edits
 const toFormValues = (project) => {
   const p = project ?? {};
   return {
     category: p.category ?? 'webdev',
     projectTitle: p.projectTitle ?? '',
     projectThumbnail: p.projectThumbnail ?? '',
+    // Always three boxes; empty ones are dropped when saving
+    detailImages: [0, 1, 2].map((i) => p.detailImages?.[i] ?? ''),
     projectUrl: p.projectUrl ?? '',
     repoUrl: p.repoUrl ?? '',
     projectDescription: p.projectDescription ?? '',
@@ -19,9 +21,17 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel, submitt
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
+  const changeDetailImage = (index, value) =>
+    setForm({ ...form, detailImages: form.detailImages.map((url, i) => (i === index ? value : url)) });
+
+  const isGraphic = form.category === 'graphicart';
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSubmit(form);
+    const { detailImages, ...data } = form;
+    // Only graphic design cards use the extra images
+    if (isGraphic) data.detailImages = detailImages.filter((url) => url.trim());
+    onSubmit(data);
   };
 
   return (
@@ -42,7 +52,7 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel, submitt
       </label>
 
       <label>
-        Thumbnail image URL
+        {isGraphic ? 'Preview image 1 (main) URL' : 'Thumbnail image URL'}
         <input
           type="url"
           name="projectThumbnail"
@@ -51,6 +61,14 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel, submitt
           required
         />
       </label>
+
+      {isGraphic &&
+        form.detailImages.map((url, i) => (
+          <label key={i}>
+            Preview image {i + 2} URL (optional)
+            <input type="url" value={url} onChange={(e) => changeDetailImage(i, e.target.value)} />
+          </label>
+        ))}
 
       <label>
         Project URL {form.category === 'webdev' ? '' : '(optional)'}

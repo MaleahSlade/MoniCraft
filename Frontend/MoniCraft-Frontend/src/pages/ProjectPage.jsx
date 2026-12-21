@@ -71,6 +71,7 @@ function ProjectView({ id }) {
   }
 
   const liveUrl = safeLink(project.projectUrl);
+  const repoUrl = safeLink(project.repoUrl);
   const sections = project.sections ?? [];
 
   return (
@@ -90,7 +91,7 @@ function ProjectView({ id }) {
         )}
       </header>
 
-      {(project.pageDescription || liveUrl) && (
+      {(project.pageDescription || liveUrl || repoUrl) && (
         <section className="project-page-description">
           {project.pageDescription && (
             <>
@@ -98,10 +99,19 @@ function ProjectView({ id }) {
               <Paragraphs text={project.pageDescription} />
             </>
           )}
-          {liveUrl && (
-            <a href={liveUrl} target="_blank" rel="noopener noreferrer">
-              View live project →
-            </a>
+          {(liveUrl || repoUrl) && (
+            <div className="project-page-links">
+              {liveUrl && (
+                <a href={liveUrl} target="_blank" rel="noopener noreferrer">
+                  View live project →
+                </a>
+              )}
+              {repoUrl && (
+                <a href={repoUrl} target="_blank" rel="noopener noreferrer">
+                  View repository →
+                </a>
+              )}
+            </div>
           )}
         </section>
       )}

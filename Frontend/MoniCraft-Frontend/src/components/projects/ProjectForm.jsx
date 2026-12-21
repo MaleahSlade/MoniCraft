@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-// Only these five fields exist in your Project model
+// Only these six fields exist in your Project model
 const toFormValues = (project) => {
   const p = project ?? {};
   return {
@@ -8,6 +8,7 @@ const toFormValues = (project) => {
     projectTitle: p.projectTitle ?? '',
     projectThumbnail: p.projectThumbnail ?? '',
     projectUrl: p.projectUrl ?? '',
+    repoUrl: p.repoUrl ?? '',
     projectDescription: p.projectDescription ?? '',
   };
 };
@@ -60,6 +61,11 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel, submitt
           onChange={handleChange}
           required={form.category === 'webdev'}
         />
+      </label>
+
+      <label>
+        Repository URL (optional)
+        <input type="url" name="repoUrl" value={form.repoUrl} onChange={handleChange} />
       </label>
 
       <label>

@@ -24,6 +24,7 @@ const projectSchema = new mongoose.Schema(
         return this.category === 'webdev';
       },
     },
+    repoUrl: { type: String, trim: true }, // code repository link (optional)
     projectDescription: { type: String, trim: true },
     // Shown only on the project's own page
     pageDescription: { type: String, trim: true },

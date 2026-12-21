@@ -14,6 +14,7 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
     projectDescription: project.projectDescription ?? '',
     pageDescription: project.pageDescription ?? '',
     projectUrl: project.projectUrl ?? '',
+    repoUrl: project.repoUrl ?? '',
   });
   const [blocks, setBlocks] = useState(() =>
     project.sections?.length ? project.sections.map(newBlock) : [newBlock()]
@@ -78,6 +79,11 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
           onChange={handleChange}
           required={project.category === 'webdev'}
         />
+      </label>
+
+      <label>
+        Repository link (optional)
+        <input type="url" name="repoUrl" value={form.repoUrl} onChange={handleChange} />
       </label>
 
       {blocks.map((b, i) => (

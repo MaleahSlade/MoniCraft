@@ -20,6 +20,7 @@ import streetLamp from '../assets/brownstone/street-lamp.png';
 import box from '../assets/brownstone/box.png';
 import bolt from '../assets/brownstone/bolt.png';
 import needle from '../assets/brownstone/needle.png';
+import SpeechBubbles from './SpeechBubbles';
 import './BrownstoneLights.css';
 
 // Every layer sits at x, y with width w and height h, measured in pixels on the
@@ -62,6 +63,14 @@ const ORDER = [
   ['lit-2nd', 4300],
   ['street-glow', 5700],
   ['porch-glow', 6900],
+];
+
+// When each window is fully lit, so its speech bubbles switch to their "lights on" lines
+const BUBBLES_AT = [
+  ['data-lit-third', 1800],
+  ['data-lit-first', 2200],
+  ['data-lit-base', 3450],
+  ['data-lit-second', 4650],
 ];
 
 const pctX = (v) => `${((v - VIEW.x) / VIEW.w) * 100}%`;
@@ -122,6 +131,7 @@ export default function BrownstoneLights() {
       if (r.state !== 'running') return;
       r.state = 'resetting';
       figure.removeAttribute('data-lit');
+      BUBBLES_AT.forEach(([name]) => figure.removeAttribute(name));
       clearInterval(r.tick);
       r.timers.forEach(clearTimeout);
       r.timers = [];
@@ -169,6 +179,9 @@ export default function BrownstoneLights() {
       );
       r.anims.push(flicker(e.bolt, 500));
       ORDER.forEach(([n, d], i) => r.anims.push(i === 0 ? flicker(e[n], d) : fadeIn(e[n], d)));
+      BUBBLES_AT.forEach(([name, d]) =>
+        r.timers.push(setTimeout(() => figure.setAttribute(name, ''), d))
+      );
       r.timers.push(setTimeout(() => reset(700), HOLD));
       r.tick = setInterval(update, 250);
       update();
@@ -184,6 +197,7 @@ export default function BrownstoneLights() {
       r.anims = [];
       r.state = 'idle';
       figure.removeAttribute('data-lit');
+      BUBBLES_AT.forEach(([name]) => figure.removeAttribute(name));
     };
   }, []);
 
@@ -214,6 +228,7 @@ export default function BrownstoneLights() {
             }}
           />
         ))}
+        <SpeechBubbles />
         <button
           ref={hitRef}
           type="button"

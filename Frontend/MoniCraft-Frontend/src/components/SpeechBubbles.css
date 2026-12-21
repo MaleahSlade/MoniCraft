@@ -1,0 +1,170 @@
+/* Speech bubbles on the brownstone (Home page).
+   Positions are percentages of the drawing, so they move and scale with it. */
+.brownstone-stage {
+  container-type: inline-size;
+}
+
+.speech {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.speech-state {
+  position: absolute;
+  inset: 0;
+}
+
+.speech-state img {
+  width: 100%;
+  height: 100%;
+}
+
+/* the text sits in the body of the bubble, above the tail */
+.speech-state p {
+  position: absolute;
+  left: 11.7%;
+  top: 0;
+  width: 85.8%;
+  height: 79%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: min(2.5cqw, 19px);
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  color: #12152a;
+}
+
+/* lights off: grey and italic. lights on: white and bold */
+.speech-off p {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.speech-on p {
+  font-weight: 600;
+}
+
+.speech-child p {
+  left: 2.5%;
+}
+
+.speech-woman-base p {
+  left: 3.1%;
+  width: 93.8%;
+  height: 77.6%;
+  font-size: min(2.22cqw, 17px);
+}
+
+/* each bubble switches when its own window lights up */
+.speech-on,
+.brownstone[data-lit-third] .speech-third .speech-off,
+.brownstone[data-lit-second] .speech-second .speech-off,
+.brownstone[data-lit-first] .speech-first .speech-off,
+.brownstone[data-lit-base] .speech-base .speech-off {
+  visibility: hidden;
+}
+
+.brownstone[data-lit-third] .speech-third .speech-on,
+.brownstone[data-lit-second] .speech-second .speech-on,
+.brownstone[data-lit-first] .speech-first .speech-on,
+.brownstone[data-lit-base] .speech-base .speech-on {
+  visibility: visible;
+  animation: speech-pop 0.6s ease-out;
+}
+
+.speech-woman-base .speech-state {
+  transform-origin: 90% 100%;
+}
+
+@keyframes speech-pop {
+  0% { transform: scale(0.7); }
+  55% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+.speech-woman-top {
+  left: 52.1%;
+  top: 4.0%;
+  width: 33.3%;
+  height: 15.5%;
+}
+
+.speech-child {
+  left: -0.5%;
+  top: 25.7%;
+  width: 33.3%;
+  height: 15.5%;
+}
+
+.speech-dog {
+  left: 67.6%;
+  top: 25.7%;
+  width: 33.3%;
+  height: 15.5%;
+}
+
+.speech-cat {
+  left: 54.3%;
+  top: 49.5%;
+  width: 33.3%;
+  height: 15.5%;
+}
+
+.speech-woman-base {
+  left: 45.5%;
+  top: 72.3%;
+  width: 18.0%;
+  height: 14.1%;
+}
+
+/* phones: only the three people, with bigger bubbles so the words stay readable */
+@media (max-width: 600px) {
+  .speech-pet {
+    display: none;
+  }
+
+  .speech-woman-top {
+    left: 51.6%;
+    top: 0.7%;
+    width: 40.5%;
+    height: 18.9%;
+  }
+
+  .speech-child {
+    left: 36.8%;
+    top: 20.9%;
+    width: 40.5%;
+    height: 18.9%;
+  }
+
+  .speech-woman-base {
+    left: 36.1%;
+    top: 69.1%;
+    width: 27.9%;
+    height: 17.4%;
+  }
+
+  .speech-state p {
+    font-size: 3.9cqw;
+    line-height: 1.2;
+  }
+
+  .speech-child p {
+    left: 11.7%;
+  }
+
+  .speech-woman-base p {
+    font-size: 3.6cqw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brownstone .speech .speech-on {
+    animation: none;
+  }
+}

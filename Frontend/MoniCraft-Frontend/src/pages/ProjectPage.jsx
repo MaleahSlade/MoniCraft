@@ -87,12 +87,12 @@ function ProjectView({ id }) {
           <div className="project-page-links">
             {liveUrl && (
               <a href={liveUrl} target="_blank" rel="noopener noreferrer">
-                View live project →
+                View live project
               </a>
             )}
             {repoUrl && (
               <a href={repoUrl} target="_blank" rel="noopener noreferrer">
-                View repository →
+                View repository
               </a>
             )}
           </div>

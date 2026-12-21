@@ -57,7 +57,7 @@
   left: 3.1%;
   width: 93.8%;
   height: 77.6%;
-  font-size: min(2.22cqw, 17px);
+  font-size: min(2.55cqw, 19px);
 }
 
 /* each bubble switches when its own window lights up */
@@ -116,10 +116,10 @@
 }
 
 .speech-woman-base {
-  left: 45.5%;
+  left: 42.5%;
   top: 72.3%;
-  width: 18.0%;
-  height: 14.1%;
+  width: 21%;
+  height: 15.3%;
 }
 
 /* phones: only the three people, with bigger bubbles so the words stay readable */
@@ -136,17 +136,17 @@
   }
 
   .speech-child {
-    left: -3.8%;
-    top: 22.3%;
-    width: 36.8%;
-    height: 18.9%;
+    left: 4.3%;
+    top: 22.7%;
+    width: 29%;
+    height: 18.5%;
   }
 
   .speech-woman-base {
-    left: 36.1%;
+    left: 32%;
     top: 69.1%;
-    width: 27.9%;
-    height: 17.4%;
+    width: 32%;
+    height: 19%;
   }
 
   .speech-state p {
@@ -155,11 +155,14 @@
   }
 
   .speech-child p {
-    font-size: 3.5cqw;
+    left: 3.1%;
+    width: 93.8%;
+    height: 77.6%;
+    font-size: 3cqw;
   }
 
   .speech-woman-base p {
-    font-size: 3.6cqw;
+    font-size: 4cqw;
   }
 }
 

@@ -51,11 +51,13 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
       change: i.change ?? '',
     })),
   }));
+  // Always offer one empty feedback and change pair
+  const iterations = study.iterations.length ? study.iterations : [{ feedback: '', change: '' }];
 
   const changeIteration = (index, field, value) =>
     setStudy({
       ...study,
-      iterations: study.iterations.map((item, i) => (i === index ? { ...item, [field]: value } : item)),
+      iterations: iterations.map((item, i) => (i === index ? { ...item, [field]: value } : item)),
     });
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -152,7 +154,7 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
               )}
             </label>
           ))}
-          {study.iterations.map((item, i) => (
+          {iterations.map((item, i) => (
             <div key={i}>
               <label>
                 Feedback {i + 1}
@@ -166,7 +168,7 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
           ))}
           <button
             type="button"
-            onClick={() => setStudy({ ...study, iterations: [...study.iterations, { feedback: '', change: '' }] })}
+            onClick={() => setStudy({ ...study, iterations: [...iterations, { feedback: '', change: '' }] })}
           >
             Add feedback and change
           </button>

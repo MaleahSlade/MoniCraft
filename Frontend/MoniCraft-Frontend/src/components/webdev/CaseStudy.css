@@ -1,0 +1,75 @@
+/* Web Development project pages */
+body[data-theme='projectpage'][data-layout='casestudy'],
+html:has(body[data-layout='casestudy']) {
+  background-color: #fff8e6;
+}
+
+.project-page:has(.case) { max-width: 1040px; }
+
+.case { display: flex; flex-direction: column; gap: 3.5rem; }
+.case > .back-link { align-self: flex-start; margin-bottom: -2rem; }
+.case h2 { margin: 0 0 1rem; }
+.case h3 { margin: 0 0 0.5rem; font-size: 22px; }
+.case p, .case li, .case dd { font-size: 19px; line-height: 1.6; }
+.case p { margin: 0 0 1rem; }
+.case figure { margin: 0; }
+.case img { display: block; width: 100%; height: auto; border-radius: 0.75rem; }
+.case figcaption { margin-top: 0.5rem; font-size: 16px; }
+
+.case-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem; }
+.case-hero > div { flex: 1 1 320px; min-width: 0; }
+.case-hero > figure { flex: 1 1 420px; min-width: 0; }
+.case-hero h1 { margin-top: 0; font-size: clamp(40px, 5vw, 52px); }
+
+.case-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin: 1.5rem 0; font-weight: 700; }
+.project-page .case-button {
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  background: var(--color-dark-gray);
+  color: var(--color-home-text);
+  text-decoration: none;
+}
+
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 1.25rem 0;
+  border-block: 2px solid var(--color-dark-gray);
+}
+.case-facts dt { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.case-facts dd { margin: 0; }
+
+.case-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.case-cards li, .case-part, .case-fold {
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid #e3dcc8;
+  border-radius: 0.875rem;
+}
+
+.case-columns, .case-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+.case-columns + .case-columns { margin-top: 1.25rem; }
+
+.case-fold summary { cursor: pointer; font-size: 19px; font-weight: 700; }
+.case-fold[open] summary { margin-bottom: 1rem; }
+.case blockquote { margin: 0 0 1.25rem; font-size: 24px; font-style: italic; }
+.case section > * + h2 { margin-top: 2rem; }
+
+/* Owner-only reminders */
+.case-prompt { padding: 0.75rem 1rem; border: 2px dashed #7a5d00; border-radius: 0.75rem; background: #fff; color: #5c4600; font-size: 18px; }
+.case-prompt strong { display: block; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+section > .case-prompt { margin-bottom: 1.25rem; }

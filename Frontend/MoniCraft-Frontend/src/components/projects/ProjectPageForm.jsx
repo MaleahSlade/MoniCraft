@@ -1,5 +1,19 @@
 import { useRef, useState } from 'react';
 
+// Optional case study boxes for Web Development projects
+const STUDY_FIELDS = {
+  heroImage: 'Top image URL (leave empty to use the card thumbnail)',
+  role: 'My role',
+  collaborator: 'Collaborator',
+  problem: 'The problem you were solving',
+  challenge: 'Hardest part: what went wrong',
+  tried: 'Hardest part: what I tried',
+  fix: 'Hardest part: what fixed it',
+  quote: 'Quote from a user or tester',
+  outcome: 'What happened',
+  next: 'What is next',
+};
+
 export default function ProjectPageForm({ project, onSave, onCancel, saving, error }) {
   const nextKey = useRef(0);
   const newBlock = (s = {}) => ({
@@ -20,6 +34,20 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
     project.sections?.length ? project.sections.map(newBlock) : [newBlock()]
   );
 
+  const [study, setStudy] = useState(() => ({
+    ...Object.fromEntries(Object.keys(STUDY_FIELDS).map((f) => [f, project.caseStudy?.[f] ?? ''])),
+    iterations: (project.caseStudy?.iterations ?? []).map((i) => ({
+      feedback: i.feedback ?? '',
+      change: i.change ?? '',
+    })),
+  }));
+
+  const changeIteration = (index, field, value) =>
+    setStudy({
+      ...study,
+      iterations: study.iterations.map((item, i) => (i === index ? { ...item, [field]: value } : item)),
+    });
+
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const changeBlock = (key, field, value) =>
@@ -37,7 +65,9 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
     const sections = blocks
       .map(({ image, title, text }) => ({ image, title, text }))
       .filter((b) => b.image.trim() || b.title.trim() || b.text.trim());
-    onSave({ ...form, sections });
+    const iterations = study.iterations.filter((i) => i.feedback.trim() || i.change.trim());
+    const caseStudy = project.category === 'webdev' ? { ...study, iterations } : undefined;
+    onSave({ ...form, sections, caseStudy });
   };
 
   return (
@@ -85,6 +115,52 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
         Repository link (optional)
         <input type="url" name="repoUrl" value={form.repoUrl} onChange={handleChange} />
       </label>
+
+      {project.category === 'webdev' && (
+        <fieldset>
+          <legend>Case study (optional, empty boxes are not shown)</legend>
+          <p>
+            In the project description, start a line with * for a bullet or 1. for a step. End a
+            short line with : for a heading. A line of dashes (-----) folds away everything below it.
+          </p>
+          {Object.entries(STUDY_FIELDS).map(([field, label]) => (
+            <label key={field}>
+              {label}
+              {field === 'heroImage' || field === 'role' || field === 'collaborator' ? (
+                <input
+                  type={field === 'heroImage' ? 'url' : 'text'}
+                  value={study[field]}
+                  onChange={(e) => setStudy({ ...study, [field]: e.target.value })}
+                />
+              ) : (
+                <textarea
+                  rows={3}
+                  value={study[field]}
+                  onChange={(e) => setStudy({ ...study, [field]: e.target.value })}
+                />
+              )}
+            </label>
+          ))}
+          {study.iterations.map((item, i) => (
+            <div key={i}>
+              <label>
+                Feedback {i + 1}
+                <textarea rows={2} value={item.feedback} onChange={(e) => changeIteration(i, 'feedback', e.target.value)} />
+              </label>
+              <label>
+                What I changed
+                <textarea rows={2} value={item.change} onChange={(e) => changeIteration(i, 'change', e.target.value)} />
+              </label>
+            </div>
+          ))}
+          <button
+            type="button"
+            onClick={() => setStudy({ ...study, iterations: [...study.iterations, { feedback: '', change: '' }] })}
+          >
+            Add feedback and change
+          </button>
+        </fieldset>
+      )}
 
       {blocks.map((b, i) => (
         <fieldset key={b.key}>

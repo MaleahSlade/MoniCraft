@@ -37,6 +37,20 @@ const projectSchema = new mongoose.Schema(
     // Shown only on the project's own page
     pageDescription: { type: String, trim: true },
     sections: [sectionSchema],
+    // Web development case study (all optional; empty parts are not shown)
+    caseStudy: {
+      heroImage: { type: String, trim: true }, // large image URL at the top
+      role: { type: String, trim: true },
+      collaborator: { type: String, trim: true },
+      problem: { type: String, trim: true },
+      iterations: [{ _id: false, feedback: { type: String, trim: true }, change: { type: String, trim: true } }],
+      challenge: { type: String, trim: true },
+      tried: { type: String, trim: true },
+      fix: { type: String, trim: true },
+      quote: { type: String, trim: true },
+      outcome: { type: String, trim: true },
+      next: { type: String, trim: true },
+    },
   },
   { timestamps: true }
 );

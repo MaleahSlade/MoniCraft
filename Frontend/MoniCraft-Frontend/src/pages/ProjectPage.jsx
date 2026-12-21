@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useSections } from '../context/SectionsContext';
 import { getProject, updateProject } from '../api/projectsApi';
 import ProjectPageForm from '../components/projects/ProjectPageForm';
+import CaseStudy from '../components/webdev/CaseStudy';
 
 // The general project page for each category
 const CATEGORY_PAGES = {
@@ -66,6 +67,26 @@ function ProjectView({ id }) {
         onCancel={() => setEditing(false)}
         saving={saving}
         error={saveError}
+      />
+    );
+  }
+
+  if (project.category === 'webdev') {
+    return (
+      <CaseStudy
+        project={project}
+        backLink={
+          <Link className="back-link" to={CATEGORY_PAGES.webdev}>
+            ← Back to {getTitle('webdev')}
+          </Link>
+        }
+        ownerTools={
+          isOwner && (
+            <button type="button" onClick={() => setEditing(true)}>
+              Edit page
+            </button>
+          )
+        }
       />
     );
   }

@@ -83,6 +83,20 @@ function ProjectView({ id }) {
           </Link>
         )}
         <h1>{project.projectTitle || 'Untitled project'}</h1>
+        {(liveUrl || repoUrl) && (
+          <div className="project-page-links">
+            {liveUrl && (
+              <a href={liveUrl} target="_blank" rel="noopener noreferrer">
+                View live project →
+              </a>
+            )}
+            {repoUrl && (
+              <a href={repoUrl} target="_blank" rel="noopener noreferrer">
+                View repository →
+              </a>
+            )}
+          </div>
+        )}
         <Paragraphs text={project.projectDescription} />
         {isOwner && (
           <button type="button" onClick={() => setEditing(true)}>
@@ -91,28 +105,10 @@ function ProjectView({ id }) {
         )}
       </header>
 
-      {(project.pageDescription || liveUrl || repoUrl) && (
+      {project.pageDescription && (
         <section className="project-page-description">
-          {project.pageDescription && (
-            <>
-              <h2>Project Description</h2>
-              <Paragraphs text={project.pageDescription} />
-            </>
-          )}
-          {(liveUrl || repoUrl) && (
-            <div className="project-page-links">
-              {liveUrl && (
-                <a href={liveUrl} target="_blank" rel="noopener noreferrer">
-                  View live project →
-                </a>
-              )}
-              {repoUrl && (
-                <a href={repoUrl} target="_blank" rel="noopener noreferrer">
-                  View repository →
-                </a>
-              )}
-            </div>
-          )}
+          <h2>Project Description</h2>
+          <Paragraphs text={project.pageDescription} />
         </section>
       )}
 

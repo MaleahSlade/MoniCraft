@@ -1,9 +1,12 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import useProjects from '../hooks/useProjects';
-import ProjectGrid from '../components/projects/ProjectGrid';
+import WebProjectGrid from '../components/webdev/WebProjectGrid';
+import Toolkit from '../components/webdev/Toolkit';
 import EditableHeading from '../components/projects/EditableHeading';
 import EditableDescription from '../components/projects/EditableDescription';
+import { splitToolkit } from '../utils/webdevText';
+import './WebDev.css';
 
 export default function WebDev() {
   const { projects, loading, error } = useProjects('webdev');
@@ -16,13 +19,24 @@ export default function WebDev() {
   }, []);
 
   return (
-    <section className="projects-page">
+    <section className="webdev-page">
       <header className="projects-intro">
         <EditableHeading section="webdev" />
-        <EditableDescription section="webdev" />
+        <EditableDescription
+          section="webdev"
+          renderShown={(text) => {
+            const { intro, groups } = splitToolkit(text);
+            return (
+              <>
+                <p>{intro}</p>
+                {groups.length > 0 && <Toolkit groups={groups} />}
+              </>
+            );
+          }}
+        />
       </header>
 
-      <ProjectGrid projects={projects} loading={loading} error={error} />
+      <WebProjectGrid projects={projects} loading={loading} error={error} />
 
       <footer className="projects-footer">
         <Link className="back-link" to="/">Back to Home</Link>

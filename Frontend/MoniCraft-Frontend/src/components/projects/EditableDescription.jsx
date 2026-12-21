@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useSections } from '../../context/SectionsContext';
 
-export default function EditableDescription({ section }) {
+// renderShown lets a page lay out the saved text its own way
+export default function EditableDescription({ section, renderShown }) {
   const { isOwner } = useAuth();
   const { loading, getDescription, hasCustomDescription, save, resetDescription } = useSections();
   const [editing, setEditing] = useState(false);
@@ -84,7 +85,7 @@ export default function EditableDescription({ section }) {
 
   return (
     <>
-      <p>{shown}</p>
+      {renderShown ? renderShown(shown) : <p>{shown}</p>}
       {isOwner && (
         <button type="button" className="btn-link" onClick={startEdit}>
           {custom ? 'Edit description' : 'Add custom description'}

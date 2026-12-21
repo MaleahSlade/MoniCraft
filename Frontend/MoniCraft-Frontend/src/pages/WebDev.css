@@ -1,0 +1,168 @@
+/* Web Development page layout. Graphic Design keeps the shared styles in globals.css. */
+.webdev-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 2rem;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.webdev-page .projects-intro {
+  margin-bottom: 3.5rem;
+}
+
+.webdev-page h1 {
+  margin-top: 0;
+}
+
+.webdev-page .projects-intro p {
+  max-width: 820px;
+  margin-bottom: 0;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-tags li {
+  padding: 4px 12px;
+  border: 1px solid var(--color-home-text);
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* ---------- Toolkit ---------- */
+.toolkit {
+  margin-top: 3.5rem;
+}
+
+.toolkit-full {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--color-home-text);
+}
+
+.webdev-page .projects-intro .toolkit-name {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.toolkit .toolkit-core,
+.toolkit .toolkit-toggle {
+  display: none;
+}
+
+/* ---------- Project cards ---------- */
+.webdev-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 3.5rem;
+}
+
+.webdev-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  background: var(--color-dark-gray);
+  border-radius: 18px;
+}
+
+.webdev-card > a:first-child {
+  align-self: stretch;
+}
+
+.webdev-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+}
+
+.webdev-card h2 {
+  margin: 0;
+  font-size: 28px;
+  overflow-wrap: break-word;
+}
+
+.webdev-card .paragraphs p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Sits at the bottom, so links line up across a row */
+.webdev-card-link {
+  margin-top: auto;
+  padding: 10px 0;
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .webdev-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Phones: short skills line, full toolkit behind a button ---------- */
+@media (max-width: 600px) {
+  .webdev-page {
+    padding: 2rem 1.25rem;
+  }
+
+  .webdev-page .projects-intro {
+    margin-bottom: 2rem;
+  }
+
+  .webdev-page .projects-intro p {
+    font-size: 17px;
+  }
+
+  .webdev-page .projects-intro .toolkit-name {
+    font-size: 15px;
+  }
+
+  .toolkit {
+    margin-top: 2rem;
+  }
+
+  .toolkit .toolkit-core {
+    display: flex;
+  }
+
+  .toolkit .toolkit-toggle {
+    display: inline-block;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .toolkit .toolkit-full {
+    display: none;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 8px;
+  }
+
+  .toolkit.is-open .toolkit-full {
+    display: grid;
+  }
+}

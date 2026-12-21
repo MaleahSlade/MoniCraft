@@ -14,6 +14,16 @@ const STUDY_FIELDS = {
   next: 'What is next',
 };
 
+const STUDY_HINTS = {
+  problem: 'What you wanted to solve, in one or two sentences. What was your user finding hard, and why did the existing options not work for them?',
+  challenge: 'The thing that was hardest to get working',
+  tried: 'Your attempts, including any that missed',
+  fix: 'The fix, and how you knew it worked',
+  quote: '"A short quote from your user or tester"',
+  outcome: 'What you saw: how long they used it, what they came back to, what improved',
+  next: 'What they asked for next, or what you would change',
+};
+
 export default function ProjectPageForm({ project, onSave, onCancel, saving, error }) {
   const nextKey = useRef(0);
   const newBlock = (s = {}) => ({
@@ -135,6 +145,7 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
               ) : (
                 <textarea
                   rows={3}
+                  placeholder={STUDY_HINTS[field]}
                   value={study[field]}
                   onChange={(e) => setStudy({ ...study, [field]: e.target.value })}
                 />
@@ -145,11 +156,11 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
             <div key={i}>
               <label>
                 Feedback {i + 1}
-                <textarea rows={2} value={item.feedback} onChange={(e) => changeIteration(i, 'feedback', e.target.value)} />
+                <textarea rows={2} placeholder="Something they struggled with, in their words if you have them" value={item.feedback} onChange={(e) => changeIteration(i, 'feedback', e.target.value)} />
               </label>
               <label>
                 What I changed
-                <textarea rows={2} value={item.change} onChange={(e) => changeIteration(i, 'change', e.target.value)} />
+                <textarea rows={2} placeholder="The change you made, and whether it helped" value={item.change} onChange={(e) => changeIteration(i, 'change', e.target.value)} />
               </label>
             </div>
           ))}

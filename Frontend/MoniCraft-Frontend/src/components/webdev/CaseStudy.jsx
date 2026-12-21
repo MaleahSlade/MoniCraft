@@ -44,7 +44,7 @@ function Figure({ image, title, text, className }) {
   );
 }
 
-// Placeholder shown to everyone until the box is filled in
+// Reminder of what to write. Only the Site Owner sees these, and only while a box is empty.
 function Prompt({ number, children }) {
   return (
     <div className="case-prompt">
@@ -67,6 +67,8 @@ function Part({ title, text, number, prompt }) {
 
 // The layout every Web Development project page uses
 export default function CaseStudy({ project, backLink, ownerTools }) {
+  // ownerTools is only passed to the Site Owner
+  const owner = Boolean(ownerTools);
   const study = project.caseStudy ?? {};
   const summary = splitTagLine(project.projectDescription ?? '', 'tech stack');
   const description = splitTagLine(project.pageDescription ?? '', 'skills demonstrated');
@@ -85,7 +87,7 @@ export default function CaseStudy({ project, backLink, ownerTools }) {
   ].filter(([, value]) => value?.trim());
 
   const saved = (study.iterations ?? []).filter((i) => i.feedback || i.change);
-  const iterations = saved.length === 0 ? [{}] : saved;
+  const iterations = owner && saved.length === 0 ? [{}] : saved;
 
   // Cream background for case study pages (see CaseStudy.css)
   useEffect(() => {
@@ -131,6 +133,7 @@ export default function CaseStudy({ project, backLink, ownerTools }) {
         </dl>
       )}
 
+      {(study.problem || owner) && (
       <section>
           <h2>The Problem</h2>
           {study.problem ? (
@@ -142,6 +145,7 @@ export default function CaseStudy({ project, backLink, ownerTools }) {
             </Prompt>
           )}
         </section>
+      )}
 
       {main.trim() && (
         <section>
@@ -150,24 +154,28 @@ export default function CaseStudy({ project, backLink, ownerTools }) {
         </section>
       )}
 
+      {iterations.length > 0 && (
       <section>
           <h2>Feedback and Changes</h2>
           {iterations.map((item, i) => (
             <div className="case-columns" key={i}>
-              <Part title="What they said or struggled with" text={item.feedback} number={2} prompt="Something they struggled with, in their words if you have them" />
-              <Part title="What I changed" text={item.change} number={2} prompt="The change you made, and whether it helped" />
+              <Part title="What they said or struggled with" text={item.feedback} number={2} prompt={owner ? "Something they struggled with, in their words if you have them" : undefined} />
+              <Part title="What I changed" text={item.change} number={2} prompt={owner ? "The change you made, and whether it helped" : undefined} />
             </div>
           ))}
         </section>
+      )}
 
+      {(owner || study.challenge || study.tried || study.fix) && (
       <section>
           <h2>The Hardest Part</h2>
           <div className="case-columns">
-            <Part title="What went wrong" text={study.challenge} number={3} prompt="The thing that was hardest to get working" />
-            <Part title="What I tried" text={study.tried} number={3} prompt="Your attempts, including any that missed" />
-            <Part title="What fixed it" text={study.fix} number={3} prompt="The fix, and how you knew it worked" />
+            <Part title="What went wrong" text={study.challenge} number={3} prompt={owner ? "The thing that was hardest to get working" : undefined} />
+            <Part title="What I tried" text={study.tried} number={3} prompt={owner ? "Your attempts, including any that missed" : undefined} />
+            <Part title="What fixed it" text={study.fix} number={3} prompt={owner ? "The fix, and how you knew it worked" : undefined} />
           </div>
         </section>
+      )}
 
       {others.length > 0 && (
         <section className="case-gallery">
@@ -182,15 +190,17 @@ export default function CaseStudy({ project, backLink, ownerTools }) {
         </details>
       )}
 
+      {(owner || study.quote || study.outcome || study.next) && (
       <section>
           <h2>The Result</h2>
           {study.quote && <blockquote>{study.quote}</blockquote>}
-          {!study.quote && <Prompt number={4}>“A short quote from your user or tester”</Prompt>}
+          {!study.quote && owner && <Prompt number={4}>“A short quote from your user or tester”</Prompt>}
           <div className="case-columns">
-            <Part title="What happened" text={study.outcome} number={4} prompt="What you saw: how long they used it, what they came back to, what improved" />
-            <Part title="What is next" text={study.next} number={4} prompt="What they asked for next, or what you would change" />
+            <Part title="What happened" text={study.outcome} number={4} prompt={owner ? "What you saw: how long they used it, what they came back to, what improved" : undefined} />
+            <Part title="What is next" text={study.next} number={4} prompt={owner ? "What they asked for next, or what you would change" : undefined} />
           </div>
         </section>
+      )}
     </div>
   );
 }

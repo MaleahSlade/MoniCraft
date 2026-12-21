@@ -14,7 +14,7 @@ const ART = {
 };
 
 // window: which lit window switches this bubble to its "on" line.
-// pet bubbles are hidden on phones. phoneShape: a different drawing for phones.
+// pet bubbles are hidden on phones.
 const BUBBLES = [
   {
     id: 'woman-top',
@@ -27,7 +27,6 @@ const BUBBLES = [
     id: 'child',
     window: 'second',
     shape: 'right',
-    phoneShape: 'left',
     off: 'Is the playground closed? What happened?',
     on: 'Yay! The playground reopens Saturday!',
   },
@@ -56,8 +55,6 @@ const BUBBLES = [
   },
 ];
 
-const PHONE = '(max-width: 600px)';
-
 export default function SpeechBubbles() {
   return BUBBLES.map((b) => (
     <div
@@ -71,10 +68,7 @@ export default function SpeechBubbles() {
     >
       {['off', 'on'].map((state) => (
         <div key={state} className={`speech-state speech-${state}`}>
-          <picture>
-            {b.phoneShape && <source media={PHONE} srcSet={ART[b.phoneShape][state]} />}
-            <img src={ART[b.shape][state]} alt="" draggable={false} />
-          </picture>
+          <img src={ART[b.shape][state]} alt="" draggable={false} />
           <p>{b[state]}</p>
         </div>
       ))}

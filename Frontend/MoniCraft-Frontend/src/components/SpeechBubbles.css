@@ -136,9 +136,9 @@
   }
 
   .speech-child {
-    left: 36.8%;
-    top: 20.9%;
-    width: 40.5%;
+    left: -3.8%;
+    top: 22.3%;
+    width: 36.8%;
     height: 18.9%;
   }
 
@@ -155,7 +155,7 @@
   }
 
   .speech-child p {
-    left: 11.7%;
+    font-size: 3.5cqw;
   }
 
   .speech-woman-base p {

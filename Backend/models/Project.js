@@ -6,6 +6,7 @@ const sectionSchema = new mongoose.Schema(
     image: { type: String, trim: true }, // image URL
     title: { type: String, trim: true },
     text: { type: String, trim: true },
+    link: { type: String, trim: true }, // where the image goes when clicked (optional)
   },
   { _id: false }
 );
@@ -37,6 +38,16 @@ const projectSchema = new mongoose.Schema(
     // Shown only on the project's own page
     pageDescription: { type: String, trim: true },
     sections: [sectionSchema],
+    // Graphic design project page (all optional; empty parts are not shown)
+    graphic: {
+      client: { type: String, trim: true },
+      role: { type: String, trim: true },
+      process: { type: String, trim: true }, // How I made it
+      quote: { type: String, trim: true },
+      quoteBy: { type: String, trim: true },
+      request: { type: String, trim: true }, // what the client asked me to change
+      response: { type: String, trim: true }, // what I did
+    },
     // Web development case study (all optional; empty parts are not shown)
     caseStudy: {
       heroImage: { type: String, trim: true }, // large image URL at the top

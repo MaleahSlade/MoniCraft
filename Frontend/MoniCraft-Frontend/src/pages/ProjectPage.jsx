@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import Paragraphs from '../components/common/Paragraphs';
 import { useAuth } from '../context/AuthContext';
 import { useSections } from '../context/SectionsContext';
 import { getProject, updateProject } from '../api/projectsApi';
 import ProjectPageForm from '../components/projects/ProjectPageForm';
 import CaseStudy from '../components/webdev/CaseStudy';
+import GraphicStudy from '../components/graphic/GraphicStudy';
 import usePageTitle from '../hooks/usePageTitle';
 
 // The general project page for each category
@@ -13,9 +13,6 @@ const CATEGORY_PAGES = {
   webdev: '/web-development',
   graphicart: '/graphic-design',
 };
-
-// Only allow real web links (blocks things like javascript: URLs)
-const safeLink = (url) => (/^https?:\/\//i.test(url || '') ? url : null);
 
 function ProjectView({ id }) {
   const { isOwner } = useAuth();
@@ -94,58 +91,22 @@ function ProjectView({ id }) {
     );
   }
 
-  const liveUrl = safeLink(project.projectUrl);
-  const repoUrl = safeLink(project.repoUrl);
-  const sections = project.sections ?? [];
-
   return (
-    <>
-      <header className="project-page-intro">
-        {CATEGORY_PAGES[project.category] && (
-          <Link className="back-link" to={CATEGORY_PAGES[project.category]}>
-            ← Back to {getTitle(project.category)}
-          </Link>
-        )}
-        <h1>{project.projectTitle || 'Untitled project'}</h1>
-        {(liveUrl || repoUrl) && (
-          <div className="project-page-links">
-            {liveUrl && (
-              <a href={liveUrl} target="_blank" rel="noopener noreferrer">
-                View Live Project
-              </a>
-            )}
-            {repoUrl && (
-              <a href={repoUrl} target="_blank" rel="noopener noreferrer">
-                View Repository
-              </a>
-            )}
-          </div>
-        )}
-        <Paragraphs text={project.projectDescription} />
-        {isOwner && (
+    <GraphicStudy
+      project={project}
+      backLink={
+        <Link className="back-link" to={CATEGORY_PAGES.graphicart}>
+          ← Back to {getTitle('graphicart')}
+        </Link>
+      }
+      ownerTools={
+        isOwner && (
           <button type="button" onClick={() => setEditing(true)}>
             Edit page
           </button>
-        )}
-      </header>
-
-      {project.pageDescription && (
-        <section className="project-page-description">
-          <h2>Project Description</h2>
-          <Paragraphs text={project.pageDescription} />
-        </section>
-      )}
-
-      {sections.map((s, i) => (
-        <article className="page-block" key={i}>
-          {safeLink(s.image) && <img src={s.image} alt={s.title || `Project image ${i + 1}`} />}
-          <div className="page-block-text">
-            {s.title && <h2>{s.title}</h2>}
-            <Paragraphs text={s.text} />
-          </div>
-        </article>
-      ))}
-    </>
+        )
+      }
+    />
   );
 }
 

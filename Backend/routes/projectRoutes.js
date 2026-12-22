@@ -8,7 +8,7 @@ const router = express.Router();
 const FIELDS = ['category', 'projectTitle', 'projectThumbnail', 'detailImages',
   'projectUrl', 'repoUrl',
   'projectDescription',
-  'pageDescription', 'sections', 'caseStudy'];
+  'pageDescription', 'sections', 'caseStudy', 'graphic'];
 
 const pickFields = (body = {}) =>
   Object.fromEntries(FIELDS.filter((f) => body[f] !== undefined).map((f) => [f, body[f]]));

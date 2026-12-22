@@ -24,6 +24,18 @@ const STUDY_HINTS = {
   next: 'What they asked for next, or what you would change',
 };
 
+// Optional boxes for Graphic Design projects: [label, hint]
+const GRAPHIC_FIELDS = {
+  client: ['Client'],
+  role: ['My role'],
+  process: ['How I made it', 'The brief, sketches or references, the choices you made and why, and what changed between drafts'],
+  quote: ['Client quote', "The client's main quote, in their words"],
+  quoteBy: ['Who said it (name, role or business)'],
+  request: ['What they asked me to change'],
+  response: ['What I did', 'Your revision and the result'],
+};
+const SHORT_FIELDS = ['client', 'role', 'quoteBy'];
+
 export default function ProjectPageForm({ project, onSave, onCancel, saving, error }) {
   const nextKey = useRef(0);
   const newBlock = (s = {}) => ({
@@ -31,6 +43,7 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
     image: s.image ?? '',
     title: s.title ?? '',
     text: s.text ?? '',
+    link: s.link ?? '',
   });
 
   const [form, setForm] = useState({
@@ -51,6 +64,10 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
       change: i.change ?? '',
     })),
   }));
+  const isGraphic = project.category === 'graphicart';
+  const [graphic, setGraphic] = useState(() =>
+    Object.fromEntries(Object.keys(GRAPHIC_FIELDS).map((f) => [f, project.graphic?.[f] ?? '']))
+  );
   // Always offer one empty feedback and change pair
   const iterations = study.iterations.length ? study.iterations : [{ feedback: '', change: '' }];
 
@@ -75,11 +92,11 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
     e.preventDefault();
     // Blocks left completely empty are not saved
     const sections = blocks
-      .map(({ image, title, text }) => ({ image, title, text }))
+      .map(({ image, title, text, link }) => ({ image, title, text, link }))
       .filter((b) => b.image.trim() || b.title.trim() || b.text.trim());
     const iterations = study.iterations.filter((i) => i.feedback.trim() || i.change.trim());
     const caseStudy = project.category === 'webdev' ? { ...study, iterations } : undefined;
-    onSave({ ...form, sections, caseStudy });
+    onSave({ ...form, sections, caseStudy, graphic: isGraphic ? graphic : undefined });
   };
 
   return (
@@ -93,6 +110,7 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
 
       <label>
         Short summary (also shown on the overview card)
+        {isGraphic && '. A line such as "What I made: Flyer, Logo" lists what you made.'}
         <textarea
           name="projectDescription"
           value={form.projectDescription}
@@ -103,7 +121,7 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
       </label>
 
       <label>
-        Project description
+        {isGraphic ? 'The purpose' : 'Project description'}
         <textarea
           name="pageDescription"
           value={form.pageDescription}
@@ -175,6 +193,25 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
         </fieldset>
       )}
 
+      {isGraphic && (
+        <fieldset>
+          <legend>Project story (optional, empty boxes are not shown to visitors)</legend>
+          {Object.entries(GRAPHIC_FIELDS).map(([field, [label, hint]]) => {
+            const props = {
+              value: graphic[field],
+              placeholder: hint,
+              onChange: (e) => setGraphic({ ...graphic, [field]: e.target.value }),
+            };
+            return (
+              <label key={field}>
+                {label}
+                {SHORT_FIELDS.includes(field) ? <input {...props} /> : <textarea rows={3} {...props} />}
+              </label>
+            );
+          })}
+        </fieldset>
+      )}
+
       {blocks.map((b, i) => (
         <fieldset key={b.key}>
           <legend>Image block {i + 1}</legend>
@@ -190,6 +227,12 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
             Text
             <textarea value={b.text} rows={4} onChange={(e) => changeBlock(b.key, 'text', e.target.value)} />
           </label>
+          {isGraphic && (
+            <label>
+              Link when clicked (optional, leave empty to open the full-size image)
+              <input type="url" value={b.link} onChange={(e) => changeBlock(b.key, 'link', e.target.value)} />
+            </label>
+          )}
           <div className="form-actions">
             {i > 0 && (
               <button type="button" onClick={() => moveUp(i)}>Move up</button>

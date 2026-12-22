@@ -1,0 +1,32 @@
+/* Graphic Design project pages. Colors and shared pieces come from CaseStudy.css */
+.graphic-study h1 { margin-top: 0; font-size: clamp(40px, 5vw, 60px); }
+
+.graphic-row { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0.75rem 2.5rem; }
+
+/* White box around each picture. "contain" shows the whole design without cropping it. */
+.graphic-frame {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e3dcc8;
+  border-radius: 0.875rem;
+}
+.graphic-main .graphic-frame { aspect-ratio: 16 / 9; }
+.case .graphic-frame img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+
+.graphic-study figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.25rem 1rem; }
+.case.graphic-study figcaption p { margin: 0; font-size: 16px; }
+.graphic-study figcaption > a { margin-left: auto; font-weight: 700; }
+
+.graphic-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.75rem 1.25rem; }
+
+.case .graphic-quote { margin: 0 0 1.25rem; }
+.case .graphic-quote blockquote { margin: 0 0 0.5rem; }
+.case .graphic-quote figcaption { font-weight: 700; }
+
+@media (max-width: 700px) {
+  .graphic-row,
+  .graphic-gallery { grid-template-columns: minmax(0, 1fr); }
+  .graphic-main .graphic-frame { aspect-ratio: 4 / 3; }
+}

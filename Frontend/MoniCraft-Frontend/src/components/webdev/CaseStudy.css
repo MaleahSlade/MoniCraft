@@ -73,3 +73,5 @@ html:has(body[data-layout='casestudy']) {
 .case-prompt { padding: 0.75rem 1rem; border: 2px dashed #7a5d00; border-radius: 0.75rem; background: #fff; color: #5c4600; font-size: 18px; }
 .case-prompt strong { display: block; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
 section > .case-prompt { margin-bottom: 1.25rem; }
+
+.case-back-bottom { padding-bottom: 1rem; text-align: center; }

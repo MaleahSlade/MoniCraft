@@ -201,6 +201,8 @@ export default function CaseStudy({ project, backLink, ownerTools }) {
           </div>
         </section>
       )}
+
+      <div className="case-back-bottom">{backLink}</div>
     </div>
   );
 }

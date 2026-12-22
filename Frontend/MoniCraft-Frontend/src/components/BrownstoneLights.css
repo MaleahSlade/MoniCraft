@@ -53,8 +53,9 @@
 }
 
 .brownstone-hit:focus-visible {
-  outline: 3px solid #1b2a41;
+  outline: 4px solid #fff8e7;
   outline-offset: 3px;
+  box-shadow: 0 0 0 10px #12152a; /* dark edge inside and outside the cream ring */
 }
 
 .brownstone-hit[aria-disabled='true'] {

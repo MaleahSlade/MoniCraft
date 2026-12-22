@@ -6,6 +6,7 @@ import { useSections } from '../context/SectionsContext';
 import { getProject, updateProject } from '../api/projectsApi';
 import ProjectPageForm from '../components/projects/ProjectPageForm';
 import CaseStudy from '../components/webdev/CaseStudy';
+import usePageTitle from '../hooks/usePageTitle';
 
 // The general project page for each category
 const CATEGORY_PAGES = {
@@ -25,6 +26,8 @@ function ProjectView({ id }) {
   const [editing, setEditing] = useState(Boolean(state?.edit));
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
+
+  usePageTitle(project?.projectTitle || 'Project');
 
   useEffect(() => {
     let ignore = false;

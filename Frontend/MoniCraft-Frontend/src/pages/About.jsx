@@ -143,7 +143,7 @@ export default function About() {
     <section className="home about">
       <header className="home-hero">
         <h1>{view.title}</h1>
-        <h3>{view.subtitle}</h3>
+        <p className="hero-subtitle">{view.subtitle}</p>
         {isOwner && (
           <button type="button" className="btn-link" onClick={startEdit}>
             Edit About Me

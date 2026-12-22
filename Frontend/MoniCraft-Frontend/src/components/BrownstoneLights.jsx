@@ -80,12 +80,19 @@ const pctH = (v) => `${(v / VIEW.h) * 100}%`;
 
 const START_TEXT = 'Pull the lever. Light the way for your neighbors.';
 
+// Read once by screen readers when the lights come on. Keep in step with SpeechBubbles.jsx.
+const PEOPLE_SUMMARY =
+  'Lights are on. Your neighbors understand now. The woman with glasses: water’s off Tuesday, 9 to noon. The child: the playground reopens Saturday. The woman in orange stripes: three steps and she’s done.';
+// The pets' bubbles are hidden on phones
+const PET_SUMMARY = ' The dog: Sunday is dog run. The cat approves.';
+
 export default function BrownstoneLights() {
   const { getTitle } = useSections();
   const figureRef = useRef(null);
   const els = useRef({});
   const hitRef = useRef(null);
   const statusRef = useRef(null);
+  const announceRef = useRef(null);
   const run = useRef({ state: 'idle', anims: [], timers: [], tick: null, t0: 0 });
 
   useEffect(() => {
@@ -94,6 +101,7 @@ export default function BrownstoneLights() {
     const r = run.current;
     const hit = hitRef.current;
     const status = statusRef.current;
+    const announce = announceRef.current;
     const figure = figureRef.current;
 
     const flicker = (el, delay) =>
@@ -153,6 +161,8 @@ export default function BrownstoneLights() {
           hit.removeAttribute('aria-disabled');
           hit.setAttribute('aria-label', 'Turn on the lights');
           status.textContent = START_TEXT;
+          status.removeAttribute('aria-hidden');
+          announce.textContent = START_TEXT;
         }, fade + 20)
       );
     };
@@ -184,6 +194,10 @@ export default function BrownstoneLights() {
       );
       r.timers.push(setTimeout(() => reset(700), HOLD));
       r.tick = setInterval(update, 250);
+      // the countdown is visual only; screen readers get the summary once
+      status.setAttribute('aria-hidden', 'true');
+      const phone = window.matchMedia('(max-width: 600px)').matches;
+      announce.textContent = PEOPLE_SUMMARY + (phone ? '' : PET_SUMMARY);
       update();
     };
 
@@ -242,9 +256,10 @@ export default function BrownstoneLights() {
           }}
         />
       </div>
-      <figcaption ref={statusRef} className="brownstone-status" role="status">
+      <figcaption ref={statusRef} className="brownstone-status">
         {START_TEXT}
       </figcaption>
+      <p ref={announceRef} className="sr-only" role="status" />
       <nav className="brownstone-actions" aria-label="Explore my work">
         <Link to="/web-development" className="cta-button brownstone-cta">
           Explore {getTitle('webdev')}

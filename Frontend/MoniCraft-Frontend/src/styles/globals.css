@@ -57,7 +57,8 @@ body {
 
 h1,
 h2,
-h3 {
+h3,
+.hero-subtitle {
   font-family: var(--font-heading);
   font-weight: 800;
   color: var(--color-heading);
@@ -812,7 +813,8 @@ h1 {
 }
 
 h2,
-h3 {
+h3,
+.hero-subtitle {
   font-size: 34px;
   line-height: 1.15;
   letter-spacing: 0.02em;
@@ -824,7 +826,8 @@ h3 {
   }
 
   h2,
-  h3 {
+  h3,
+  .hero-subtitle {
     font-size: 28px;
   }
 }
@@ -848,7 +851,7 @@ button,
   margin-bottom: 44px;
 }
 
-.home:not(.about) .home-hero h3 {
+.home:not(.about) .home-hero .hero-subtitle {
   font-family: var(--font-body);
   font-size: 24px;
   font-weight: 400;
@@ -860,7 +863,7 @@ button,
     margin-bottom: 32px;
   }
 
-  .home:not(.about) .home-hero h3 {
+  .home:not(.about) .home-hero .hero-subtitle {
     font-size: 19px;
   }
 }
@@ -985,4 +988,20 @@ html:has(body[data-theme='home'] .about) {
   .cta-button {
     transition: none;
   }
+}
+
+/* Page subtitle: looks like a heading but is a paragraph, so heading levels stay in order */
+.home-hero .hero-subtitle {
+  margin: 1em 0;
+}
+
+/* Heard by screen readers, not shown */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

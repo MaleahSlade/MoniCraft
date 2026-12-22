@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useSections } from '../../context/SectionsContext';
@@ -12,7 +12,21 @@ export default function Navbar() {
   const { getTitle } = useSections();
   const navigate = useNavigate();
 
+  const toggleRef = useRef(null);
+
   const close = () => setOpen(false);
+
+  // Escape closes the menu and puts focus back on the menu button
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
 
   const handleLogout = () => {
     logout();
@@ -27,6 +41,7 @@ export default function Navbar() {
       </Link>
 
       <button
+        ref={toggleRef}
         className="hamburger"
         aria-label="Toggle menu"
         aria-expanded={open}

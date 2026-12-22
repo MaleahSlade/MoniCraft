@@ -37,7 +37,7 @@ export default function HomeHero() {
     return (
       <header className="home-hero" aria-busy="true">
         <h1>&nbsp;</h1>
-        <h3>&nbsp;</h3>
+        <p className="hero-subtitle">&nbsp;</p>
         <p>&nbsp;</p>
       </header>
     );
@@ -86,7 +86,7 @@ export default function HomeHero() {
   return (
     <header className="home-hero">
       <h1>{view.title}</h1>
-      <h3>{view.subtitle}</h3>
+      <p className="hero-subtitle">{view.subtitle}</p>
       <p>{view.professionalTitle}</p>
       {isOwner && (
         <button type="button" className="btn-link" onClick={startEdit}>

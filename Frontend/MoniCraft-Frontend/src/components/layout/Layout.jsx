@@ -1,8 +1,30 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import { useSections } from '../../context/SectionsContext';
+import usePageTitle from '../../hooks/usePageTitle';
+
+// Project pages set their own title once the project has loaded
+const PAGE_NAMES = {
+  '/': 'Home',
+  '/about': 'About Me',
+  '/login': 'Log in',
+  '/testimonials/manage': 'Testimonials',
+  '/admin/projects': 'Manage Projects',
+  '/admin/users': 'Manage Users',
+};
 
 export default function Layout() {
+  const { pathname } = useLocation();
+  const { getTitle } = useSections();
+  const path = pathname.replace(/\/+$/, '') || '/';
+  const sectionNames = {
+    '/web-development': getTitle('webdev'),
+    '/graphic-design': getTitle('graphicart'),
+  };
+  const fallback = path.startsWith('/projects/') ? null : 'Page not found';
+  usePageTitle(sectionNames[path] ?? PAGE_NAMES[path] ?? fallback);
+
   return (
     <>
       <Navbar />

@@ -1,0 +1,104 @@
+/* MS 447 newsletter: project page styling, kept simple */
+.project-page.newsletter { max-width: 1160px; }
+.newsletter h1 { margin: 0 0 0.5rem; font-size: clamp(32px, 5vw, 52px); }
+.newsletter > p { margin: 0 0 1rem; font-size: 20px; }
+.newsletter-toggle { margin-bottom: 1rem; }
+
+.mail, .issue-card, .issue-preview {
+  background: #fff;
+  border: 1px solid #e3dcc8;
+  border-radius: 0.875rem;
+}
+.mail, .issue-preview { overflow: hidden; }
+
+.mail-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-dark-gray);
+  color: #fff;
+}
+.mail-panes { display: flex; height: 70vh; min-height: 480px; }
+.mail-list { flex: 0 0 300px; overflow-y: auto; border-right: 1px solid #e3dcc8; }
+
+.project-page .mail-list button {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 0.15rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: none;
+  border-bottom: 1px solid #e3dcc8;
+  border-left: 4px solid transparent;
+  border-radius: 0;
+  font-size: 15px;
+  font-weight: 400;
+  text-align: left;
+}
+.project-page .mail-list button[aria-current='true'] {
+  background: #f4ecd6;
+  border-left-color: var(--color-dark-gray);
+  font-weight: 700;
+}
+.mail-row { display: flex; justify-content: space-between; gap: 0.5rem; }
+.mail-subject { font-size: 16px; font-weight: 600; }
+.mail-preview { color: #555a66; font-weight: 400; }
+
+.mail-message { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mail-head { padding: 1rem 1.5rem; border-bottom: 1px solid #e3dcc8; }
+.newsletter .mail-head h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-body);
+  font-size: 24px;
+  letter-spacing: 0;
+  -webkit-text-stroke: 0;
+}
+.mail-from { display: flex; align-items: center; gap: 0.75rem; font-size: 15px; }
+.mail-from div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mail-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-dark-gray);
+  color: var(--color-home-text);
+  font-weight: 700;
+}
+.project-page .mail-back { display: none; }
+.mail-frame { display: block; flex: 1; width: 100%; border: 0; background: #fff; }
+.mail-wait { padding: 1.5rem; }
+
+.issue-editor { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.5rem; }
+.issue-editor > * { flex: 1 1 440px; min-width: 0; }
+.issue-card { display: flex; flex-direction: column; gap: 0.85rem; padding: 1.5rem; box-sizing: border-box; }
+.newsletter .issue-card h2 { margin: 0; }
+.issue-card label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 700; }
+.issue-card textarea { font-family: var(--mono); font-size: 13px; font-weight: 400; resize: vertical; }
+.issue-card p { margin: 0; }
+.issue-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.issue-card li { display: flex; align-items: center; gap: 0.5rem; }
+.issue-card li span { flex: 1; min-width: 0; }
+.issue-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.project-page .issue-publish { background: var(--color-dark-gray); color: var(--color-home-text); }
+.issue-side { display: flex; flex-direction: column; gap: 0.75rem; }
+.issue-preview { display: flex; flex-direction: column; height: 560px; }
+
+/* Phones: the inbox, then the message */
+@media (max-width: 700px) {
+  .mail-panes { display: block; height: auto; min-height: 0; }
+  .mail-list { border-right: 0; }
+  .mail-message { display: none; height: 75vh; }
+  .mail.is-open .mail-list { display: none; }
+  .mail.is-open .mail-message { display: flex; }
+  .project-page .mail-back {
+    display: block;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+  }
+  .mail-head { padding: 0.5rem 1rem 0.85rem; }
+}

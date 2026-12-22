@@ -25,12 +25,14 @@ const projectSchema = new mongoose.Schema(
         message: 'A project can have up to 4 preview images.',
       },
     },
+    // The MS 447 newsletter project: View Live Project opens the newsletter page on this site
+    newsletter: { type: Boolean, default: false },
     projectUrl: {
       type: String,
       trim: true,
-      // Required for web dev, optional for graphic art
+      // Required for web dev (except the newsletter), optional for graphic art
       required: function () {
-        return this.category === 'webdev';
+        return this.category === 'webdev' && !this.newsletter;
       },
     },
     repoUrl: { type: String, trim: true }, // code repository link (optional)

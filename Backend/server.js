@@ -9,11 +9,11 @@ import sectionRoutes from './routes/sectionRoutes.js';
 import footerRoutes from './routes/footerRoutes.js';
 import homeRoutes from './routes/homeRoutes.js';
 import aboutRoutes from './routes/aboutRoutes.js';
+import newsletterRoutes from './routes/newsletterRoutes.js';
 import cors from 'cors'; 
 
 const app = express();
 
-app.use(express.json());
 app.use(passport.initialize());
 // CLIENT_URL can list several sites, separated by commas
 const allowedOrigins = (process.env.CLIENT_URL || '')
@@ -21,6 +21,9 @@ const allowedOrigins = (process.env.CLIENT_URL || '')
   .map((url) => url.trim())
   .filter(Boolean);
 app.use(cors(allowedOrigins.length ? { origin: allowedOrigins } : {}));
+// Pasted newsletter code is larger than the usual 100kb limit
+app.use('/api/newsletter', express.json({ limit: '1mb' }), newsletterRoutes);
+app.use(express.json());
 app.use('/api/testimonials', testimonialRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/sections', sectionRoutes);

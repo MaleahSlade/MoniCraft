@@ -130,16 +130,18 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
         />
       </label>
 
-      <label>
-        Live project link {project.category === 'webdev' ? '' : '(optional)'}
-        <input
-          type="url"
-          name="projectUrl"
-          value={form.projectUrl}
-          onChange={handleChange}
-          required={project.category === 'webdev'}
-        />
-      </label>
+      {!project.newsletter && (
+        <label>
+          Live project link {project.category === 'webdev' ? '' : '(optional)'}
+          <input
+            type="url"
+            name="projectUrl"
+            value={form.projectUrl}
+            onChange={handleChange}
+            required={project.category === 'webdev'}
+          />
+        </label>
+      )}
 
       <label>
         Repository link (optional)

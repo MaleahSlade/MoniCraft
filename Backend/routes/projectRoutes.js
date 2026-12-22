@@ -6,7 +6,7 @@ const router = express.Router();
 
 // Only these fields can be set from a request
 const FIELDS = ['category', 'projectTitle', 'projectThumbnail', 'detailImages',
-  'projectUrl', 'repoUrl',
+  'projectUrl', 'repoUrl', 'newsletter',
   'projectDescription',
   'pageDescription', 'sections', 'caseStudy', 'graphic'];
 

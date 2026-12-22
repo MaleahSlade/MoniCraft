@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { NEWSLETTER_PATH } from '../newsletter/constants';
 import Paragraphs from '../common/Paragraphs';
 import { splitFoldOut, toBlocks } from '../../utils/projectBlocks';
 import { splitTagLine } from '../../utils/tagLine';
@@ -106,7 +108,11 @@ export default function CaseStudy({ project, backLink, ownerTools }) {
           <h1>{project.projectTitle || 'Untitled project'}</h1>
           <Paragraphs text={summary.text} />
           <div className="case-actions">
-            {isWeb(project.projectUrl) && (
+            {project.newsletter ? (
+              <Link className="case-button" to={NEWSLETTER_PATH}>
+                View Live Project
+              </Link>
+            ) : isWeb(project.projectUrl) && (
               <a className="case-button" href={project.projectUrl} target="_blank" rel="noopener noreferrer">
                 View Live Project
               </a>

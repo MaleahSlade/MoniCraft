@@ -10,6 +10,7 @@ const toFormValues = (project) => {
     // Always three boxes; empty ones are dropped when saving
     detailImages: [0, 1, 2].map((i) => p.detailImages?.[i] ?? ''),
     projectUrl: p.projectUrl ?? '',
+    newsletter: p.newsletter ?? false,
     repoUrl: p.repoUrl ?? '',
     projectDescription: p.projectDescription ?? '',
   };
@@ -25,12 +26,16 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel, submitt
     setForm({ ...form, detailImages: form.detailImages.map((url, i) => (i === index ? value : url)) });
 
   const isGraphic = form.category === 'graphicart';
+  // The newsletter page is part of this site, so that project needs no link
+  const isNewsletter = !isGraphic && form.newsletter;
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const { detailImages, ...data } = form;
     // Only graphic design cards use the extra images
     if (isGraphic) data.detailImages = detailImages.filter((url) => url.trim());
+    data.newsletter = isNewsletter;
+    if (isNewsletter) data.projectUrl = '';
     onSubmit(data);
   };
 
@@ -70,16 +75,29 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel, submitt
           </label>
         ))}
 
-      <label>
-        Project URL {form.category === 'webdev' ? '' : '(optional)'}
-        <input
-          type="url"
-          name="projectUrl"
-          value={form.projectUrl}
-          onChange={handleChange}
-          required={form.category === 'webdev'}
-        />
-      </label>
+      {!isGraphic && (
+        <label className="check-label">
+          <input
+            type="checkbox"
+            checked={form.newsletter}
+            onChange={(e) => setForm({ ...form, newsletter: e.target.checked })}
+          />
+          This is a newsletter (View Live Project opens the newsletter page)
+        </label>
+      )}
+
+      {!isNewsletter && (
+        <label>
+          Project URL {form.category === 'webdev' ? '' : '(optional)'}
+          <input
+            type="url"
+            name="projectUrl"
+            value={form.projectUrl}
+            onChange={handleChange}
+            required={form.category === 'webdev'}
+          />
+        </label>
+      )}
 
       <label>
         Repository URL (optional)

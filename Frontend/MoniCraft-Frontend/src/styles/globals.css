@@ -44,7 +44,7 @@
   --color-footer-link: #E2C7FF;
 
   /* Fonts */
-  --font-heading: 'Artisual Deco', system-ui, sans-serif;
+  --font-heading: 'Artisual Deco', 'Jost', system-ui, sans-serif;
   --font-body: 'Jost', system-ui, sans-serif;
 }
 
@@ -302,6 +302,13 @@ html:has(body[data-theme='home']) {
 
 .project-form {
   margin-bottom: 2rem;
+}
+
+/* Checkbox and its words side by side */
+.project-form .check-label {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 .project-form label,
@@ -802,6 +809,8 @@ html:has(body[data-theme='projectpage']) {
   src: url('../assets/ArtisualDecoBlack_PERSONAL_USE_ONLY.otf') format('opentype');
   font-weight: 100 900;
   font-display: swap;
+  /* every character except 0-9: this file has no real digits, so Jost draws them */
+  unicode-range: U+0000-002F, U+003A-10FFFF;
 }
 
 /* Artisual Deco is all capitals, so headings are set larger */

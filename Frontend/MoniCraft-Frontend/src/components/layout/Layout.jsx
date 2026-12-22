@@ -22,7 +22,7 @@ export default function Layout() {
     '/web-development': getTitle('webdev'),
     '/graphic-design': getTitle('graphicart'),
   };
-  const fallback = path.startsWith('/projects/') ? null : 'Page not found';
+  const fallback = path.startsWith('/projects/') || path.startsWith('/newsletter/') ? null : 'Page not found';
   usePageTitle(sectionNames[path] ?? PAGE_NAMES[path] ?? fallback);
 
   return (

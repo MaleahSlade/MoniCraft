@@ -2,30 +2,44 @@
 
 MoniCraft is a customizable personal portfolio built with the MERN stack (MongoDB, Express, React, Node). Think of it as a portfolio site you can actually redecorate: change the text, swap the projects, make it yours. 🪴
 
-This deployment is **"Maleah's Digital Terrarium,"** the portfolio of Maleah Slade, a Full Stack Developer and Graphic Designer.
+This deployment is **"Maleah's Digital Terrarium,"** the portfolio of Maleah Slade: Full Stack Developer, Product Designer and Communications Specialist.
 
-The home page is a tiny aquatic world: an interactive jar with three animated turtles, drawn in Procreate and layered with CSS. It's basically a snow globe, but you can click stuff. Each turtle leads somewhere:
-
-- 🟢 **Green turtle:** Web Development work
-- 🩷 **Pink turtle:** Graphic Design work
-- 🟠 **Orange turtle:** Testimonials, which pop up under the tank
+The home page is a brownstone at night, full of confused neighbors. Pull the lever on the switch box (click the dial) and the windows light up one by one, and each neighbor's speech bubble changes from puzzled to "got it!" Thirty seconds later the lights reset, so you can do it again. 💡
 
 ## 🔗 Live Links
 
 | What | URL |
 | --- | --- |
 | GitHub repository | https://github.com/MaleahSlade/MoniCraft |
-| Frontend (deployed site) | https://moni-craft.vercel.app |
+| Live site | https://www.maleahmslade.com |
+| Vercel address | https://moni-craft.vercel.app |
 | Backend (Render web service) | https://monicraft-api.onrender.com |
 
 ## ✨ Features
 
-- An animated terrarium with moving turtles, swaying water, rising bubbles and hover labels
-- Web Development and Graphic Design pages with sticky, stacking project cards (like a deck of cards you flip through as you scroll)
-- Testimonials that any logged-in user can add, edit and delete. Authors can change their own, and the Site Owner can change any of them.
-- Sign up and log in with email and password, or with GitHub
-- **Site Owner** powers: add, edit and delete projects; change the home title, subtitle and professional title; edit section headings and descriptions; edit the footer; manage users
-- A footer credit that follows the home title, so it always reads like "Maleah's Digital Terrarium is powered by MoniCraft ©"
+### For visitors
+- **Animated home page:** layered, hand-drawn brownstone art with a lever, flickering windows, streetlights and speech bubbles. Phones show the three people; larger screens add the dog and cat.
+- **Web Development page:** a skills toolkit and a two-column project grid. On phones, the toolkit shows core skills first, with a button for the full list.
+- **Graphic Design page:** editorial-style spreads with one to four preview images per project.
+- **Project pages:** web projects read as case studies (problem, feedback and changes, hardest part, result). Design projects show the purpose, the process, the linked work and client feedback.
+- **MS 447 Weekly PTA Newsletter:** an inbox-style reader at `/newsletter/ms447`.
+- **About Me page** with testimonials.
+- Sign up and log in with email and password, or with GitHub. Logged-in users can add testimonials and edit or delete their own.
+
+### For the Site Owner 👑
+- Add, edit and delete projects, and fill in each project page. Empty sections stay hidden from visitors.
+- Write, save drafts of and publish newsletter issues.
+- Edit the home text, About Me page, section headings and descriptions, and footer.
+- Edit or remove users, and manage any testimonial.
+
+### Accessibility ♿
+- A page-specific browser tab title
+- Reduced-motion support on the home animation
+- One screen reader summary when the lights come on
+- A visible focus ring on the lever, and Escape to close the menu
+
+### Making it your own 🪴
+Much of the text is editable on the site. Some things still live in the code: the logo, your name in several places, the home page art and speech bubble lines, the newsletter name and sender, and the core skills list (`components/webdev/Toolkit.jsx`).
 
 ## 🧰 Tech Stack
 
@@ -42,13 +56,16 @@ The frontend is what visitors see (the storefront). The backend is the stockroom
 ```
 MoniCraft/
 ├── Backend/
-│   ├── config/        db and passport (GitHub OAuth) setup
-│   ├── models/        User, Project, Testimonial, HomeContent, FooterContent, SectionContent
+│   ├── config/        passport (GitHub OAuth) setup
+│   ├── models/        User, Project, Testimonial, NewsletterIssue,
+│   │                  HomeContent, AboutContent, FooterContent, SectionContent
 │   ├── routes/        API route files
 │   ├── utils/         auth helpers (JWT, Site Owner check)
 │   └── server.js
 └── Frontend/MoniCraft-Frontend/
-    └── src/           components, pages, context, api, styles
+    ├── src/           api, assets, components, constants, context,
+    │                  hooks, pages, routes, styles, utils
+    └── vercel.json    sends page routes to index.html
 ```
 
 ## 🚀 Setting Up and Running Locally
@@ -57,7 +74,7 @@ You'll run two things at once: the backend (the stockroom) and the frontend (the
 
 ### What you need first
 
-- [Node.js](https://nodejs.org/) 18 or newer
+- [Node.js](https://nodejs.org/) 20.19 or newer (or 22.12 or newer)
 - A [MongoDB Atlas](https://www.mongodb.com/atlas) cluster (or a local MongoDB) and its connection string
 - A GitHub OAuth app, but only if you want the GitHub login button to work (see step 3)
 
@@ -129,7 +146,7 @@ Fire it up:
 npm run dev
 ```
 
-Open the address Vite prints (usually http://localhost:5173) and say hi to the turtles. 🐢
+Open the address Vite prints (usually http://localhost:5173) and turn on the lights. 💡
 
 ### 5. Make yourself the Site Owner 👑
 
@@ -143,13 +160,15 @@ npm run build      # outputs to dist/
 npm run preview    # serves the build locally
 ```
 
-When you deploy the frontend, set `VITE_API_URL` to your backend's `/api` URL (for example `https://monicraft-api.onrender.com/api`). Also set up a rewrite that sends every route to `index.html`, or refreshing a page will give you a 404. Also: `VITE_` variables get baked into the site and anyone can read them, so never put secrets in there. It's a billboard, not a vault. 📢
+When you deploy the frontend, set `VITE_API_URL` to your backend's `/api` URL (for example `https://monicraft-api.onrender.com/api`). Page routes also need to be rewritten to `index.html`, or refreshing a page will give you a 404. `vercel.json` handles this on Vercel. Also: `VITE_` variables get baked into the site and anyone can read them, so never put secrets in there. It's a billboard, not a vault. 📢
 
 ## 📡 API Endpoints
 
 Think of the API as a restaurant. The frontend is the customer, the endpoints are the menu, and the backend is the kitchen. Some items anyone can order, and some are staff only.
 
 Base URL: `https://monicraft-api.onrender.com/api` (locally `http://localhost:3001/api`)
+
+The free Render plan sleeps when idle, so the first request can take about a minute. ☕
 
 Protected routes need this header: `Authorization: Bearer <token>`. You get a token when you register or log in, and it expires after 2 hours.
 
@@ -172,11 +191,21 @@ Protected routes need this header: `Authorization: Bearer <token>`. You get a to
 | PUT | `/api/users/:id` | 👑 Owner | Edit a user's `username` or `email`. |
 | DELETE | `/api/users/:id` | 👑 Owner | Delete a user and their testimonials. You can't delete your own account. |
 
-Register and login are rate limited, so no spamming the door. 🚪
+Register and login are rate limited (10 attempts per IP every 15 minutes), so no spamming the door. 🚪
 
 ### 🖼️ Projects: `/api/projects`
 
-A project has a `category` (`webdev` or `graphicart`), an optional `projectTitle`, a required `projectThumbnail` (image URL), a `projectUrl` (required for `webdev`, optional for `graphicart`), and a `projectDescription`.
+A project needs a `category` (`webdev` or `graphicart`) and a `projectThumbnail` (image URL). Web projects also need a `projectUrl`, unless `newsletter` is true.
+
+| Field | What it holds |
+| --- | --- |
+| `projectTitle`, `projectDescription` | Title and short summary for the overview card |
+| `projectUrl`, `repoUrl` | Live link and repository link |
+| `detailImages` | Up to 3 extra preview images |
+| `newsletter` | Points "View Live Project" at the newsletter page |
+| `pageDescription`, `sections` | Page text and image blocks |
+| `caseStudy` | Web case study: role, problem, feedback and changes, hardest part, result |
+| `graphic` | Design story: client, role, process, client feedback |
 
 | Method | Endpoint | Access | What it does |
 | --- | --- | --- | --- |
@@ -201,6 +230,29 @@ A project has a `category` (`webdev` or `graphicart`), an optional `projectTitle
 | --- | --- | --- | --- |
 | GET | `/api/home` | 🌍 Public | Get the home `title`, `subtitle` and `professionalTitle`. Empty fields fall back to the site defaults. |
 | PUT | `/api/home` | 👑 Owner | Save the home text. Max lengths: title 80, subtitle 100, professional title 100. |
+
+### 🙋 About Me: `/api/about`
+
+| Method | Endpoint | Access | What it does |
+| --- | --- | --- | --- |
+| GET | `/api/about` | 🌍 Public | Get the `title`, `subtitle`, `body` and `photo`. Null means use the default. |
+| PUT | `/api/about` | 👑 Owner | Save the About Me page. Max lengths: title 80, subtitle 100, body 10,000. |
+
+### 📰 Newsletter: `/api/newsletter`
+
+An issue has a `subject`, a `date` (`YYYY-MM-DD`), an optional `preview` line, the pasted `html` (requests up to 1 MB) and a `published` flag.
+
+| Method | Endpoint | Access | What it does |
+| --- | --- | --- | --- |
+| GET | `/api/newsletter` | 🌍 Public | List published issues (without the HTML). |
+| GET | `/api/newsletter/:id` | 🌍 Public | Get one published issue. |
+| GET | `/api/newsletter/all` | 👑 Owner | List all issues, drafts included. |
+| GET | `/api/newsletter/all/:id` | 👑 Owner | Get any issue. |
+| POST | `/api/newsletter` | 👑 Owner | Create an issue. |
+| PUT | `/api/newsletter/:id` | 👑 Owner | Update an issue. |
+| DELETE | `/api/newsletter/:id` | 👑 Owner | Delete an issue. |
+
+Pasted newsletter code is shown in a sandboxed frame: scripts don't run, and links open in a new tab.
 
 ### 🦶 Footer text: `/api/footer`
 
@@ -231,6 +283,6 @@ A project has a `category` (`webdev` or `graphicart`), an optional `projectTitle
 
 ## 👩‍💻 Author
 
-Maleah Slade: Full Stack Developer & Graphic Designer
+Maleah Slade: Full Stack Developer • Product Designer • Communications Specialist
 
 MoniCraft © 2026

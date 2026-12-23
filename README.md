@@ -1,8 +1,8 @@
-# 🐢 MoniCraft: My Digital Terrarium
+# MoniCraft: Customizable MERN Portfolio for Maleah Slade
 
 MoniCraft is a customizable personal portfolio built with the MERN stack (MongoDB, Express, React, Node). Think of it as a portfolio site you can actually redecorate: change the text, swap the projects, make it yours. 🪴
 
-This deployment is **"Maleah's Digital Terrarium,"** the portfolio of Maleah Slade: Full Stack Developer, Product Designer and Communications Specialist.
+This deployment is the portfolio of Maleah Slade: Full Stack Developer, Product Designer and Communications Specialist.
 
 The home page is a brownstone at night, full of confused neighbors. Pull the lever on the switch box (click the dial) and the windows light up one by one, and each neighbor's speech bubble changes from puzzled to "got it!" Thirty seconds later the lights reset, so you can do it again. 💡
 

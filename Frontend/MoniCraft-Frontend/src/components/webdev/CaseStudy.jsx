@@ -179,7 +179,12 @@ export default function CaseStudy({ project, backLink, ownerTools }) {
       {(owner || study.quote || study.outcome || study.next) && (
       <section>
           <h2>The Result</h2>
-          {study.quote && <blockquote>{study.quote}</blockquote>}
+          {study.quote && (
+            <figure className="case-quote">
+              <blockquote>{study.quote}</blockquote>
+              {study.quoteBy && <figcaption>{study.quoteBy}</figcaption>}
+            </figure>
+          )}
           {!study.quote && owner && <Prompt number={4}>“A short quote from your user or tester”</Prompt>}
           <div className="case-columns">
             <Part title="What happened" text={study.outcome} number={4} prompt={owner ? "What you saw: how long they used it, what they came back to, what improved" : undefined} />

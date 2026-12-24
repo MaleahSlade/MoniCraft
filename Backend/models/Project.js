@@ -61,6 +61,7 @@ const projectSchema = new mongoose.Schema(
       tried: { type: String, trim: true },
       fix: { type: String, trim: true },
       quote: { type: String, trim: true },
+      quoteBy: { type: String, trim: true }, // who said the quote
       outcome: { type: String, trim: true },
       next: { type: String, trim: true },
     },

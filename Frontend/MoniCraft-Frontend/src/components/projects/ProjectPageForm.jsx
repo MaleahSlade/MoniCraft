@@ -10,6 +10,7 @@ const STUDY_FIELDS = {
   tried: 'Hardest part: what I tried',
   fix: 'Hardest part: what fixed it',
   quote: 'Quote from a user or tester',
+  quoteBy: 'Client name (who said the quote)',
   outcome: 'What happened',
   next: 'What is next',
 };
@@ -158,7 +159,7 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
           {Object.entries(STUDY_FIELDS).map(([field, label]) => (
             <label key={field}>
               {label}
-              {field === 'heroImage' || field === 'role' || field === 'collaborator' ? (
+              {field === 'heroImage' || field === 'role' || field === 'collaborator' || field === 'quoteBy' ? (
                 <input
                   type={field === 'heroImage' ? 'url' : 'text'}
                   value={study[field]}

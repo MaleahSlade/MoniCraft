@@ -1,11 +1,6 @@
 /* Graphic Design project pages. Colors and shared pieces come from CaseStudy.css */
 .graphic-study h1 { margin-top: 0; font-size: clamp(40px, 5vw, 60px); }
 
-.graphic-row { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0.75rem 2.5rem; }
-
-/* Bullet boxes sit two across in the narrower text column */
-.graphic-row .case-cards { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
-
 /* White box around each picture. "contain" shows the whole design without cropping it. */
 .graphic-frame {
   display: block;
@@ -29,7 +24,6 @@
 .case .graphic-quote figcaption { font-weight: 700; }
 
 @media (max-width: 700px) {
-  .graphic-row,
   .graphic-gallery { grid-template-columns: minmax(0, 1fr); }
   .graphic-main .graphic-frame { aspect-ratio: 4 / 3; }
 }

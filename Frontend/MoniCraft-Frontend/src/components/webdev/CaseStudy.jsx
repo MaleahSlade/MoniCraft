@@ -2,33 +2,13 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { NEWSLETTER_PATH } from '../newsletter/constants';
 import Paragraphs from '../common/Paragraphs';
-import { splitFoldOut, toBlocks } from '../../utils/projectBlocks';
+import Blocks from '../common/Blocks';
+import { splitFoldOut } from '../../utils/projectBlocks';
 import { splitTagLine } from '../../utils/tagLine';
 import './CaseStudy.css';
 
 // Only allow real web links (blocks things like javascript: URLs)
 const isWeb = (url) => /^https?:\/\//i.test(url || '');
-
-function Blocks({ text }) {
-  return toBlocks(text).map((b, i) => {
-    if (b.type === 'heading') return <h2 key={i}>{b.text}</h2>;
-    if (b.type === 'ul') {
-      return (
-        <ul className="case-cards" key={i}>
-          {b.items.map((item, n) => <li key={n}>{item}</li>)}
-        </ul>
-      );
-    }
-    if (b.type === 'ol') {
-      return (
-        <ol start={b.start} key={i}>
-          {b.items.map((item, n) => <li key={n}>{item}</li>)}
-        </ol>
-      );
-    }
-    return <p key={i}>{b.text}</p>;
-  });
-}
 
 function Figure({ image, title, text, className }) {
   return (

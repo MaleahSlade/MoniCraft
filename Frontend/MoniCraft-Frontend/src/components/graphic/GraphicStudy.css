@@ -3,6 +3,9 @@
 
 .graphic-row { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0.75rem 2.5rem; }
 
+/* Bullet boxes sit two across in the narrower text column */
+.graphic-row .case-cards { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+
 /* White box around each picture. "contain" shows the whole design without cropping it. */
 .graphic-frame {
   display: block;

@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import Paragraphs from '../common/Paragraphs';
+import Blocks from '../common/Blocks';
+import { splitFoldOut } from '../../utils/projectBlocks';
 import { splitTagLine } from '../../utils/tagLine';
 import '../webdev/CaseStudy.css';
 import './GraphicStudy.css';
@@ -39,10 +41,24 @@ function Prompt({ children }) {
 // A heading with its text beside it
 function Row({ title, text, prompt }) {
   if (!text?.trim() && !prompt) return null;
+  // Text below a "-----" line goes into a fold-out, as on Web Development pages
+  const { main, foldTitle, fold } = splitFoldOut(text ?? '');
   return (
     <section className="graphic-row">
       <h2>{title}</h2>
-      {text?.trim() ? <Paragraphs text={text} /> : <Prompt>{prompt}</Prompt>}
+      {text?.trim() ? (
+        <div>
+          <Blocks text={main} />
+          {foldTitle && (
+            <details className="case-fold">
+              <summary>{foldTitle}</summary>
+              <Blocks text={fold} />
+            </details>
+          )}
+        </div>
+      ) : (
+        <Prompt>{prompt}</Prompt>
+      )}
     </section>
   );
 }

@@ -49,13 +49,6 @@
   overflow-wrap: break-word;
 }
 
-.graphic-number {
-  /* The heading font has no real digits, so numbers use the body font */
-  font-family: var(--font-body);
-  font-size: 22px;
-  font-weight: 700;
-}
-
 .graphic-page .graphic-project-text .paragraphs p {
   font-size: 17px;
   line-height: 1.6;

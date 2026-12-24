@@ -10,7 +10,7 @@ export default function GraphicProjectList({ projects, loading, error }) {
 
   return (
     <div className="graphic-list">
-      {projects.map((project, index) => {
+      {projects.map((project) => {
         const { text, tags } = splitTagLine(project.projectDescription, 'what i made');
         const pagePath = `/projects/${project._id}`;
         const name = project.projectTitle || 'Project';
@@ -22,9 +22,6 @@ export default function GraphicProjectList({ projects, loading, error }) {
         return (
           <article className="graphic-project" key={project._id}>
             <div className="graphic-project-text">
-              <span className="graphic-number" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
               {project.projectTitle && <h2>{project.projectTitle}</h2>}
               <Paragraphs text={text} />
               {tags.length > 0 && (

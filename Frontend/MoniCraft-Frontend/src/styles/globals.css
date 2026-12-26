@@ -1107,13 +1107,9 @@ html:has(body[data-theme='home'] .about) {
   margin: 0 0.5rem;
 }
 
-/* Fine Art: ink navy with cream text and the same small waves as the other work pages */
+/* Fine Art: the same navy and dim waves as the About Me page (the body is see-through, so the html texture shows) */
 body[data-theme='fineart']:not([data-theme='home']) {
-  background-color: var(--color-fineart);
-  background-image: url('../assets/white-wave.png');
-  background-size: auto;
-  background-repeat: repeat;
-  background-blend-mode: normal;
+  background: none;
   color: var(--color-home-text);
 }
 
@@ -1123,4 +1119,8 @@ body[data-theme='fineart'] :is(h1, h2, h3, .projects-intro p) {
 
 html:has(body[data-theme='fineart']) {
   background-color: var(--color-fineart);
+  background-image: url('../assets/white-wave-dim.png');
+  background-size: auto;
+  background-repeat: repeat;
+  background-blend-mode: normal;
 }

@@ -267,9 +267,6 @@ export default function BrownstoneLights() {
         <Link to="/graphic-design" className="cta-button brownstone-cta">
           Explore {getTitle('graphicart')}
         </Link>
-        <Link to="/fine-art" className="cta-button brownstone-cta">
-          Explore {getTitle('fineart')}
-        </Link>
       </nav>
     </figure>
   );

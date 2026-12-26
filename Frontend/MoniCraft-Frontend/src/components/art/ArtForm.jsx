@@ -31,7 +31,7 @@ export default function ArtForm({ piece, onSaved, onCancel }) {
       if (file) {
         const small = await resizeImage(file).catch(() => null);
         if (!small) {
-          setError('That picture could not be read. Try a JPEG or PNG.');
+          setError('That picture could not be read. Try a HEIC, JPEG or PNG.');
           return;
         }
         image = (await uploadArtImage(small)).image;
@@ -50,7 +50,7 @@ export default function ArtForm({ piece, onSaved, onCancel }) {
       <h2>{piece ? 'Edit piece' : 'Add a piece'}</h2>
       <label>
         Upload a picture
-        <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files[0] ?? null)} />
+        <input type="file" accept="image/*,.heic,.heif" onChange={(e) => setFile(e.target.files[0] ?? null)} />
       </label>
       <label>
         Or paste an image link

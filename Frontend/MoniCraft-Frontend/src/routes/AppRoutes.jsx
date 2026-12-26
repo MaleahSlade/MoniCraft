@@ -6,6 +6,7 @@ import Home from '../pages/Home';
 import About from '../pages/About';
 import WebDev from '../pages/WebDev';
 import GraphicArt from '../pages/GraphicArt';
+import FineArt from '../pages/FineArt';
 import ProjectPage from '../pages/ProjectPage';
 import Newsletter from '../pages/Newsletter';
 import Login from '../pages/Login';
@@ -25,6 +26,7 @@ export default function AppRoutes() {
         <Route path="/" element={<Home />} />
         <Route path="/web-development" element={<WebDev />} />
         <Route path="/graphic-design" element={<GraphicArt />} />
+        <Route path="/fine-art" element={<FineArt />} />
         <Route path="/projects/:id" element={<ProjectPage />} />
         <Route path="/newsletter/ms447" element={<Newsletter />} />
         <Route path="/about" element={<About />} />

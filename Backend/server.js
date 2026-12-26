@@ -9,6 +9,7 @@ import sectionRoutes from './routes/sectionRoutes.js';
 import footerRoutes from './routes/footerRoutes.js';
 import homeRoutes from './routes/homeRoutes.js';
 import aboutRoutes from './routes/aboutRoutes.js';
+import artRoutes from './routes/artRoutes.js';
 import newsletterRoutes from './routes/newsletterRoutes.js';
 import cors from 'cors'; 
 
@@ -31,6 +32,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/footer', footerRoutes);
 app.use('/api/home', homeRoutes);
 app.use('/api/about', aboutRoutes);
+app.use('/api/art', artRoutes);
 
 try {
   await mongoose.connect(process.env.MONGO_URI);

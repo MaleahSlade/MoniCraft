@@ -3,7 +3,7 @@ import { useAuth } from '../../context/AuthContext';
 import { saveProjectOrder } from '../../api/projectsApi';
 
 // Site Owner only: move projects up or down, then save
-export default function ReorderProjects({ projects, onSaved }) {
+export default function ReorderProjects({ projects, onSaved, save: saveOrder = saveProjectOrder, label = 'Reorder projects' }) {
   const { isOwner } = useAuth();
   const [list, setList] = useState(null); // a working copy while reordering
   const [saving, setSaving] = useState(false);
@@ -14,7 +14,7 @@ export default function ReorderProjects({ projects, onSaved }) {
   if (!list) {
     return (
       <div className="reorder">
-        <button type="button" onClick={() => setList(projects)}>Reorder projects</button>
+        <button type="button" onClick={() => setList(projects)}>{label}</button>
       </div>
     );
   }
@@ -29,7 +29,7 @@ export default function ReorderProjects({ projects, onSaved }) {
     setError('');
     setSaving(true);
     try {
-      await saveProjectOrder(list.map((p) => p._id));
+      await saveOrder(list.map((p) => p._id));
       onSaved(list);
       setList(null);
     } catch (err) {

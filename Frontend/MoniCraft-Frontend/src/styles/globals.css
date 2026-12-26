@@ -14,6 +14,7 @@
   /* Page colors (each one matches a turtle) */
   --color-webdev: #35523F;
   --color-graphic: #A64B66;
+  --color-fineart: #1E2A47;
   --color-testimonials: #FFC59A;
   --color-users: #C9D8B6;
   --color-projects-admin: #C9D8B6;
@@ -1104,4 +1105,22 @@ html:has(body[data-theme='home'] .about) {
 
 .resume-admin .btn-link {
   margin: 0 0.5rem;
+}
+
+/* Fine Art: ink navy with cream text and the same small waves as the other work pages */
+body[data-theme='fineart']:not([data-theme='home']) {
+  background-color: var(--color-fineart);
+  background-image: url('../assets/white-wave.png');
+  background-size: auto;
+  background-repeat: repeat;
+  background-blend-mode: normal;
+  color: var(--color-home-text);
+}
+
+body[data-theme='fineart'] :is(h1, h2, h3, .projects-intro p) {
+  color: var(--color-home-text);
+}
+
+html:has(body[data-theme='fineart']) {
+  background-color: var(--color-fineart);
 }

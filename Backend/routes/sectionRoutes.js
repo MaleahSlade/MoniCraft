@@ -3,7 +3,7 @@ import SectionContent from '../models/SectionContent.js';
 import { authMiddleware, requireOwner } from '../utils/auth.js';
 
 const router = express.Router();
-const SECTIONS = ['webdev', 'graphicart'];
+const SECTIONS = ['webdev', 'graphicart', 'fineart'];
 
 // Reject anything that isn't a real section
 const validateSection = (req, res, next) => {

@@ -4,7 +4,7 @@ const sectionContentSchema = new mongoose.Schema(
   {
     section: {
       type: String,
-      enum: ['webdev', 'graphicart'],
+      enum: ['webdev', 'graphicart', 'fineart'],
       required: true,
       unique: true, // only one record per section
     },

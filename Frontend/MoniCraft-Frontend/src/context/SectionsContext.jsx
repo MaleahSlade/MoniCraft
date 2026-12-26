@@ -4,27 +4,27 @@ import { SECTION_DEFAULTS } from '../constants/sectionDefaults';
 
 const SectionsContext = createContext(null);
 
-const SECTIONS = Object.keys(SECTION_DEFAULTS); // ['webdev', 'graphicart']
+const SECTIONS = Object.keys(SECTION_DEFAULTS); // ['webdev', 'fineart', 'graphicart']
 const EMPTY = { title: null, description: null };
 
 export function SectionsProvider({ children }) {
   // What's saved in the database. null means "use the default".
-  const [saved, setSaved] = useState({ webdev: EMPTY, graphicart: EMPTY });
+  const [saved, setSaved] = useState({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let ignore = false;
 
-    Promise.all(SECTIONS.map((s) => getSection(s)))
+    // If one section fails to load, it shows its default and the others still load
+    Promise.allSettled(SECTIONS.map((s) => getSection(s)))
       .then((results) => {
         if (ignore) return;
         const next = {};
-        results.forEach((r) => {
-          next[r.section] = { title: r.title, description: r.description };
+        results.forEach(({ value: r }) => {
+          if (r) next[r.section] = { title: r.title, description: r.description };
         });
         setSaved(next);
       })
-      .catch(() => {}) // if it fails, the defaults are shown
       .finally(() => {
         if (!ignore) setLoading(false);
       });

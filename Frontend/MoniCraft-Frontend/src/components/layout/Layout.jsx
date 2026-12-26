@@ -24,6 +24,7 @@ export default function Layout() {
   const sectionNames = {
     '/web-development': getTitle('webdev'),
     '/graphic-design': getTitle('graphicart'),
+    '/fine-art': getTitle('fineart'),
   };
   const fallback = path.startsWith('/projects/') || path.startsWith('/newsletter/') ? null : 'Page not found';
   usePageTitle(sectionNames[path] ?? PAGE_NAMES[path] ?? fallback);

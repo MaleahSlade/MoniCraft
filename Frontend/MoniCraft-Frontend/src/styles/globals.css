@@ -1079,3 +1079,29 @@ html:has(body[data-theme='home'] .about) {
 .reorder .form-actions {
   justify-content: center;
 }
+
+/* About Me: resume and testimonial buttons share one line (they wrap on narrow screens) */
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.about-actions .cta-button {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.resume-admin {
+  margin-top: 1rem;
+  color: var(--color-home-text);
+}
+
+.resume-admin .btn-link {
+  margin: 0 0.5rem;
+}

@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getAbout, saveAbout } from '../api/aboutApi';
 import Paragraphs from '../components/common/Paragraphs';
+import ResumeActions from '../components/about/ResumeActions';
 import TestimonialsSection from '../components/testimonials/TestimonialsSection';
 
 const DEFAULTS = {
@@ -162,12 +163,15 @@ export default function About() {
       )}
 
       <div ref={testimonialsRef} className="about-testimonials">
-        {showTestimonials ? (
+        <ResumeActions>
+          {!showTestimonials && (
+            <button type="button" className="cta-button" onClick={openTestimonials}>
+              Read Testimonials
+            </button>
+          )}
+        </ResumeActions>
+        {showTestimonials && (
           <TestimonialsSection onClose={() => setShowTestimonials(false)} />
-        ) : (
-          <button type="button" className="cta-button" onClick={openTestimonials}>
-            Read Testimonials
-          </button>
         )}
       </div>
     </section>

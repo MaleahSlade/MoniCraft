@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const GITHUB_URL = `${import.meta.env.VITE_API_URL}/users/auth/github`;
@@ -133,6 +133,10 @@ export default function Login() {
     {submitting ? 'Please wait...' : mode === 'login' ? 'Log in' : 'Register'}
   </button>
 </form>
+
+      {mode === 'login' && (
+        <p><Link to="/forgot-password" className="auth-link">Forgot password?</Link></p>
+      )}
 
       <p className="auth-divider">or</p>
 

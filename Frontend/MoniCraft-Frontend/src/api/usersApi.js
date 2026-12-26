@@ -33,3 +33,13 @@ export const deleteUser = async (id) => {
   const res = await client.delete(`/users/${id}`);
   return res.data;
 };
+
+export const requestPasswordReset = async (email) => {
+  const res = await client.post('/users/forgot-password', { email });
+  return res.data;
+};
+
+export const resetPassword = async (token, password) => {
+  const res = await client.post('/users/reset-password', { token, password });
+  return res.data;
+};

@@ -9,6 +9,8 @@ const PAGE_NAMES = {
   '/': 'Home',
   '/about': 'About Me',
   '/login': 'Log in',
+  '/forgot-password': 'Forgot password',
+  '/reset-password': 'New password',
   '/testimonials/manage': 'Testimonials',
   '/admin/projects': 'Manage Projects',
   '/admin/users': 'Manage Users',

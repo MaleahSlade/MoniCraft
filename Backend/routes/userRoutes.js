@@ -1,4 +1,6 @@
+import crypto from 'node:crypto';
 import express from 'express';
+import { sendMail } from '../utils/mailer.js';
 import User from '../models/User.js';
 import Testimonial from '../models/Testimonial.js';
 import passport from '../config/passport.js';
@@ -64,6 +66,82 @@ router.post('/login', authLimiter, async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Something went wrong.' });
+  }
+});
+
+// ----- Forgot password -----
+const RESET_MINUTES = 30;
+const hashToken = (token) => crypto.createHash('sha256').update(token).digest('hex');
+
+// The website the reset link opens. Never taken from the request
+const siteUrl = () =>
+  process.env.SITE_URL?.replace(/\/+$/, '') || new URL(process.env.CLIENT_REDIRECT_URL).origin;
+
+const resetLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  message: { message: 'Too many attempts. Please try again later.' },
+});
+
+// POST /api/users/forgot-password
+router.post('/forgot-password', resetLimiter, async (req, res) => {
+  const email = req.body?.email;
+  if (typeof email !== 'string' || !email.trim()) {
+    return res.status(400).json({ message: 'Email is required.' });
+  }
+
+  // Answer first, and the same way every time, so nobody can learn who has an account
+  res.json({ message: 'If that email has a password account, a reset link is on its way.' });
+
+  try {
+    const user = await User.findOne({ email: email.trim().toLowerCase() }).select('+password');
+    // GitHub-only accounts have no password to reset
+    if (!user?.password) return;
+
+    const token = crypto.randomBytes(32).toString('hex');
+    await User.updateOne(
+      { _id: user._id },
+      { resetTokenHash: hashToken(token), resetTokenExpires: new Date(Date.now() + RESET_MINUTES * 60 * 1000) }
+    );
+
+    await sendMail({
+      to: user.email,
+      subject: 'Reset your MoniCraft password',
+      text: `Use this link to choose a new password. It works once and expires in ${RESET_MINUTES} minutes.
+
+${siteUrl()}/reset-password#token=${token}
+
+If you did not ask for this, you can ignore this email. Your password has not changed.`,
+    });
+  } catch (err) {
+    console.error('Password reset email failed:', err.message);
+  }
+});
+
+// POST /api/users/reset-password
+router.post('/reset-password', authLimiter, async (req, res) => {
+  try {
+    const { token, password } = req.body ?? {};
+    if (typeof password !== 'string' || password.length < 8) {
+      return res.status(400).json({ message: 'Password must be at least 8 characters.' });
+    }
+
+    // Finding and clearing the token in one step means a link only works once
+    const user =
+      typeof token === 'string' &&
+      (await User.findOneAndUpdate(
+        { resetTokenHash: hashToken(token), resetTokenExpires: { $gt: new Date() } },
+        { $unset: { resetTokenHash: 1, resetTokenExpires: 1 } }
+      ));
+    if (!user) {
+      return res.status(400).json({ message: 'This link has expired or was already used. Request a new one.' });
+    }
+
+    user.password = password; // hashed before saving (see User model)
+    await user.save();
+    res.json({ message: 'Password changed.' });
+  } catch (err) {
+    handleError(res, err);
   }
 });
 

@@ -549,6 +549,19 @@ button:disabled {
   margin: 24px 0;
 }
 
+.auth-divider,
+.auth-note,
+.auth-link {
+  color: var(--color-home-text);
+}
+
+/* The cream text needs the dark background on light-mode devices too */
+@media (prefers-color-scheme: light) {
+  html:has(.auth-page) {
+    background: #16171d;
+  }
+}
+
 .github-btn {
   display: inline-block;
 }

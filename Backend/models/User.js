@@ -26,6 +26,9 @@ const userSchema = new mongoose.Schema(
         return this.isNew && !this.githubId;
       },
     },
+    // Forgot-password link: only a fingerprint of the token is stored
+    resetTokenHash: { type: String, select: false },
+    resetTokenExpires: { type: Date, select: false },
     // Used to find returning GitHub users. sparse lets others omit it
     githubId: { type: String, unique: true, sparse: true },
   },

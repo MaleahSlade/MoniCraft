@@ -9,6 +9,8 @@ import GraphicArt from '../pages/GraphicArt';
 import ProjectPage from '../pages/ProjectPage';
 import Newsletter from '../pages/Newsletter';
 import Login from '../pages/Login';
+import ForgotPassword from '../pages/ForgotPassword';
+import ResetPassword from '../pages/ResetPassword';
 import AuthCallback from '../pages/AuthCallback';
 import Testimonials from '../pages/Testimonials';
 import ManageProjects from '../pages/admin/ManageProjects';
@@ -27,6 +29,8 @@ export default function AppRoutes() {
         <Route path="/newsletter/ms447" element={<Newsletter />} />
         <Route path="/about" element={<About />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/register" element={<Navigate to="/login" replace />} />
         <Route path="/auth/callback" element={<AuthCallback />} />
 

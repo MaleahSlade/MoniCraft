@@ -8,7 +8,7 @@ export default function ManageUsers() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [editingId, setEditingId] = useState(null); // which row is being edited
-  const [form, setForm] = useState({ username: '', email: '' });
+  const [form, setForm] = useState({ firstName: '', lastName: '', username: '', email: '' });
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -30,7 +30,7 @@ export default function ManageUsers() {
 
   const startEdit = (u) => {
     setEditingId(u._id);
-    setForm({ username: u.username, email: u.email });
+    setForm({ firstName: u.firstName ?? '', lastName: u.lastName ?? '', username: u.username, email: u.email });
     setError('');
   };
 
@@ -78,6 +78,22 @@ export default function ManageUsers() {
               {editingId === u._id ? (
                 <form className="user-edit-form" onSubmit={handleSave}>
                   <input
+                    name="firstName"
+                    value={form.firstName}
+                    onChange={handleChange}
+                    aria-label="First name"
+                    placeholder="First name"
+                    maxLength={50}
+                  />
+                  <input
+                    name="lastName"
+                    value={form.lastName}
+                    onChange={handleChange}
+                    aria-label="Last name"
+                    placeholder="Last name"
+                    maxLength={50}
+                  />
+                  <input
                     name="username"
                     value={form.username}
                     onChange={handleChange}
@@ -105,6 +121,7 @@ export default function ManageUsers() {
                 <>
                   <div className="user-info">
                     <strong>{u.username}</strong>
+                    <span>{[u.firstName, u.lastName].filter(Boolean).join(' ') || 'No name yet'}</span>
                     <span>{u.email}</span>
                     <span>
                       {u.classification}

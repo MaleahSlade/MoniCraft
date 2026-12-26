@@ -7,7 +7,7 @@ const GITHUB_URL = `${import.meta.env.VITE_API_URL}/users/auth/github`;
 export default function Login() {
   const { isLoggedIn, loading, login, register } = useAuth();
   const [mode, setMode] = useState('login'); // 'login' or 'register'
-  const [form, setForm] = useState({ username: '', email: '', password: '' });
+  const [form, setForm] = useState({ firstName: '', lastName: '', username: '', email: '', password: '' });
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -63,6 +63,29 @@ export default function Login() {
 
       <form onSubmit={handleSubmit}>
   {mode === 'register' && (
+    <>
+    <label>
+      First name
+      <input
+        name="firstName"
+        value={form.firstName}
+        onChange={handleChange}
+        autoComplete="given-name"
+        maxLength={50}
+        required
+      />
+    </label>
+    <label>
+      Last name
+      <input
+        name="lastName"
+        value={form.lastName}
+        onChange={handleChange}
+        autoComplete="family-name"
+        maxLength={50}
+        required
+      />
+    </label>
     <label>
       Username
       <input
@@ -74,6 +97,7 @@ export default function Login() {
         required
       />
     </label>
+    </>
   )}
 
   <label>

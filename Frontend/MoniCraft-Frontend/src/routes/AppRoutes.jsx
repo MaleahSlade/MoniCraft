@@ -13,6 +13,7 @@ import AuthCallback from '../pages/AuthCallback';
 import Testimonials from '../pages/Testimonials';
 import ManageProjects from '../pages/admin/ManageProjects';
 import ManageUsers from '../pages/admin/ManageUsers';
+import ManageTestimonials from '../pages/admin/ManageTestimonials';
 
 export default function AppRoutes() {
   return (
@@ -38,6 +39,7 @@ export default function AppRoutes() {
         <Route element={<OwnerRoute />}>
           <Route path="/admin/projects" element={<ManageProjects />} />
           <Route path="/admin/users" element={<ManageUsers />} />
+          <Route path="/admin/testimonials" element={<ManageTestimonials />} />
         </Route>
 
         <Route path="*" element={<h1>Page not found</h1>} />

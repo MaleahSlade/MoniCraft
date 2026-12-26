@@ -2,7 +2,8 @@ import { useState } from 'react';
 
 export default function TestimonialForm({
   initialText = '',
-  username,
+  initialFirstName = '',
+  initialLastName = '',
   isEdit,
   onSave,
   onDelete,
@@ -10,10 +11,12 @@ export default function TestimonialForm({
   submitting,
 }) {
   const [text, setText] = useState(initialText);
+  const [firstName, setFirstName] = useState(initialFirstName);
+  const [lastName, setLastName] = useState(initialLastName);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSave(text.trim());
+    onSave({ testimonial: text.trim(), firstName: firstName.trim(), lastName: lastName.trim() });
   };
 
   return (
@@ -30,7 +33,15 @@ export default function TestimonialForm({
         />
       </label>
 
-      <p className="testimonial-byline">- {username}</p>
+      <label>
+        First name
+        <input value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" maxLength={50} required />
+      </label>
+
+      <label>
+        Last name
+        <input value={lastName} onChange={(e) => setLastName(e.target.value)} autoComplete="family-name" maxLength={50} required />
+      </label>
 
       <div className="form-actions">
         <button type="submit" disabled={submitting}>

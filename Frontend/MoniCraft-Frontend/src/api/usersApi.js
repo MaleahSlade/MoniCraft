@@ -1,8 +1,8 @@
 import client from './client';
 
 // POST /api/users/register  -> { token, user }
-export const registerUser = async ({ username, email, password }) => {
-  const res = await client.post('/users/register', { username, email, password });
+export const registerUser = async ({ firstName, lastName, username, email, password }) => {
+  const res = await client.post('/users/register', { firstName, lastName, username, email, password });
   return res.data;
 };
 

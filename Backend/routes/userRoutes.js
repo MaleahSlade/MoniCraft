@@ -22,21 +22,23 @@ const authLimiter = rateLimit({
 const publicUser = (user) => ({
   _id: user._id,
   username: user.username,
+  firstName: user.firstName,
+  lastName: user.lastName,
   classification: user.classification,
 });
 
 // POST /api/users/register
 router.post('/register', authLimiter, async (req, res) => {
   try {
-    const { username, email, password } = req.body;
-    if (!username || !email || !password) {
-      return res.status(400).json({ message: 'Username, email, and password are required.' });
+    const { username, email, password, firstName, lastName } = req.body;
+    if (!firstName?.trim() || !lastName?.trim() || !username || !email || !password) {
+      return res.status(400).json({ message: 'First name, last name, username, email, and password are required.' });
     }
     const existingUser = await User.findOne({ $or: [{ email }, { username }] });
     if (existingUser) {
       return res.status(400).json({ message: 'That email or username is already taken.' });
     }
-    const user = await User.create({ username, email, password });
+    const user = await User.create({ firstName, lastName, username, email, password });
     res.status(201).json({ token: signToken(user), user: publicUser(user) });
   } catch (err) {
     if (err.name === 'ValidationError') {
@@ -107,20 +109,22 @@ const handleError = (res, err) => {
 // GET /api/users : list all users
 router.get('/', authMiddleware, requireOwner, async (req, res) => {
   try {
-    const users = await User.find().select('username email classification');
+    const users = await User.find().select('username firstName lastName email classification');
     res.json(users);
   } catch (err) {
     handleError(res, err);
   }
 });
 
-// PUT /api/users/:id : edit username or email (not classification)
+// PUT /api/users/:id : edit names, username or email (not classification)
 router.put('/:id', authMiddleware, requireOwner, async (req, res) => {
   try {
     const user = await User.findById(req.params.id);
     if (!user) return res.status(404).json({ message: 'User not found.' });
 
-    const { username, email } = req.body ?? {};
+    const { username, email, firstName, lastName } = req.body ?? {};
+    if (firstName !== undefined) user.firstName = firstName;
+    if (lastName !== undefined) user.lastName = lastName;
     if (username !== undefined) user.username = username;
     if (email !== undefined) user.email = email;
     await user.save();

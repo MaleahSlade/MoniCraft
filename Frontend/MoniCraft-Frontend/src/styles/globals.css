@@ -488,14 +488,19 @@ button:disabled {
 
 .testimonial-card blockquote {
   margin: 0 0 0.75rem;
+  font-style: italic;
 }
 
 .testimonial-card figcaption {
-  opacity: 0.8;
+  font-weight: 700;
 }
 
-.testimonial-byline {
-  margin: 0;
+.testimonial-notice {
+  padding: 1rem;
+  background: #fff;
+  color: #000;
+  border: 2px solid #7a5d00;
+  border-radius: 0.75rem;
 }
 
 

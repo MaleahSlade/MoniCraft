@@ -1,43 +1,64 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import useTestimonials from '../hooks/useTestimonials';
 import TestimonialForm from '../components/testimonials/TestimonialForm';
 import {
   createTestimonial,
   updateTestimonial,
   deleteTestimonial,
+  getMyTestimonial,
 } from '../api/testimonialsApi';
 
 export default function Testimonials() {
-  const { user } = useAuth();
+  const { user, isOwner } = useAuth();
   const navigate = useNavigate();
-  const { testimonials, loading, error: loadError } = useTestimonials();
+  const [mine, setMine] = useState(null); // your testimonial, if you've written one
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [sent, setSent] = useState(false); // just submitted for approval
+
+  useEffect(() => {
+    getMyTestimonial()
+      .then(setMine)
+      .catch(() => setLoadError('Could not load your testimonial.'))
+      .finally(() => setLoading(false));
+  }, []);
 
   if (loading) return <p>Loading...</p>;
-
-  // Your testimonial, if you've already written one
-  const mine = testimonials.find((t) => t.user?._id === user._id);
+  // Without this, a failed load would show an empty form and could make a second copy
+  if (loadError) return <p role="alert" className="form-error">{loadError}</p>;
 
   const goToAbout = () => navigate('/about', { state: { showTestimonials: true } });
 
-  const handleSave = async (text) => {
+  const handleSave = async (details) => {
     setError('');
     setSubmitting(true);
     try {
       if (mine) {
-        await updateTestimonial(mine._id, text);
+        await updateTestimonial(mine._id, details);
       } else {
-        await createTestimonial(text);
+        await createTestimonial(details);
       }
-      goToAbout();
+      if (isOwner) goToAbout();
+      else setSent(true);
     } catch (err) {
       setError(err.response?.data?.message || 'Something went wrong.');
       setSubmitting(false);
     }
   };
+
+  if (sent) {
+    return (
+      <section className="manage-page">
+        <p role="status" className="testimonial-notice">
+          Thank you! Your testimonial is pending until the Site Owner approves it.
+        </p>
+        <button type="button" onClick={goToAbout}>Back to About Me</button>
+      </section>
+    );
+  }
 
   const handleDelete = async () => {
     if (!window.confirm('Delete your testimonial? This cannot be undone.')) return;
@@ -54,13 +75,17 @@ export default function Testimonials() {
 
   return (
     <section className="manage-page">
-      {(error || loadError) && (
-        <p role="alert" className="form-error">{error || loadError}</p>
+      {error && <p role="alert" className="form-error">{error}</p>}
+      {mine?.status === 'pending' && (
+        <p role="status" className="testimonial-notice">
+          Your testimonial is pending until the Site Owner approves it.
+        </p>
       )}
 
       <TestimonialForm
         initialText={mine?.testimonial ?? ''}
-        username={user.username}
+        initialFirstName={mine?.user?.firstName ?? user.firstName}
+        initialLastName={mine?.user?.lastName ?? user.lastName}
         isEdit={Boolean(mine)}
         onSave={handleSave}
         onDelete={handleDelete}

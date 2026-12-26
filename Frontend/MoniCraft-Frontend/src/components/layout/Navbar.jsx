@@ -61,6 +61,7 @@ export default function Navbar() {
             <>
               <NavLink to="/admin/projects" onClick={close}>Manage Projects</NavLink>
               <NavLink to="/admin/users" onClick={close}>Manage Users</NavLink>
+              <NavLink to="/admin/testimonials" onClick={close}>Manage Testimonials</NavLink>
             </>
           )}
 

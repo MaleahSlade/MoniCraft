@@ -12,6 +12,7 @@ const PAGE_NAMES = {
   '/testimonials/manage': 'Testimonials',
   '/admin/projects': 'Manage Projects',
   '/admin/users': 'Manage Users',
+  '/admin/testimonials': 'Manage Testimonials',
 };
 
 export default function Layout() {

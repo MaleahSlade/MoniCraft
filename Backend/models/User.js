@@ -4,6 +4,9 @@ import bcrypt from 'bcryptjs';
 const userSchema = new mongoose.Schema(
   {
     username: { type: String, required: true, unique: true, trim: true },
+    // Shown with the user's testimonial. Older accounts may not have them yet
+    firstName: { type: String, trim: true, maxlength: 50 },
+    lastName: { type: String, trim: true, maxlength: 50 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     // Required for email sign-ups; GitHub users can add it after logging in
     //Designates users on the site 

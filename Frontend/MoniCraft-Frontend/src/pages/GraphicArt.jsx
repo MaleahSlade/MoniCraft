@@ -5,11 +5,12 @@ import GraphicProjectList from '../components/graphic/GraphicProjectList';
 import Toolkit from '../components/webdev/Toolkit';
 import EditableHeading from '../components/projects/EditableHeading';
 import EditableDescription from '../components/projects/EditableDescription';
+import ReorderProjects from '../components/projects/ReorderProjects';
 import { splitToolkit } from '../utils/webdevText';
 import './GraphicArt.css';
 
 export default function GraphicArt() {
-  const { projects, loading, error } = useProjects('graphicart');
+  const { projects, setProjects, loading, error } = useProjects('graphicart');
 
   useEffect(() => {                                                  // ← NEW (5 lines)
     document.body.dataset.theme = 'graphicart';
@@ -36,6 +37,8 @@ export default function GraphicArt() {
           }}
         />
       </header>
+
+      <ReorderProjects projects={projects} onSaved={setProjects} />
 
       <GraphicProjectList projects={projects} loading={loading} error={error} />
 

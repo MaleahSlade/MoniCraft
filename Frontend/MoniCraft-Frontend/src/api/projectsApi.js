@@ -31,3 +31,9 @@ export const deleteProject = async (id) => {
   const res = await client.delete(`/projects/${id}`);
   return res.data;
 };
+
+// PUT /api/projects/order  (Site Owner only)
+export const saveProjectOrder = async (ids) => {
+  const res = await client.put('/projects/order', { ids });
+  return res.data;
+};

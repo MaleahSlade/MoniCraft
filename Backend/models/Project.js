@@ -16,6 +16,8 @@ const projectSchema = new mongoose.Schema(
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     category: { type: String, enum: ['webdev', 'graphicart'], required: true },
     projectTitle: { type: String, trim: true },
+    // Position on its category page, set by the Site Owner. New projects have none and show first
+    order: { type: Number },
     projectThumbnail: { type: String, required: true, trim: true }, // image URL
     // Extra preview images for the overview card (graphic design shows 1-4 in total)
     detailImages: {

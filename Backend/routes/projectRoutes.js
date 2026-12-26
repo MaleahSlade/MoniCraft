@@ -1,4 +1,5 @@
 import express from 'express';
+import mongoose from 'mongoose';
 import Project from '../models/Project.js';
 import { authMiddleware, requireOwner } from '../utils/auth.js';
 
@@ -27,7 +28,7 @@ router.get('/', async (req, res) => {
     const filter = typeof category === 'string' ? { category } : {};
     const projects = await Project.find(filter)
       .populate('user', 'username')
-      .sort({ createdAt: -1 });
+      .sort({ order: 1, createdAt: -1 });
     res.json(projects);
   } catch (err) {
     handleError(res, err);
@@ -50,6 +51,23 @@ router.post('/', authMiddleware, requireOwner, async (req, res) => {
   try {
     const project = await Project.create({ ...pickFields(req.body), user: req.user._id });
     res.status(201).json(project);
+  } catch (err) {
+    handleError(res, err);
+  }
+});
+
+// PUT /api/projects/order : Site Owner only. Send the project IDs in the order to show them
+// (must stay above /:id, or "order" would be read as a project ID)
+router.put('/order', authMiddleware, requireOwner, async (req, res) => {
+  try {
+    const ids = req.body?.ids;
+    if (!Array.isArray(ids) || !ids.every((id) => typeof id === 'string' && mongoose.isValidObjectId(id))) {
+      return res.status(400).json({ message: 'A list of project IDs is required.' });
+    }
+    await Project.bulkWrite(
+      ids.map((id, order) => ({ updateOne: { filter: { _id: id }, update: { order } } }))
+    );
+    res.json({ message: 'Order saved.' });
   } catch (err) {
     handleError(res, err);
   }

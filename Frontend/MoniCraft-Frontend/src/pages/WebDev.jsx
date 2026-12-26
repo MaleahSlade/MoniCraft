@@ -5,11 +5,12 @@ import WebProjectGrid from '../components/webdev/WebProjectGrid';
 import Toolkit from '../components/webdev/Toolkit';
 import EditableHeading from '../components/projects/EditableHeading';
 import EditableDescription from '../components/projects/EditableDescription';
+import ReorderProjects from '../components/projects/ReorderProjects';
 import { splitToolkit } from '../utils/webdevText';
 import './WebDev.css';
 
 export default function WebDev() {
-  const { projects, loading, error } = useProjects('webdev');
+  const { projects, setProjects, loading, error } = useProjects('webdev');
 
   useEffect(() => {
     document.body.dataset.theme = 'webdev';
@@ -35,6 +36,8 @@ export default function WebDev() {
           }}
         />
       </header>
+
+      <ReorderProjects projects={projects} onSaved={setProjects} />
 
       <WebProjectGrid projects={projects} loading={loading} error={error} />
 

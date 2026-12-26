@@ -25,5 +25,5 @@ export default function useProjects(category) {
     };
   }, [category]);
 
-  return { projects, loading, error };
+  return { projects, setProjects, loading, error };
 }

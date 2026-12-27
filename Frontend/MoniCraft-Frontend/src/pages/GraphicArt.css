@@ -94,6 +94,21 @@
 .graphic-images.count-4 > a:not(:first-child) { grid-column: span 2; }
 .graphic-images.count-4 > a:not(:first-child) img { aspect-ratio: 1; }
 
+/* Stands in for a picture until one is added */
+.graphic-images > .graphic-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  border-radius: 10px;
+  background: #1b1e24;
+  color: #fff8e7;
+  text-align: center;
+  text-decoration: none;
+}
+.graphic-tile strong { font-size: clamp(56px, 9vw, 96px); line-height: 1; }
+
 @media (max-width: 600px) {
   .graphic-page {
     padding: 2rem 1.25rem;

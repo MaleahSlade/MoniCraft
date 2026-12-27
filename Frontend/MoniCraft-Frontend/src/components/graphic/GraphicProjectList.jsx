@@ -2,14 +2,50 @@ import { Link } from 'react-router-dom';
 import Paragraphs from '../common/Paragraphs';
 import SkillTags from '../webdev/SkillTags';
 import { splitTagLine } from '../../utils/tagLine';
+import { PCAPP } from '../../constants/pcappContent';
 
-export default function GraphicProjectList({ projects, loading, error }) {
-  if (loading) return <p>Loading projects...</p>;
-  if (error) return <p role="alert" className="form-error">{error}</p>;
-  if (projects.length === 0) return <p>No projects yet. Check back soon!</p>;
+// The PCAPP project has its own page, so its card comes from the code rather than the database
+function PcappCard() {
+  const images = [PCAPP.mainImage, ...PCAPP.campaign.posts.map((p) => p.image)].filter(Boolean).slice(0, 4);
 
   return (
+    <article className="graphic-project">
+      <div className="graphic-project-text">
+        <h2>{PCAPP.title}</h2>
+        <p>{PCAPP.summary}</p>
+        <strong>What I made</strong>
+        <SkillTags items={PCAPP.whatIMade} />
+        <Link to={PCAPP.path} className="graphic-link">
+          Visit project →
+        </Link>
+      </div>
+
+      {images.length > 0 ? (
+        <div className={`graphic-images count-${images.length}`}>
+          {images.map((src, i) => (
+            <Link to={PCAPP.path} key={i}>
+              <img src={src} alt={`PCAPP, image ${i + 1}`} />
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <div className="graphic-images">
+          <Link to={PCAPP.path} className="graphic-tile">
+            <strong>75%</strong>
+            <span>Destruction Campaign case study</span>
+          </Link>
+        </div>
+      )}
+    </article>
+  );
+}
+
+export default function GraphicProjectList({ projects, loading, error }) {
+  return (
     <div className="graphic-list">
+      <PcappCard />
+      {loading && <p>Loading projects...</p>}
+      {error && <p role="alert" className="form-error">{error}</p>}
       {projects.map((project) => {
         const { text, tags } = splitTagLine(project.projectDescription, 'what i made');
         const pagePath = `/projects/${project._id}`;

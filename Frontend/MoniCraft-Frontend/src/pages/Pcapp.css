@@ -1,0 +1,54 @@
+/* PCAPP page. Colors and shared pieces come from components/webdev/CaseStudy.css */
+.pcapp h1 { margin-top: 0; font-size: clamp(32px, 5.5vw, 54px); line-height: 1.15; }
+.pcapp h3 { font-family: var(--font-body); }
+
+.pcapp button[aria-pressed] { min-height: 44px; border: 2px solid var(--color-dark-gray); }
+.pcapp button[aria-pressed='true'] { background: var(--color-dark-gray); color: var(--color-home-text); }
+
+.pcapp-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.pcapp .pcapp-chips button { border-radius: 999px; padding: 0.5rem 1.25rem; }
+
+.pcapp-chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; }
+.pcapp .pcapp-chapters button { padding: 0.75rem 1.1rem; border-radius: 0.875rem; text-align: left; font-size: 19px; }
+.pcapp-chapters small { display: block; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+.pcapp-chapter { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+.case .pcapp-chapter p { flex: 1 1 320px; margin: 0; }
+.pcapp-chapter > img, .pcapp-chapter > .pcapp-slot { flex: 1 1 260px; min-width: 0; }
+.case .pcapp-chapter > img { width: 260px; }
+
+.pcapp-plain { padding: 1.75rem; border-radius: 1.125rem; background: var(--color-dark-gray); color: var(--color-home-text); }
+.project-page .pcapp .pcapp-plain h2 { margin-top: 0; color: var(--color-home-text); }
+.pcapp .pcapp-plain button[aria-pressed] { border-color: var(--color-home-text); background: transparent; color: var(--color-home-text); }
+.pcapp .pcapp-plain button[aria-pressed='true'] { background: var(--color-home-text); color: var(--color-dark-gray); }
+.case .pcapp-plain p { min-height: 5rem; margin: 0; font-size: clamp(20px, 3vw, 26px); }
+
+.pcapp-study { display: flex; flex-direction: column; gap: 2rem; padding-top: 1.5rem; border-top: 4px solid var(--color-dark-gray); }
+.case.pcapp .pcapp-study h2 { margin-top: 0.25rem; }
+.pcapp-eyebrow { font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.pcapp-progress { height: 34px; overflow: hidden; background: #fff; border: 2px solid var(--color-dark-gray); border-radius: 999px; }
+.pcapp-progress span { display: block; width: 75%; height: 100%; background: var(--color-dark-gray); }
+.pcapp-progress-labels { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; font-size: 15px; }
+
+.pcapp-video iframe, .pcapp-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 0.75rem; background: #000; }
+
+.pcapp-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 0.875rem; margin: 0; padding: 0; list-style: none; }
+.case .pcapp-results li { padding: 1.1rem; background: #fff; border: 1px solid #e3dcc8; border-radius: 0.875rem; }
+.pcapp-results strong { display: block; font-size: 40px; line-height: 1.1; }
+
+.pcapp-feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 45%), 1fr)); align-items: start; gap: 0.75rem; }
+.pcapp-feed figure { overflow: hidden; background: #fff; border: 1px solid #e3dcc8; border-radius: 0.875rem; }
+.case .pcapp-feed img { border-radius: 0; }
+.case .pcapp-feed figcaption { margin: 0; padding: 0.6rem 0.875rem; overflow-wrap: anywhere; }
+.pcapp-feed figcaption strong, .pcapp-feed figcaption span { display: block; }
+
+.pcapp-reel { display: flex; gap: 0.875rem; overflow-x: auto; padding-bottom: 0.75rem; }
+.pcapp-reel figure { flex: 0 0 220px; }
+.pcapp-reel iframe, .pcapp-reel video { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 0.875rem; background: var(--color-dark-gray); }
+
+.pcapp-shot { position: relative; margin-bottom: 0.75rem; }
+.pcapp .pcapp-shot button { position: absolute; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 3px solid var(--color-home-text); background: var(--color-dark-gray); color: var(--color-home-text); transform: translate(-50%, -50%); }
+.pcapp .pcapp-shot button[aria-pressed='true'] { background: #ffd66b; color: var(--color-dark-gray); }
+
+.pcapp-references ul { margin: 0; padding-left: 1.25rem; }
+.pcapp-references li { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+.pcapp-references a { color: inherit; text-underline-offset: 4px; }

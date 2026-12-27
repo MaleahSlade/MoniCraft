@@ -5,6 +5,7 @@ import { getArt, deleteArt, saveArtOrder, artSrc } from '../api/artApi';
 import { ART_CATEGORIES, artName } from '../constants/artCategories';
 import ArtForm from '../components/art/ArtForm';
 import ArtViewer from '../components/art/ArtViewer';
+import PictureFrame from '../components/art/PictureFrame';
 import EditableHeading from '../components/projects/EditableHeading';
 import EditableDescription from '../components/projects/EditableDescription';
 import ReorderProjects from '../components/projects/ReorderProjects';
@@ -134,9 +135,11 @@ export default function FineArt() {
           <div className="art-column" key={c}>
             {column.map((piece) => (
               <figure key={piece._id}>
-                <button type="button" className="art-open" onClick={() => setViewing(shown.indexOf(piece))}>
-                  <img src={artSrc(piece.image)} alt={artName(piece)} loading="lazy" />
-                </button>
+                <PictureFrame position={shown.indexOf(piece)}>
+                  <button type="button" className="art-open" onClick={() => setViewing(shown.indexOf(piece))}>
+                    <img src={artSrc(piece.image)} alt={artName(piece)} loading="lazy" />
+                  </button>
+                </PictureFrame>
                 {(piece.title || piece.caption) && (
                   <figcaption>
                     {piece.title && <strong>{piece.title}</strong>}

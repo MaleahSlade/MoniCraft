@@ -1,0 +1,119 @@
+/* Cream picture frames for the Fine Art page. --s shrinks them on small screens */
+.frame {
+  --s: 1px;
+  --line: var(--color-home-text);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.frame::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.frame > :first-child {
+  position: relative; /* keeps the artwork above the frame's backing */
+}
+
+.frame-gallery {
+  border: calc(10 * var(--s)) double var(--line);
+  padding: calc(14 * var(--s));
+}
+
+.frame-beaded {
+  border: 2px solid var(--line);
+  padding: calc(20 * var(--s));
+}
+
+.frame-beaded::before {
+  inset: calc(5 * var(--s));
+  border: calc(7 * var(--s)) dotted var(--line);
+}
+
+.frame-ringed {
+  --ring: radial-gradient(circle, var(--line) 3px, transparent 3.5px, transparent 7px, var(--line) 7.5px, var(--line) 9px, transparent 9.5px);
+  padding: 22px;
+  background:
+    var(--ring) left top / 22px 22px no-repeat,
+    var(--ring) right top / 22px 22px no-repeat,
+    var(--ring) left bottom / 22px 22px no-repeat,
+    var(--ring) right bottom / 22px 22px no-repeat;
+}
+
+.frame-ringed::before {
+  inset: 10px;
+  border: 2px solid var(--line);
+}
+
+.frame-wood {
+  --down: linear-gradient(45deg, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px));
+  --up: linear-gradient(-45deg, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px));
+  border: 2px solid var(--line);
+  padding: calc(18 * var(--s));
+  background:
+    var(--down) left top / calc(18 * var(--s)) calc(18 * var(--s)) no-repeat,
+    var(--up) right top / calc(18 * var(--s)) calc(18 * var(--s)) no-repeat,
+    var(--up) left bottom / calc(18 * var(--s)) calc(18 * var(--s)) no-repeat,
+    var(--down) right bottom / calc(18 * var(--s)) calc(18 * var(--s)) no-repeat;
+}
+
+.frame-wood::before {
+  inset: calc(16 * var(--s));
+  border: 2px solid var(--line);
+}
+
+.frame-corners {
+  border: 1px solid var(--line);
+  padding: calc(18 * var(--s));
+}
+
+.frame-corners::before {
+  inset: calc(6 * var(--s));
+  border: calc(3 * var(--s)) solid var(--line);
+}
+
+.frame-corners > i {
+  position: absolute;
+  box-sizing: border-box;
+  width: calc(24 * var(--s));
+  height: calc(24 * var(--s));
+  border: 2px solid var(--line);
+  background: var(--color-fineart);
+}
+
+.frame-corners > i:nth-of-type(1) { left: calc(-6 * var(--s)); top: calc(-6 * var(--s)); }
+.frame-corners > i:nth-of-type(2) { right: calc(-6 * var(--s)); top: calc(-6 * var(--s)); }
+.frame-corners > i:nth-of-type(3) { left: calc(-6 * var(--s)); bottom: calc(-6 * var(--s)); }
+.frame-corners > i:nth-of-type(4) { right: calc(-6 * var(--s)); bottom: calc(-6 * var(--s)); }
+
+.frame-scalloped {
+  padding: calc(18 * var(--s));
+  background: radial-gradient(circle, transparent 6px, var(--line) 6.5px, var(--line) 8px, transparent 8.5px) 0 0 / 18px 18px round;
+}
+
+.frame-scalloped::before {
+  inset: calc(12 * var(--s));
+  border: 2px solid var(--line);
+  background: var(--color-fineart);
+}
+
+@media (max-width: 800px) {
+  .frame {
+    --s: 0.6px;
+  }
+
+  .frame-ringed {
+    --ring: radial-gradient(circle, var(--line) 2px, transparent 2.5px, transparent 4px, var(--line) 4.5px, var(--line) 5.5px, transparent 6px);
+    padding: 14px;
+    background-size: 14px 14px;
+  }
+
+  .frame-ringed::before {
+    inset: 6px;
+  }
+
+  .frame-scalloped {
+    background: radial-gradient(circle, transparent 3.5px, var(--line) 4px, var(--line) 5px, transparent 5.5px) 0 0 / 11px 11px round;
+  }
+}

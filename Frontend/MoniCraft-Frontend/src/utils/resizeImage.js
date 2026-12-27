@@ -12,18 +12,42 @@ async function openPicture(file) {
   }
 }
 
-// Shrink a photo in the browser before upload, so the page stays fast
-export default async function resizeImage(file, maxSide = 2000) {
-  const picture = await openPicture(file);
-  const scale = Math.min(1, maxSide / Math.max(picture.width, picture.height));
+const MAX_BYTES = 5 * 1024 * 1024; // the same limit as the API
+
+function draw(picture, scale) {
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(picture.width * scale);
   canvas.height = Math.round(picture.height * scale);
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#fff'; // see-through areas become white, not black
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(picture, 0, 0, canvas.width, canvas.height);
-  return new Promise((resolve, reject) =>
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('No image'))), 'image/jpeg', 0.9)
+  canvas.getContext('2d').drawImage(picture, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
+function hasTransparency(canvas) {
+  const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+  for (let i = 3; i < data.length; i += 4) {
+    if (data[i] < 255) return true;
+  }
+  return false;
+}
+
+const toBlob = (canvas, type) =>
+  new Promise((resolve, reject) =>
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('No image'))), type, 0.9)
   );
+
+// Shrink a photo in the browser before upload, so the page stays fast.
+// See-through pictures are saved as PNG to stay see-through; the rest as smaller JPEGs
+export default async function resizeImage(file, maxSide = 2000) {
+  const picture = await openPicture(file);
+  let scale = Math.min(1, maxSide / Math.max(picture.width, picture.height));
+  let canvas = draw(picture, scale);
+  if (!hasTransparency(canvas)) return toBlob(canvas, 'image/jpeg');
+
+  let blob = await toBlob(canvas, 'image/png');
+  while (blob.size > MAX_BYTES) {
+    scale *= 0.8; // PNGs are bigger, so shrink until it fits
+    canvas = draw(picture, scale);
+    blob = await toBlob(canvas, 'image/png');
+  }
+  return blob;
 }

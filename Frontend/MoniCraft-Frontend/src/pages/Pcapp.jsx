@@ -1,22 +1,27 @@
 import { useEffect, useState } from 'react';
+import PcappEditor from '../components/graphic/PcappEditor';
+import usePcapp from '../hooks/usePcapp';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useSections } from '../context/SectionsContext';
 import useProjects from '../hooks/useProjects';
 import usePageTitle from '../hooks/usePageTitle';
-import { PCAPP } from '../constants/pcappContent';
 import '../components/webdev/CaseStudy.css';
 import './Pcapp.css';
 
 const youtubeId = (url) =>
   url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/)?.[1];
 
-// A YouTube link or a video file
+// A YouTube, Vimeo or video file link
 function Video({ url, title }) {
-  const id = youtubeId(url);
-  return id ? (
+  const youtube = youtubeId(url);
+  const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-z0-9]+))?/i);
+  const player = youtube
+    ? `https://www.youtube-nocookie.com/embed/${youtube}`
+    : vimeo && `https://player.vimeo.com/video/${vimeo[1]}${vimeo[2] ? `?h=${vimeo[2]}` : ''}`;
+  return player ? (
     <iframe
-      src={`https://www.youtube-nocookie.com/embed/${id}`}
+      src={player}
       title={title}
       allow="encrypted-media; picture-in-picture; fullscreen"
       allowFullScreen
@@ -29,18 +34,19 @@ function Video({ url, title }) {
 
 // Where a picture or video still has to be added. Only the Site Owner sees it.
 function Slot({ owner, children }) {
-  return owner ? <div className="case-prompt pcapp-slot">[Add in pcappContent.js: {children}]</div> : null;
+  return owner ? <div className="case-prompt pcapp-slot">[Edit page to add {children}]</div> : null;
 }
 
 function Chapters({ chapters, owner }) {
   const [current, setCurrent] = useState(0);
-  const chapter = chapters[current];
+  const chapter = chapters[current] ?? chapters[0];
+  if (!chapter) return null;
   return (
     <section>
       <h2>How my role grew</h2>
       <div className="pcapp-chapters">
         {chapters.map((c, i) => (
-          <button type="button" key={c.name} aria-pressed={i === current} onClick={() => setCurrent(i)}>
+          <button type="button" key={i} aria-pressed={i === current} onClick={() => setCurrent(i)}>
             <small>Chapter {i + 1}</small>
             {c.name}
           </button>
@@ -123,7 +129,7 @@ function BehindTheShot({ image, alt, points, owner }) {
             {points.map((point, i) => (
               <button
                 type="button"
-                key={point.title}
+                key={i}
                 style={{ left: `${point.x}%`, top: `${point.y}%` }}
                 aria-label={point.title}
                 aria-pressed={i === current}
@@ -147,6 +153,8 @@ function BehindTheShot({ image, alt, points, owner }) {
 
 export default function Pcapp() {
   const { isOwner: owner } = useAuth();
+  const { content: PCAPP, setContent, loading, failed } = usePcapp();
+  const [editing, setEditing] = useState(false);
   const { getTitle } = useSections();
   // Finds the M Magazine project, if it has been added, to link to it
   const { projects } = useProjects('graphicart');
@@ -173,6 +181,24 @@ export default function Pcapp() {
     </Link>
   );
 
+  if (loading) return <section className="project-page"><p>Loading project...</p></section>;
+
+  if (owner && editing) {
+    return (
+      <section className="project-page">
+        <PcappEditor
+          content={PCAPP}
+          onSaved={(saved) => {
+            setContent(saved);
+            setEditing(false);
+            window.scrollTo({ top: 0 });
+          }}
+          onCancel={() => setEditing(false)}
+        />
+      </section>
+    );
+  }
+
   return (
     <section className="project-page">
       <div className="case pcapp">
@@ -181,11 +207,18 @@ export default function Pcapp() {
         <header>
           <h1>{PCAPP.title}</h1>
           <p>{PCAPP.summary}</p>
+          {/* Not offered if the saved page could not be loaded, so it is not saved over */}
+          {owner && !failed && (
+            <button type="button" onClick={() => setEditing(true)}>
+              Edit page
+            </button>
+          )}
+          {owner && failed && <p role="alert" className="form-error">Could not load your saved page, so editing is off. Try reloading.</p>}
         </header>
 
         <dl className="case-facts">
-          {PCAPP.facts.map(([label, value]) => (
-            <div key={label}>
+          {PCAPP.facts.map(([label, value], i) => (
+            <div key={i}>
               <dt>{label}</dt>
               <dd>{value}</dd>
             </div>
@@ -198,7 +231,7 @@ export default function Pcapp() {
             {PCAPP.mainCaption && <figcaption>{PCAPP.mainCaption}</figcaption>}
           </figure>
         ) : (
-          <Slot owner={owner}>the main photo (mainImage)</Slot>
+          <Slot owner={owner}>the main photo</Slot>
         )}
 
         <Chapters chapters={PCAPP.chapters} owner={owner} />
@@ -206,8 +239,8 @@ export default function Pcapp() {
         <section>
           <h2>Key responsibilities</h2>
           <ul className="case-cards">
-            {PCAPP.responsibilities.map(([title, text]) => (
-              <li key={title}>
+            {PCAPP.responsibilities.map(([title, text], i) => (
+              <li key={i}>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </li>
@@ -220,14 +253,14 @@ export default function Pcapp() {
         <section className="pcapp-study">
           <div>
             <span className="pcapp-eyebrow">Major case study</span>
-            <h2>The 75% Destruction Campaign</h2>
+            <h2>{campaign.title}</h2>
             <p>{campaign.intro}</p>
-            <div className="pcapp-progress" role="img" aria-label="75 percent of the stockpile destroyed">
-              <span />
+            <div className="pcapp-progress" role="img" aria-label={`${campaign.percent} percent of the stockpile destroyed`}>
+              <span style={{ width: `${campaign.percent}%` }} />
             </div>
             <div className="pcapp-progress-labels">
-              <strong>75% milestone</strong>
-              <strong>Finished June 2023</strong>
+              <strong>{campaign.percent}% milestone</strong>
+              <strong>{campaign.finished}</strong>
             </div>
           </div>
 
@@ -243,12 +276,12 @@ export default function Pcapp() {
               )}
             </figure>
           ) : (
-            <Slot owner={owner}>the main campaign video (mainVideo)</Slot>
+            <Slot owner={owner}>the main campaign video</Slot>
           )}
 
           <div className="case-columns">
             {[
-              ['The goal', campaign.goal, 'what the milestone needed to say, and to whom (goal)'],
+              ['The goal', campaign.goal, 'what the milestone needed to say, and to whom'],
               ['My approach', campaign.approach, 'your approach'],
               ['With the team', campaign.team, "the team's part"],
             ].map(([title, text, hint]) =>
@@ -262,8 +295,8 @@ export default function Pcapp() {
           </div>
 
           <ul className="pcapp-results">
-            {campaign.results.map(([number, words]) => (
-              <li key={words}>
+            {campaign.results.map(([number, words], i) => (
+              <li key={i}>
                 <strong>{number}</strong>
                 {words}
               </li>
@@ -274,18 +307,18 @@ export default function Pcapp() {
 
           {(people.length > 0 || owner) && (
             <div>
-              <h3>Meet the people behind 75%</h3>
+              <h3>Meet the people behind {campaign.percent}%</h3>
               {people.length > 0 ? (
                 <div className="pcapp-reel" tabIndex={0} role="region" aria-label="Employee video stories, scroll sideways">
-                  {people.map((p) => (
-                    <figure key={p.url}>
+                  {people.map((p, i) => (
+                    <figure key={i}>
                       <Video url={p.url} title={p.name || 'Employee story'} />
                       {p.name && <figcaption>{p.name}</figcaption>}
                     </figure>
                   ))}
                 </div>
               ) : (
-                <Slot owner={owner}>employee video stories (people)</Slot>
+                <Slot owner={owner}>employee video stories</Slot>
               )}
             </div>
           )}
@@ -307,8 +340,8 @@ export default function Pcapp() {
         <section className="pcapp-references">
           <h2>References</h2>
           <ul>
-            {PCAPP.references.map(([name, url]) => (
-              <li key={url}>
+            {PCAPP.references.map(([name, url], i) => (
+              <li key={i}>
                 <a href={url} target="_blank" rel="noopener noreferrer">
                   {name} <span aria-hidden="true">↗</span>
                 </a>

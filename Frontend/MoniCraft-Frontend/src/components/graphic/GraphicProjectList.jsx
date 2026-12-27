@@ -2,10 +2,13 @@ import { Link } from 'react-router-dom';
 import Paragraphs from '../common/Paragraphs';
 import SkillTags from '../webdev/SkillTags';
 import { splitTagLine } from '../../utils/tagLine';
-import { PCAPP } from '../../constants/pcappContent';
+import { PCAPP_PATH } from '../../constants/pcappContent';
+import usePcapp from '../../hooks/usePcapp';
 
-// The PCAPP project has its own page, so its card comes from the code rather than the database
+// The PCAPP project has its own page and editor, so it has its own card
 function PcappCard() {
+  const { content: PCAPP, loading } = usePcapp();
+  if (loading) return null;
   const images = [PCAPP.mainImage, ...PCAPP.campaign.posts.map((p) => p.image)].filter(Boolean).slice(0, 4);
 
   return (
@@ -15,7 +18,7 @@ function PcappCard() {
         <p>{PCAPP.summary}</p>
         <strong>What I made</strong>
         <SkillTags items={PCAPP.whatIMade} />
-        <Link to={PCAPP.path} className="graphic-link">
+        <Link to={PCAPP_PATH} className="graphic-link">
           Visit project →
         </Link>
       </div>
@@ -23,16 +26,16 @@ function PcappCard() {
       {images.length > 0 ? (
         <div className={`graphic-images count-${images.length}`}>
           {images.map((src, i) => (
-            <Link to={PCAPP.path} key={i}>
+            <Link to={PCAPP_PATH} key={i}>
               <img src={src} alt={`PCAPP, image ${i + 1}`} />
             </Link>
           ))}
         </div>
       ) : (
         <div className="graphic-images">
-          <Link to={PCAPP.path} className="graphic-tile">
-            <strong>75%</strong>
-            <span>Destruction Campaign case study</span>
+          <Link to={PCAPP_PATH} className="graphic-tile">
+            <strong>{PCAPP.campaign.percent}%</strong>
+            <span>{PCAPP.campaign.title}</span>
           </Link>
         </div>
       )}

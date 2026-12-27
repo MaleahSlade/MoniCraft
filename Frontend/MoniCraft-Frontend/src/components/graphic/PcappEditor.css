@@ -1,0 +1,10 @@
+.pcapp-editor .pcapp-item { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem 0; border-bottom: 1px solid #ccc; }
+.pcapp-editor button { border-color: #1b1e24; }
+.pcapp-editor button[aria-pressed='true'] { background: #1b1e24; color: #fff8e7; }
+.pcapp-picture { display: flex; flex-direction: column; gap: 0.5rem; }
+.pcapp-picture > img { align-self: flex-start; max-width: 220px; max-height: 160px; }
+.pcapp-place { position: relative; }
+.pcapp-place img { display: block; width: 100%; cursor: crosshair; }
+.pcapp-place span { position: absolute; width: 32px; height: 32px; border-radius: 50%; background: #1b1e24; color: #fff8e7; display: flex; align-items: center; justify-content: center; font-weight: 700; transform: translate(-50%, -50%); pointer-events: none; }
+/* Keeps Save within reach on this long form */
+.pcapp-save { position: sticky; bottom: 0; padding: 0.75rem 0; background: #fff8e6; }

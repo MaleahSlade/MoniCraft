@@ -1,17 +1,18 @@
 /* Graphic Design project pages. Colors and shared pieces come from CaseStudy.css */
 .graphic-study h1 { margin-top: 0; font-size: clamp(40px, 5vw, 60px); }
 
-/* White box around each picture. "contain" shows the whole design without cropping it. */
-.graphic-frame {
+/* Each picture keeps its own shape, so there is never empty space around it */
+.graphic-frame { display: flex; justify-content: center; }
+.case .graphic-frame img {
   display: block;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: #fff;
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 90vh; /* keeps tall pictures on the screen */
   border: 1px solid #e3dcc8;
   border-radius: 0.875rem;
 }
-.graphic-main .graphic-frame { aspect-ratio: 16 / 9; }
-.case .graphic-frame img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
 
 .graphic-study figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.25rem 1rem; }
 .case.graphic-study figcaption p { margin: 0; font-size: 16px; }
@@ -25,5 +26,4 @@
 
 @media (max-width: 700px) {
   .graphic-gallery { grid-template-columns: minmax(0, 1fr); }
-  .graphic-main .graphic-frame { aspect-ratio: 4 / 3; }
 }

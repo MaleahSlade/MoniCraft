@@ -1,6 +1,6 @@
 import './PictureFrame.css';
 
-const FRAMES = ['gallery', 'beaded', 'ringed', 'wood', 'corners', 'scalloped'];
+const FRAMES = ['gallery', 'beaded', 'corners'];
 
 // Frames rotate by position, shifting each pass so the same ones do not line up
 export default function PictureFrame({ position, children }) {

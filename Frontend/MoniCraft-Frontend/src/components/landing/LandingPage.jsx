@@ -2,8 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useSections } from '../../context/SectionsContext';
 import Paragraphs from '../common/Paragraphs';
-import EditableHeading from '../projects/EditableHeading';
-import EditableDescription from '../projects/EditableDescription';
+import { PageHeader, PageAbout, BackHome } from '../common/PageSections';
 import ReorderProjects from '../projects/ReorderProjects';
 import SkillTags from './SkillTags';
 import { splitDescription, splitTitle } from '../../utils/landingText';
@@ -33,7 +32,7 @@ function Featured({ item, label, linkText }) {
           </ul>
         )}
         {item.tags?.length > 0 && <SkillTags items={item.tags} />}
-        <Link to={item.to} className="landing-button">
+        <Link to={item.to} className="page-button">
           {linkText} →
         </Link>
         {item.editTo && (
@@ -69,7 +68,7 @@ function Card({ item }) {
 // section: whose saved heading, description and theme to use
 // items: what to show, the featured one first
 export default function LandingPage({
-  section, featuredLabel, linkText, aboutTitle, items, loading, error, projects, onReordered,
+  section, featuredLabel, linkText, aboutTitle, aboutLink, items, loading, error, projects, onReordered,
 }) {
   const { loading: textLoading, getDescription } = useSections();
   const { about, groups } = splitDescription(getDescription(section));
@@ -84,17 +83,7 @@ export default function LandingPage({
 
   return (
     <section className={`landing landing-${section}`}>
-      <header className="landing-header">
-        <div>
-          <EditableHeading section={section} />
-        </div>
-        <div className="landing-lead">
-          <EditableDescription
-            section={section}
-            renderShown={(text) => <p>{splitDescription(text).lead}</p>}
-          />
-        </div>
-      </header>
+      <PageHeader section={section} />
 
       <ReorderProjects projects={projects} onSaved={onReordered} />
 
@@ -115,7 +104,7 @@ export default function LandingPage({
       )}
 
       {!textLoading && (about || groups.length > 0) && (
-        <section className="landing-about">
+        <PageAbout>
           {about && (
             <>
               <h2>{aboutTitle}</h2>
@@ -135,12 +124,15 @@ export default function LandingPage({
               </div>
             </>
           )}
-        </section>
+          {aboutLink && (
+            <Link to={aboutLink.to} className="landing-link">
+              {aboutLink.text} →
+            </Link>
+          )}
+        </PageAbout>
       )}
 
-      <footer className="projects-footer">
-        <Link className="back-link" to="/">Back to Home</Link>
-      </footer>
+      <BackHome />
     </section>
   );
 }

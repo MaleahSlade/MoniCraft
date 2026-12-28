@@ -2,10 +2,10 @@
    MoniCraft global styles
 
    1. Variables        6. Forms and buttons
-   2. Base             7. Project pages
-   3. Page themes      8. Home and testimonials
-   4. Navbar and menu  9. Login
-   5. Footer          10. Admin pages
+   2. Base             7. Home and testimonials
+   3. Page themes      8. Login
+   4. Navbar and menu  9. Admin pages
+   5. Footer          10. Single project page
    ========================================================= */
 
 
@@ -13,7 +13,7 @@
 :root {
   /* Page colors (each one matches a turtle) */
   --color-webdev: #35523F;
-  --color-graphic: #A64B66;
+  --color-graphic: #8F3F2B;
   --color-fineart: #1E2A47;
   --color-testimonials: #FFC59A;
   --color-users: #C9D8B6;
@@ -81,7 +81,7 @@ select {
 /* ---------- 3. Page themes ----------
    Each page sets data-theme on <body>. The html rules
    paint the layer behind it so no dark edge shows. */
-/* Web Development (forest) and Graphic Design (dusty rose) are dark enough for the cream text */
+/* Web Development (forest) and Graphic Design (brownstone brick) are dark enough for the cream text */
 body[data-theme='webdev'] {
   background: var(--color-webdev);
   color: var(--color-home-text);
@@ -351,23 +351,7 @@ button:disabled {
 }
 
 
-/* ---------- 7. Project pages ---------- */
-.projects-intro {
-  margin-bottom: 3rem;
-  text-align: left;
-}
-
-/* Keeps paragraph breaks you type into a description */
-.projects-intro p {
-  white-space: pre-line;
-  margin: 0 0 40px;
-  max-width: 760px;
-  font-size: 19px;
-  line-height: 1.6;
-  color: var(--color-heading);
-}
-
-/* ---------- 8. Home and testimonials ---------- */
+/* ---------- 7. Home and testimonials ---------- */
 .home {
   max-width: 1100px;
   margin: 0 auto;
@@ -451,7 +435,7 @@ button:disabled {
 }
 
 
-/* ---------- 9. Login ---------- */
+/* ---------- 8. Login ---------- */
 .auth-page {
   max-width: 380px;
   margin: 3rem auto;
@@ -525,7 +509,7 @@ button:disabled {
   padding: 0.6rem 1.5rem;
 }
 
-/* ---------- 10. Admin pages ---------- */
+/* ---------- 9. Admin pages ---------- */
 .manage-page {
   max-width: 700px;
   margin: 2rem auto;
@@ -585,7 +569,7 @@ button:disabled {
 }
 
 
-/* ---------- 11. Single project page ---------- */
+/* ---------- 10. Single project page ---------- */
 body[data-theme='projectpage'] {
   background: #fff;
   color: var(--color-ink);
@@ -831,19 +815,6 @@ body[data-theme='manageprojects']:not([data-theme='home']) {
   background-blend-mode: normal;
 }
 
-/* "Back to Home" link at the bottom of the Web Development and Graphic Design pages */
-.projects-footer {
-  margin-top: 1rem;
-  padding-bottom: 2rem;
-  text-align: center;
-}
-
-.projects-footer .back-link {
-  color: inherit;
-  font-weight: 700;
-  text-underline-offset: 4px;
-}
-
 /* About Me page: shares the Home colors, but uses a dimmer version of the wave texture from the other pages */
 html:has(body[data-theme='home'] .about) {
   background-image: url('../assets/white-wave-dim.png');
@@ -985,7 +956,7 @@ body[data-theme='fineart']:not([data-theme='home']) {
   color: var(--color-home-text);
 }
 
-body[data-theme='fineart'] :is(h1, h2, h3, .projects-intro p) {
+body[data-theme='fineart'] :is(h1, h2, h3) {
   color: var(--color-home-text);
 }
 

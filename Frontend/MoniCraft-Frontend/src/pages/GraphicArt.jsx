@@ -40,6 +40,7 @@ export default function GraphicArt() {
       featuredLabel="Featured case study"
       linkText="See the case study"
       aboutTitle="How I design"
+      aboutLink={{ to: '/fine-art', text: 'See my studio practice' }}
       items={[featured, ...cards]}
       loading={loading || pcappLoading}
       error={error}

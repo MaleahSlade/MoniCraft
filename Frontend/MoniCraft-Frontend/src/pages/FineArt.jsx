@@ -1,20 +1,24 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useSections } from '../context/SectionsContext';
 import { getArt, deleteArt, saveArtOrder, artSrc } from '../api/artApi';
 import { ART_CATEGORIES, artName } from '../constants/artCategories';
 import ArtForm from '../components/art/ArtForm';
 import ArtViewer from '../components/art/ArtViewer';
 import PictureFrame from '../components/art/PictureFrame';
-import EditableHeading from '../components/projects/EditableHeading';
-import EditableDescription from '../components/projects/EditableDescription';
+import Paragraphs from '../components/common/Paragraphs';
+import { PageHeader, PageAbout, BackHome } from '../components/common/PageSections';
 import ReorderProjects from '../components/projects/ReorderProjects';
+import { splitDescription } from '../utils/landingText';
 import './FineArt.css';
 
 const NARROW = '(max-width: 800px)';
 
 export default function FineArt() {
   const { isOwner } = useAuth();
+  const { loading: textLoading, getDescription } = useSections();
+  const { about } = splitDescription(getDescription('fineart'));
   const [pieces, setPieces] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -86,10 +90,7 @@ export default function FineArt() {
 
   return (
     <section className="art-page">
-      <header className="projects-intro">
-        <EditableHeading section="fineart" />
-        <EditableDescription section="fineart" />
-      </header>
+      <PageHeader section="fineart" />
 
       {isOwner &&
         (editing ? (
@@ -162,9 +163,21 @@ export default function FineArt() {
         <ArtViewer pieces={shown} index={viewing} onMove={setViewing} onClose={() => setViewing(null)} />
       )}
 
-      <footer className="projects-footer">
-        <Link className="back-link" to="/">Back to Home</Link>
-      </footer>
+      {!textLoading && (
+        <PageAbout>
+          {about && (
+            <>
+              <h2>How it informs my design</h2>
+              <Paragraphs text={about} />
+            </>
+          )}
+          <Link to="/graphic-design" className="page-button">
+            See my design work →
+          </Link>
+        </PageAbout>
+      )}
+
+      <BackHome />
     </section>
   );
 }

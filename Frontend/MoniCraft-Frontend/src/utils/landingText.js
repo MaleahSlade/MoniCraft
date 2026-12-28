@@ -1,4 +1,4 @@
-// Turns typed text on the Web Development and Graphic Design pages into the pieces the layout needs.
+// Turns typed text on the Web Development, Graphic Design and Studio Practice pages into the pieces the layout needs.
 
 // The description may end with a toolkit:
 //   MY TOOLKIT

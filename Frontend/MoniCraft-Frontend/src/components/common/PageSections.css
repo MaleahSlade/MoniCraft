@@ -1,0 +1,68 @@
+/* Heading and first sentence */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 2.5rem;
+  text-align: left;
+}
+
+.page-header h1,
+.page-about h2 {
+  margin: 0;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.page-lead {
+  flex: 1 1 360px;
+}
+
+.page-header .page-lead p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+/* Lower section */
+.page-about {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 32px;
+  border-top: 2px solid var(--color-home-text);
+  text-align: left;
+}
+
+.page-about p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.page-about .paragraphs {
+  max-width: 820px;
+}
+
+.page-button {
+  align-self: flex-start;
+  padding: 12px 24px;
+  background: var(--color-home-text);
+  color: var(--color-dark-gray);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* "Back to Home" */
+.page-footer {
+  margin-top: 1rem;
+  padding-bottom: 2rem;
+  text-align: center;
+}
+
+.page-footer .back-link {
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}

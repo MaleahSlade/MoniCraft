@@ -11,7 +11,7 @@ export const PCAPP_DEFAULTS = {
 
   facts: [
     ['Organization', 'Pueblo Chemical Stockpile Outreach Office (IEM)'],
-    ['My role', 'Outreach Specialist, public affairs'],
+    ['My role', 'Outreach Specialist, Public Affairs'],
     ['Years', 'July 2015 to January 2024'],
   ],
 

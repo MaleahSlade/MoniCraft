@@ -159,14 +159,17 @@ export default function Pcapp() {
           {owner && failed && <p role="alert" className="form-error">Could not load your saved page, so editing is off. Try reloading.</p>}
         </header>
 
-        <dl className="case-facts">
-          {PCAPP.facts.map(([label, value], i) => (
-            <div key={i}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <section>
+          <h2>Client</h2>
+          <dl className="case-facts">
+            {PCAPP.facts.map(([label, value], i) => (
+              <div key={i}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         {PCAPP.mainImage ? (
           <figure>

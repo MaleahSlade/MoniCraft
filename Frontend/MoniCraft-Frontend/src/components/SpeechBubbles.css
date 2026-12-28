@@ -57,7 +57,7 @@
   left: 3.1%;
   width: 93.8%;
   height: 77.6%;
-  font-size: min(2.55cqw, 19px);
+  font-size: min(2.35cqw, 18px);
 }
 
 /* each bubble switches when its own window lights up */
@@ -161,8 +161,16 @@
     font-size: 3cqw;
   }
 
+  .speech-woman-top p {
+    font-size: 3.4cqw;
+  }
+
+  .speech-child p {
+    font-size: 2.85cqw;
+  }
+
   .speech-woman-base p {
-    font-size: 4cqw;
+    font-size: 3cqw;
   }
 }
 

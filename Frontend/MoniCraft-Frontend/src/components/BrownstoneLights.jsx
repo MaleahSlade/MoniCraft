@@ -82,9 +82,9 @@ const START_TEXT = 'Pull the lever. Light the way for your neighbors.';
 
 // Read once by screen readers when the lights come on. Keep in step with SpeechBubbles.jsx.
 const PEOPLE_SUMMARY =
-  'Lights are on. Your neighbors understand now. The woman with glasses: water’s off Tuesday, 9 to noon. The child: the playground reopens Saturday. The woman in orange stripes: three steps and she’s done.';
+  'Lights are on. Your neighbors understand now. The woman with glasses: MoniCraft tells her story her way. The child: a custom graduation gift to keep forever. The woman in orange stripes: chemical weapons are neutralized, then biotreated.';
 // The pets' bubbles are hidden on phones
-const PET_SUMMARY = ' The dog: Sunday is dog run. The cat approves.';
+const PET_SUMMARY = ' The dog: the news is all in the newsletter. The cat: Emoti Do sorted her tasks, so now she naps.';
 
 export default function BrownstoneLights() {
   const { getTitle } = useSections();

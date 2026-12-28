@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react';
 import { getPcapp } from '../api/pcappApi';
 import { PCAPP_DEFAULTS } from '../constants/pcappContent';
 
-// A page saved before the platform posts and story were added gets the new starting posts.
-// Pictures and captions already saved are kept.
-function upToDate(saved) {
+// A page saved before the platform posts, story or carousels were added gets their starting
+// content. Pictures and captions already saved are kept.
+function upToDate(page) {
+  const saved = page.campaign.carousels
+    ? page
+    : { ...page, campaign: { ...page.campaign, carousels: PCAPP_DEFAULTS.campaign.carousels } };
   if (saved.campaign.account) return saved;
   const start = PCAPP_DEFAULTS.campaign;
   const { account, feedNote, storyDay, story, posts } = start;

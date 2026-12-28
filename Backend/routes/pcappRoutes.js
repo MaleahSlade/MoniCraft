@@ -31,6 +31,7 @@ const SHAPE = {
     posts: [{ platform: 's', day: 's', image: 's', caption: 's', alt: 's' }],
     storyDay: 's',
     story: [{ url: 's', alt: 's' }],
+    carousels: [{ title: 's', day: 's', caption: 's', images: [{ url: 's', alt: 's' }] }],
     behindTheShot: { image: 's', alt: 's', points: [{ x: 'n', y: 'n', title: 's', text: 's' }] },
   },
   closing: 's',

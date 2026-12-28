@@ -113,6 +113,55 @@ function Post({ post, account, owner }) {
   );
 }
 
+// A swipeable Instagram post. Visitors see only the images that have a link
+function Carousel({ carousel, account, owner }) {
+  const [current, setCurrent] = useState(0);
+  const { title, day, caption } = carousel;
+  const images = owner ? carousel.images : carousel.images.filter((image) => image.url);
+  const at = Math.max(0, Math.min(current, images.length - 1));
+  const image = images[at];
+  const step = (by) => setCurrent((at + by + images.length) % images.length);
+  const username = account.handle.replace('@', '').toLowerCase();
+  const label = `${title} image ${at + 1}`;
+
+  return (
+    <div className="feed-carousel">
+      <h5>{title}</h5>
+      <article className="feed-post feed-instagram">
+        <header><Avatar name={account.name} /><strong>{username}</strong></header>
+        {image && (
+          <div className="feed-slides" role="group" aria-label={`${title} carousel, ${images.length} images`}>
+            <div className="feed-square" aria-live="polite">
+              {!image.url ? (
+                <p>[Edit page to add {label}]</p>
+              ) : isVideo(image.url) ? (
+                <Video key={image.url} url={image.url} title={image.alt || label} />
+              ) : (
+                <img src={image.url} alt={image.alt || label} />
+              )}
+            </div>
+            {images.length > 1 && (
+              <>
+                <span className="feed-count">{at + 1}/{images.length}</span>
+                <button type="button" className="feed-arrow prev" aria-label={`Previous ${title} image`} onClick={() => step(-1)}>‹</button>
+                <button type="button" className="feed-arrow next" aria-label={`Next ${title} image`} onClick={() => step(1)}>›</button>
+              </>
+            )}
+          </div>
+        )}
+        {images.length > 1 && (
+          <div className="feed-dots" aria-hidden="true">
+            {images.map((_, i) => <span key={i} className={i === at ? 'on' : ''} />)}
+          </div>
+        )}
+        <div className="feed-actions"><Icon name="heart" /><Icon name="comment" /><Icon name="send" /><Icon name="save" /></div>
+        <InstagramCaption name={username} text={caption} />
+        {day && <small>{day}</small>}
+      </article>
+    </div>
+  );
+}
+
 function Story({ slides, day, account, owner }) {
   const [current, setCurrent] = useState(0);
   const at = Math.min(current, slides.length - 1);
@@ -157,8 +206,10 @@ export default function CampaignFeed({ campaign, owner }) {
   const { account, story, storyDay, feedNote } = campaign;
   const posts = campaign.posts.filter((p) => owner || p.image || p.caption);
   const slides = owner ? story : story.filter((s) => s.url);
+  const carousels = campaign.carousels.filter((c) => owner || c.caption || c.images.some((image) => image.url));
+  const hasExtras = slides.length > 0 || carousels.length > 0;
   const platforms = PLATFORMS.filter(
-    (name) => posts.some((p) => p.platform === name) || (name === 'Instagram' && slides.length > 0)
+    (name) => posts.some((p) => p.platform === name) || (name === 'Instagram' && hasExtras)
   );
   if (platforms.length === 0) return null;
 
@@ -182,6 +233,10 @@ export default function CampaignFeed({ campaign, owner }) {
               {name === 'Instagram' && slides.length > 0 && (
                 <Story slides={slides} day={storyDay} account={account} owner={owner} />
               )}
+              {name === 'Instagram' &&
+                carousels.map((carousel, i) => (
+                  <Carousel key={i} carousel={carousel} account={account} owner={owner} />
+                ))}
               {posts.map((post, i) =>
                 post.platform === name ? <Post key={i} post={post} account={account} owner={owner} /> : null
               )}

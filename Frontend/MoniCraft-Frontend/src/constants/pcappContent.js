@@ -118,6 +118,27 @@ export const PCAPP_DEFAULTS = {
       { url: '', alt: '' },
     ],
 
+    carousels: [
+      {
+        title: 'Leadership',
+        day: 'Day 1',
+        caption: 'Swipe left as the #leadership behind the Pueblo Chemical Agent-Destruction Pilot Plant (#PCAPP) and @PCDPueblo express their #pride after achieving the 75% agent destruction #milestone. #PEOACWA #HonoringOurCommitment #ChemicalWeapons #OPCW #USArmy #demilitarization #DeptofDefense #army #destruction #munitions #PuebloProud #Colorado #PuebloColorado #PuebloCO',
+        images: Array.from({ length: 7 }, () => ({ url: '', alt: '' })),
+      },
+      {
+        title: 'Workforce',
+        day: 'Day 1',
+        caption: 'Swipe left as the skilled #PCAPP #workforce share their #pride in contributing toward the 75% agent destruction #milestone. #HonoringOurCommitment #PEOACWA #ChemicalWeapons #OPCW #USArmy #demilitarization #DeptofDefense #army #destruction #munitions #PuebloProud #Colorado #PuebloColorado #PuebloCO #EmployeeAppreciation #employee #employeespotlight',
+        images: Array.from({ length: 7 }, () => ({ url: '', alt: '' })),
+      },
+      {
+        title: 'Colorado Citizens’ Advisory Commission (CAC)',
+        day: 'Day 4',
+        caption: 'The Colorado Advisory Commission has engaged with the Pueblo Chemical Agent-Destruction Pilot Plant (#PCAPP) project since the beginning. #SwipeLeft to read statements about reaching the 75% agent destruction milestone. #PEOACWA #HonoringOurCommitment #ChemicalWeapons #OPCW #USArmy #demilitarization #DeptofDefense #army #destruction #munitions #PuebloProud #Colorado #PuebloColorado #PuebloCO',
+        images: Array.from({ length: 5 }, () => ({ url: '', alt: '' })),
+      },
+    ],
+
     behindTheShot: {
       image: '',
       alt: '',

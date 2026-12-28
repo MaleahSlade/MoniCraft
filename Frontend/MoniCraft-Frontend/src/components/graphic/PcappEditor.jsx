@@ -236,6 +236,27 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
       </fieldset>
 
       <fieldset>
+        <legend>Instagram carousels</legend>
+        <List name="Carousel" items={campaign.carousels} blank={{ title: '', day: '', caption: '', images: [] }} onChange={set('campaign', 'carousels')}>
+          {(_, i) => (
+            <>
+              {text('Heading', ['campaign', 'carousels', i, 'title'])}
+              {text('Day', ['campaign', 'carousels', i, 'day'], { hint: 'Day 1' })}
+              {text('Caption', ['campaign', 'carousels', i, 'caption'], { long: true })}
+              <List name="Image" items={campaign.carousels[i]?.images ?? []} blank={{ url: '', alt: '' }} onChange={set('campaign', 'carousels', i, 'images')}>
+                {(__, n) => (
+                  <>
+                    {picture('Picture or video', ['campaign', 'carousels', i, 'images', n, 'url'], { video: true })}
+                    {text('Description (for screen readers)', ['campaign', 'carousels', i, 'images', n, 'alt'])}
+                  </>
+                )}
+              </List>
+            </>
+          )}
+        </List>
+      </fieldset>
+
+      <fieldset>
         <legend>Behind the shot</legend>
         {picture('On-site photo', ['campaign', 'behindTheShot', 'image'])}
         {text('Photo description (for screen readers)', ['campaign', 'behindTheShot', 'alt'])}

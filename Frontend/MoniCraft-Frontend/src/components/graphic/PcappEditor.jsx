@@ -87,7 +87,11 @@ function List({ name, items, blank, onChange, children }) {
 }
 
 export default function PcappEditor({ content, onSaved, onCancel }) {
-  const [page, setPage] = useState(() => ({ ...content, whatIMade: content.whatIMade.join(', ') }));
+  const [page, setPage] = useState(() => ({
+    ...content,
+    whatIMade: content.whatIMade.join(', '),
+    cardImages: [0, 1, 2, 3].map((i) => content.cardImages?.[i] ?? ''),
+  }));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [placing, setPlacing] = useState(0); // the numbered point being placed on the photo
@@ -142,6 +146,14 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
     <form className="project-page-form pcapp-editor" onSubmit={save}>
       <h1>Edit PCAPP page</h1>
       <p>Add photos and videos as links. Empty ones are not shown to visitors.</p>
+
+      <fieldset>
+        <legend>Pictures on the Graphic Design page</legend>
+        <p>Up to four picture links. Leave all empty to use pictures from inside the project.</p>
+        {[0, 1, 2, 3].map((i) => (
+          <Picture key={i} label={`Picture ${i + 1}`} value={page.cardImages[i]} onChange={set('cardImages', i)} />
+        ))}
+      </fieldset>
 
       <fieldset>
         <legend>Top of the page</legend>

@@ -11,6 +11,7 @@ const SHAPE = {
   summary: 's',
   whatIMade: ['s'],
   facts: [['s']],
+  cardImages: ['s'],
   mainImage: 's',
   mainCaption: 's',
   chapters: [{ name: 's', text: 's', image: 's', alt: 's' }],

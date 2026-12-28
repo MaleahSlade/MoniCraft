@@ -9,15 +9,13 @@ import {
 } from '../../api/projectsApi';
 import { PCAPP_PATH } from '../../constants/pcappContent';
 import usePcapp from '../../hooks/usePcapp';
-import { isVideo } from '../../components/graphic/Media';
+import pcappPictures from '../../utils/pcappPictures';
 
 // The PCAPP project has its own page and editor, so it is listed here without Delete
 function PcappRow() {
   const { content, loading } = usePcapp();
   if (loading) return null;
-  const image = [content.mainImage, ...content.campaign.posts.map((p) => p.image)].find(
-    (url) => url && !isVideo(url)
-  );
+  const [image] = pcappPictures(content);
 
   return (
     <li>

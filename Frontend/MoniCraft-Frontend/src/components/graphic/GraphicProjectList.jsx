@@ -4,15 +4,15 @@ import SkillTags from '../webdev/SkillTags';
 import { splitTagLine } from '../../utils/tagLine';
 import { PCAPP_PATH } from '../../constants/pcappContent';
 import usePcapp from '../../hooks/usePcapp';
-import { isVideo } from './Media';
+import pcappPictures from '../../utils/pcappPictures';
+import { useAuth } from '../../context/AuthContext';
 
 // The PCAPP project has its own page and editor, so it has its own card
 function PcappCard() {
   const { content: PCAPP, loading } = usePcapp();
+  const { isOwner } = useAuth();
   if (loading) return null;
-  const images = [PCAPP.mainImage, ...PCAPP.campaign.posts.map((p) => p.image)]
-    .filter((url) => url && !isVideo(url))
-    .slice(0, 4);
+  const images = pcappPictures(PCAPP);
 
   return (
     <article className="graphic-project">
@@ -24,6 +24,11 @@ function PcappCard() {
         <Link to={PCAPP_PATH} className="graphic-link">
           Visit project →
         </Link>
+        {isOwner && (
+          <Link to={PCAPP_PATH} state={{ edit: true }} className="graphic-link">
+            Edit project and pictures
+          </Link>
+        )}
       </div>
 
       {images.length > 0 ? (

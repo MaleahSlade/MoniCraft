@@ -15,6 +15,7 @@ export const PCAPP_DEFAULTS = {
     ['Years', 'July 2015 to January 2024'],
   ],
 
+  cardImages: [],
   mainImage: '',
   mainCaption: '',
 

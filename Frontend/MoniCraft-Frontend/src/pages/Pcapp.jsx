@@ -3,7 +3,7 @@ import PcappEditor from '../components/graphic/PcappEditor';
 import CampaignFeed from '../components/graphic/CampaignFeed';
 import { isVideo, Video } from '../components/graphic/Media';
 import usePcapp from '../hooks/usePcapp';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useSections } from '../context/SectionsContext';
 import useProjects from '../hooks/useProjects';
@@ -96,7 +96,9 @@ function BehindTheShot({ image, alt, points, owner }) {
 export default function Pcapp() {
   const { isOwner: owner } = useAuth();
   const { content: PCAPP, setContent, loading, failed } = usePcapp();
-  const [editing, setEditing] = useState(false);
+  // Edit on Manage Projects opens the editor straight away
+  const { state } = useLocation();
+  const [editing, setEditing] = useState(() => Boolean(state?.edit));
   const { getTitle } = useSections();
   // Finds the M Magazine project, if it has been added, to link to it
   const { projects } = useProjects('graphicart');
@@ -124,7 +126,7 @@ export default function Pcapp() {
 
   if (loading) return <section className="project-page"><p>Loading project...</p></section>;
 
-  if (owner && editing) {
+  if (owner && editing && !failed) {
     return (
       <section className="project-page">
         <PcappEditor

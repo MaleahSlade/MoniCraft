@@ -7,6 +7,30 @@ import {
   updateProject,
   deleteProject,
 } from '../../api/projectsApi';
+import { PCAPP_PATH } from '../../constants/pcappContent';
+import usePcapp from '../../hooks/usePcapp';
+import { isVideo } from '../../components/graphic/Media';
+
+// The PCAPP project has its own page and editor, so it is listed here without Delete
+function PcappRow() {
+  const { content, loading } = usePcapp();
+  if (loading) return null;
+  const image = [content.mainImage, ...content.campaign.posts.map((p) => p.image)].find(
+    (url) => url && !isVideo(url)
+  );
+
+  return (
+    <li>
+      {image ? <img src={image} alt="" width="80" /> : <span style={{ width: 80 }} aria-hidden="true" />}
+      <div>
+        <strong>{content.title}</strong>
+        <span>Graphic Design</span>
+      </div>
+      <Link to={PCAPP_PATH} className="btn">View page</Link>
+      <Link to={PCAPP_PATH} state={{ edit: true }} className="btn">Edit</Link>
+    </li>
+  );
+}
 
 export default function ManageProjects() {
   const [projects, setProjects] = useState([]);
@@ -86,13 +110,10 @@ export default function ManageProjects() {
       />
 
       <h2>Your projects</h2>
-      {loading ? (
-        <p>Loading...</p>
-      ) : projects.length === 0 ? (
-        <p>No projects yet. Add your first one above!</p>
-      ) : (
-        <ul className="project-admin-list">
-          {projects.map((p) => (
+      {loading && <p>Loading...</p>}
+      <ul className="project-admin-list">
+        <PcappRow />
+        {projects.map((p) => (
             <li key={p._id}>
               <img src={p.projectThumbnail} alt="" width="80" />
               <div>
@@ -104,8 +125,7 @@ export default function ManageProjects() {
               <button onClick={() => handleDelete(p._id)}>Delete</button>
             </li>
           ))}
-        </ul>
-      )}
+      </ul>
     </section>
   );
 }

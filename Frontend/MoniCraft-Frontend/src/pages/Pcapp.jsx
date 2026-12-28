@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import PcappEditor from '../components/graphic/PcappEditor';
+import CampaignFeed from '../components/graphic/CampaignFeed';
+import { Video } from '../components/graphic/Media';
 import usePcapp from '../hooks/usePcapp';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -8,29 +10,6 @@ import useProjects from '../hooks/useProjects';
 import usePageTitle from '../hooks/usePageTitle';
 import '../components/webdev/CaseStudy.css';
 import './Pcapp.css';
-
-const youtubeId = (url) =>
-  url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/)?.[1];
-
-// A YouTube, Vimeo or video file link
-function Video({ url, title }) {
-  const youtube = youtubeId(url);
-  const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-z0-9]+))?/i);
-  const player = youtube
-    ? `https://www.youtube-nocookie.com/embed/${youtube}`
-    : vimeo && `https://player.vimeo.com/video/${vimeo[1]}${vimeo[2] ? `?h=${vimeo[2]}` : ''}`;
-  return player ? (
-    <iframe
-      src={player}
-      title={title}
-      allow="encrypted-media; picture-in-picture; fullscreen"
-      allowFullScreen
-      loading="lazy"
-    />
-  ) : (
-    <video src={url} controls preload="metadata" playsInline aria-label={title} />
-  );
-}
 
 // Where a picture or video still has to be added. Only the Site Owner sees it.
 function Slot({ owner, children }) {
@@ -75,43 +54,6 @@ function PlainLanguage({ engineer, everyone }) {
       </div>
       <p aria-live="polite">{plain ? everyone : engineer}</p>
     </section>
-  );
-}
-
-function Feed({ posts, owner }) {
-  const [filter, setFilter] = useState('All');
-  const available = owner ? posts : posts.filter((p) => p.image);
-  if (available.length === 0) return null;
-  const platforms = ['All', ...new Set(available.map((p) => p.platform))];
-  const shown = available.filter((p) => filter === 'All' || p.platform === filter);
-  return (
-    <div>
-      <h3>The campaign feed</h3>
-      <div className="pcapp-chips">
-        {platforms.map((name) => (
-          <button type="button" key={name} aria-pressed={filter === name} onClick={() => setFilter(name)}>
-            {name}
-          </button>
-        ))}
-      </div>
-      <div className="pcapp-feed">
-        {shown.map((p, i) => (
-          <figure key={`${p.platform}-${p.image}-${i}`}>
-            {p.image ? (
-              <a href={p.image} target="_blank" rel="noopener noreferrer">
-                <img src={p.image} alt={p.alt || p.caption || `${p.platform} campaign post`} />
-              </a>
-            ) : (
-              <Slot owner={owner}>a campaign graphic</Slot>
-            )}
-            <figcaption>
-              <strong>{p.platform}</strong>
-              {p.caption && <span>{p.caption}</span>}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -160,7 +102,6 @@ export default function Pcapp() {
   const { projects } = useProjects('graphicart');
   const magazine = projects.find((p) => /m magazine/i.test(p.projectTitle || ''));
   const { campaign } = PCAPP;
-  const people = campaign.people.filter((p) => p.url);
 
   usePageTitle(PCAPP.title);
 
@@ -303,25 +244,7 @@ export default function Pcapp() {
             ))}
           </ul>
 
-          <Feed posts={campaign.posts} owner={owner} />
-
-          {(people.length > 0 || owner) && (
-            <div>
-              <h3>Meet the people behind {campaign.percent}%</h3>
-              {people.length > 0 ? (
-                <div className="pcapp-reel" tabIndex={0} role="region" aria-label="Employee video stories, scroll sideways">
-                  {people.map((p, i) => (
-                    <figure key={i}>
-                      <Video url={p.url} title={p.name || 'Employee story'} />
-                      {p.name && <figcaption>{p.name}</figcaption>}
-                    </figure>
-                  ))}
-                </div>
-              ) : (
-                <Slot owner={owner}>employee video stories</Slot>
-              )}
-            </div>
-          )}
+          <CampaignFeed campaign={campaign} owner={owner} />
 
           <BehindTheShot {...campaign.behindTheShot} owner={owner} />
         </section>

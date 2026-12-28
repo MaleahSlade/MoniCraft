@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { savePcapp } from '../../api/pcappApi';
+import { isVideo } from './Media';
 import './PcappEditor.css';
 
 // A copy of the page with one value changed, for example at ['campaign', 'goal']
@@ -22,8 +23,9 @@ function Text({ label, value, onChange, long, type = 'text', hint }) {
   );
 }
 
-// A link to a picture, with a preview to show that the link works
-function Picture({ label, value, onChange }) {
+// A link to a picture, with a preview to show that the link works. With video, a video link is fine too
+function Picture({ label, value, onChange, video }) {
+  const isFilm = video && isVideo(value);
   const [broken, setBroken] = useState('');
 
   return (
@@ -32,8 +34,8 @@ function Picture({ label, value, onChange }) {
         {label} link
         <input type="url" value={value} placeholder="https://..." onChange={(e) => onChange(e.target.value)} />
       </label>
-      {value && <img key={value} src={value} alt="Preview" onError={() => setBroken(value)} />}
-      {value && broken === value && (
+      {value && !isFilm && <img key={value} src={value} alt="Preview" onError={() => setBroken(value)} />}
+      {value && !isFilm && broken === value && (
         <p role="status">This link does not show a picture. Use the address of the image itself, not of a sharing page.</p>
       )}
     </div>
@@ -97,8 +99,8 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
   const text = (label, path, props) => (
     <Text label={label} value={path.reduce((part, key) => part[key], page)} onChange={set(...path)} {...props} />
   );
-  const picture = (label, path) => (
-    <Picture label={label} value={path.reduce((part, key) => part[key], page)} onChange={set(...path)} />
+  const picture = (label, path, props) => (
+    <Picture label={label} value={path.reduce((part, key) => part[key], page)} onChange={set(...path)} {...props} />
   );
 
   // Lists of [heading, text] pairs
@@ -197,7 +199,10 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
 
       <fieldset>
         <legend>The campaign feed</legend>
-        <List name="Post" items={campaign.posts} blank={{ platform: 'Facebook', image: '', caption: '', alt: '' }} onChange={set('campaign', 'posts')}>
+        {text('Account name shown on posts', ['campaign', 'account', 'name'])}
+        {text('Account handle', ['campaign', 'account', 'handle'])}
+        {text('Note above the posts', ['campaign', 'feedNote'])}
+        <List name="Post" items={campaign.posts} blank={{ platform: 'Facebook', day: '', image: '', caption: '', alt: '' }} onChange={set('campaign', 'posts')}>
           {(post, i) => (
             <>
               <label>
@@ -208,21 +213,23 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
                   <option>X</option>
                 </select>
               </label>
-              {picture('Graphic', ['campaign', 'posts', i, 'image'])}
+              {text('Day', ['campaign', 'posts', i, 'day'], { hint: 'Day 1' })}
+              {picture('Picture or video', ['campaign', 'posts', i, 'image'], { video: true })}
               {text('Caption', ['campaign', 'posts', i, 'caption'], { long: true })}
-              {text('Picture description (for screen readers)', ['campaign', 'posts', i, 'alt'])}
+              {text('Description of the picture or video (for screen readers)', ['campaign', 'posts', i, 'alt'])}
             </>
           )}
         </List>
       </fieldset>
 
       <fieldset>
-        <legend>Meet the people</legend>
-        <List name="Story" items={campaign.people} blank={{ name: '', url: '' }} onChange={set('campaign', 'people')}>
+        <legend>Instagram story</legend>
+        {text('Day', ['campaign', 'storyDay'], { hint: 'Day 2' })}
+        <List name="Slide" items={campaign.story} blank={{ url: '', alt: '' }} onChange={set('campaign', 'story')}>
           {(_, i) => (
             <>
-              {text('Name, job title', ['campaign', 'people', i, 'name'])}
-              {text('Video link', ['campaign', 'people', i, 'url'], { type: 'url', hint: 'A YouTube or Vimeo link, or a link to a video file' })}
+              {picture('Picture or video', ['campaign', 'story', i, 'url'], { video: true })}
+              {text('Description (for screen readers)', ['campaign', 'story', i, 'alt'])}
             </>
           )}
         </List>

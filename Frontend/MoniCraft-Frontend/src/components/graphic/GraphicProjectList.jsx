@@ -4,12 +4,15 @@ import SkillTags from '../webdev/SkillTags';
 import { splitTagLine } from '../../utils/tagLine';
 import { PCAPP_PATH } from '../../constants/pcappContent';
 import usePcapp from '../../hooks/usePcapp';
+import { isVideo } from './Media';
 
 // The PCAPP project has its own page and editor, so it has its own card
 function PcappCard() {
   const { content: PCAPP, loading } = usePcapp();
   if (loading) return null;
-  const images = [PCAPP.mainImage, ...PCAPP.campaign.posts.map((p) => p.image)].filter(Boolean).slice(0, 4);
+  const images = [PCAPP.mainImage, ...PCAPP.campaign.posts.map((p) => p.image)]
+    .filter((url) => url && !isVideo(url))
+    .slice(0, 4);
 
   return (
     <article className="graphic-project">

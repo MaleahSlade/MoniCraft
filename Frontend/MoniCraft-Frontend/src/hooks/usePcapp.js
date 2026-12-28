@@ -2,6 +2,19 @@ import { useEffect, useState } from 'react';
 import { getPcapp } from '../api/pcappApi';
 import { PCAPP_DEFAULTS } from '../constants/pcappContent';
 
+// A page saved before the platform posts and story were added gets the new starting posts.
+// Pictures and captions already saved are kept.
+function upToDate(saved) {
+  if (saved.campaign.account) return saved;
+  const start = PCAPP_DEFAULTS.campaign;
+  const { account, feedNote, storyDay, story, posts } = start;
+  const own = (saved.campaign.posts ?? []).filter((p) => p.image || p.caption);
+  return {
+    ...saved,
+    campaign: { ...saved.campaign, account, feedNote, storyDay, story, posts: [...posts, ...own] },
+  };
+}
+
 // The saved PCAPP page, or the starting text if it has never been saved
 export default function usePcapp() {
   const [content, setContent] = useState(PCAPP_DEFAULTS);
@@ -13,7 +26,7 @@ export default function usePcapp() {
 
     getPcapp()
       .then((saved) => {
-        if (!ignore && saved) setContent(saved);
+        if (!ignore && saved) setContent(upToDate(saved));
       })
       .catch(() => {
         if (!ignore) setFailed(true);

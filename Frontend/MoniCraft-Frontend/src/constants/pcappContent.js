@@ -10,7 +10,7 @@ export const PCAPP_DEFAULTS = {
   whatIMade: ['Social media campaigns', 'Photography', 'Video', 'Articles', 'Presentations'],
 
   facts: [
-    ['Organization', 'Pueblo Chemical Stockpile Outreach Office (IEM)'],
+    ['Client', 'Pueblo Chemical Stockpile Outreach Office (IEM)'],
     ['My role', 'Outreach Specialist, Public Affairs'],
     ['Years', 'July 2015 to January 2024'],
   ],

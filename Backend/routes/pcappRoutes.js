@@ -28,7 +28,10 @@ const SHAPE = {
     mainVideo: video,
     account: { name: 's', handle: 's' },
     feedNote: 's',
-    posts: [{ platform: 's', day: 's', image: 's', caption: 's', alt: 's' }],
+    posts: [{
+      platform: 's', day: 's', image: 's', caption: 's', alt: 's',
+      extraImages: [{ url: 's', alt: 's' }], // X posts can show up to four pictures
+    }],
     storyDay: 's',
     story: [{ url: 's', alt: 's' }],
     carousels: [{ title: 's', day: 's', caption: 's', images: [{ url: 's', alt: 's' }] }],

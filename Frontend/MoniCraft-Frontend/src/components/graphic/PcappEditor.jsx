@@ -52,8 +52,9 @@ function Picture({ label, value, onChange, video }) {
 }
 
 // Items that can be added, removed and reordered. With cards, they sit side by side.
+// max is the most that can be added
 // adder replaces the usual Add button and goes above the items
-function List({ name, items, blank, onChange, cards, adder, children }) {
+function List({ name, items, blank, onChange, cards, adder, max = Infinity, children }) {
   // Each row keeps its own key, so what it shows moves with it
   const [keys, setKeys] = useState(() => items.map(() => crypto.randomUUID()));
 
@@ -101,7 +102,7 @@ function List({ name, items, blank, onChange, cards, adder, children }) {
           </div>
         ))}
       </div>
-      {!adder && (
+      {!adder && items.length < max && (
         <button type="button" className="pcapp-add" onClick={() => add(blank)}>
           Add {name.toLowerCase()}
         </button>
@@ -228,8 +229,11 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
     try {
       const saved = await savePcapp(page);
       // A server that has not updated yet drops what it does not know about
-      if (page.more.length > 0 && !saved.more) {
-        setError('Additional work was not saved because the server has not updated yet. Wait for Render to finish, then save again.');
+      const lostPictures = campaign.posts.some(
+        (post, i) => post.extraImages?.length && !saved.campaign.posts[i]?.extraImages
+      );
+      if ((page.more.length > 0 && !saved.more) || lostPictures) {
+        setError('Some new items were not saved because the server has not updated yet. Wait for Render to finish, then save again.');
         return;
       }
       onSaved(saved);
@@ -364,6 +368,16 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
               {picture('Picture or video', ['campaign', 'posts', i, 'image'], { video: true })}
               {text('Caption', ['campaign', 'posts', i, 'caption'], { long: true })}
               {text('Description of the picture or video (for screen readers)', ['campaign', 'posts', i, 'alt'])}
+              {post.platform === 'X' && (
+                <List name="Extra picture" max={3} items={post.extraImages ?? []} blank={{ url: '', alt: '' }} onChange={set('campaign', 'posts', i, 'extraImages')}>
+                  {(_, n) => (
+                    <>
+                      {picture('Picture', ['campaign', 'posts', i, 'extraImages', n, 'url'])}
+                      {text('Description (for screen readers)', ['campaign', 'posts', i, 'extraImages', n, 'alt'])}
+                    </>
+                  )}
+                </List>
+              )}
             </>
           )}
         </List>

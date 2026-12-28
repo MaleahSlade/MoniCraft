@@ -40,6 +40,24 @@ function Media({ url, alt, platform, owner }) {
   );
 }
 
+// An X post with two to four pictures, laid out as one block. 1.91:1 tiles trim the black bars off a 4:3 export and keep the graphic
+function Gallery({ items }) {
+  return (
+    <div className={`feed-media feed-grid count-${items.length}`}>
+      {items.map(({ url, alt }, i) => {
+        const label = alt || `X campaign picture ${i + 1}`;
+        return isVideo(url) ? (
+          <Video key={i} url={url} title={label} />
+        ) : (
+          <a key={i} href={url} target="_blank" rel="noreferrer">
+            <img src={url} alt={label} />
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
 // Colors the hashtags and mentions
 const tagged = (words) =>
   words.split(/([#@]\w+)/).map((part, i) => (i % 2 ? <span className="feed-tag" key={i}>{part}</span> : part));
@@ -80,13 +98,18 @@ function Post({ post, account, owner }) {
   }
 
   if (platform === 'X') {
+    const pictures = [{ url: image, alt }, ...(post.extraImages ?? [])].filter((p) => p.url);
     return (
       <article className="feed-post feed-x">
         <Avatar name={account.name} />
         <div>
           <div><strong>{account.name}</strong> <span className="feed-muted">{account.handle}{day && ` · ${day}`}</span></div>
           <p>{tagged(caption)}</p>
-          {media}
+          {pictures.length > 1 ? (
+            <Gallery items={pictures} />
+          ) : (
+            <Media url={pictures[0]?.url} alt={pictures[0]?.alt ?? alt} platform={platform} owner={owner} />
+          )}
           <div className="feed-actions"><Icon name="comment" /><Icon name="repost" /><Icon name="heart" /><Icon name="share" /></div>
         </div>
       </article>
@@ -204,7 +227,9 @@ function Story({ slides, day, account, owner }) {
 export default function CampaignFeed({ campaign, owner }) {
   const [filter, setFilter] = useState('All');
   const { account, story, storyDay, feedNote } = campaign;
-  const posts = campaign.posts.filter((p) => owner || p.image || p.caption);
+  const posts = campaign.posts.filter(
+    (p) => owner || p.image || p.caption || p.extraImages?.some((extra) => extra.url)
+  );
   const slides = owner ? story : story.filter((s) => s.url);
   const carousels = campaign.carousels.filter((c) => owner || c.caption || c.images.some((image) => image.url));
   const hasExtras = slides.length > 0 || carousels.length > 0;

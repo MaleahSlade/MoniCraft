@@ -191,10 +191,10 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
       </fieldset>
 
       <fieldset>
-        <legend>Main campaign video</legend>
-        {text('Title', ['campaign', 'mainVideo', 'title'])}
-        {text('Video link', ['campaign', 'mainVideo', 'url'], { type: 'url', hint: 'A YouTube or Vimeo link, or a link to a video file' })}
-        {text('Transcript', ['campaign', 'mainVideo', 'transcript'], { long: true })}
+        <legend>Main campaign picture or video</legend>
+        {text('Title (shown under it)', ['campaign', 'mainVideo', 'title'])}
+        {picture('Picture or video', ['campaign', 'mainVideo', 'url'], { video: true })}
+        {text('Transcript (videos only)', ['campaign', 'mainVideo', 'transcript'], { long: true })}
       </fieldset>
 
       <fieldset>

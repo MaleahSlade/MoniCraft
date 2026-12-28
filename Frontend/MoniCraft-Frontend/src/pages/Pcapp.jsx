@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import PcappEditor from '../components/graphic/PcappEditor';
 import CampaignFeed from '../components/graphic/CampaignFeed';
-import { Video } from '../components/graphic/Media';
+import { isVideo, Video } from '../components/graphic/Media';
 import usePcapp from '../hooks/usePcapp';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -207,9 +207,13 @@ export default function Pcapp() {
 
           {campaign.mainVideo.url ? (
             <figure className="pcapp-video">
-              <Video {...campaign.mainVideo} />
+              {isVideo(campaign.mainVideo.url) ? (
+                <Video {...campaign.mainVideo} />
+              ) : (
+                <img src={campaign.mainVideo.url} alt={campaign.mainVideo.title || campaign.title} />
+              )}
               <figcaption>{campaign.mainVideo.title}</figcaption>
-              {campaign.mainVideo.transcript && (
+              {campaign.mainVideo.transcript && isVideo(campaign.mainVideo.url) && (
                 <details className="case-fold">
                   <summary>Transcript</summary>
                   <p>{campaign.mainVideo.transcript}</p>
@@ -217,7 +221,7 @@ export default function Pcapp() {
               )}
             </figure>
           ) : (
-            <Slot owner={owner}>the main campaign video</Slot>
+            <Slot owner={owner}>the main campaign picture or video</Slot>
           )}
 
           <div className="case-columns">

@@ -116,7 +116,6 @@ export default function ProjectPage() {
   // White background for project pages (see globals.css)
   useEffect(() => {
     document.body.dataset.theme = 'projectpage';
-    window.scrollTo({ top: 0 });
     return () => {
       delete document.body.dataset.theme;
     };

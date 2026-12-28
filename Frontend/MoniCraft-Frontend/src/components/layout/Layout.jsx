@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -28,6 +29,11 @@ export default function Layout() {
   };
   const fallback = path.startsWith('/projects/') || path.startsWith('/newsletter/') ? null : 'Page not found';
   usePageTitle(sectionNames[path] ?? PAGE_NAMES[path] ?? fallback);
+
+  // Every page starts at the top, including after Back and Forward
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [path]);
 
   return (
     <>

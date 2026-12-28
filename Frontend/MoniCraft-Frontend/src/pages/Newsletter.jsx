@@ -20,7 +20,6 @@ export default function Newsletter() {
   useEffect(() => {
     document.body.dataset.theme = 'projectpage';
     document.body.dataset.layout = 'casestudy';
-    window.scrollTo({ top: 0 });
     return () => {
       delete document.body.dataset.theme;
       delete document.body.dataset.layout;

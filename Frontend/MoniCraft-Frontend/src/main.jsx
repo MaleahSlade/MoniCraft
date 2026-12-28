@@ -8,6 +8,9 @@ import { AuthProvider } from './context/AuthContext.jsx';
 import { SectionsProvider } from './context/SectionsContext.jsx';
 import { HomeProvider } from './context/HomeContext.jsx';
 
+// Stops the browser from jumping back to an old scroll position (Layout starts each page at the top)
+window.history.scrollRestoration = 'manual';
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>

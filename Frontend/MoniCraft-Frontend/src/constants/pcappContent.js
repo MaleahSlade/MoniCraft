@@ -151,6 +151,9 @@ export const PCAPP_DEFAULTS = {
     },
   },
 
+  moreTitle: 'Additional work',
+  moreIntro: 'More photos and videos from my time on the project.',
+  more: [],
   closingTitle: 'What I carried into code',
   closing:
     'Clear explanations, many kinds of stakeholders, accuracy on deadline and learning fast. The same habits shape how I build software.',

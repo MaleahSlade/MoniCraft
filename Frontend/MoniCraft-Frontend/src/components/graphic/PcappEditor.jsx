@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { savePcapp } from '../../api/pcappApi';
 import { isVideo } from './Media';
 import './PcappEditor.css';
@@ -23,66 +23,129 @@ function Text({ label, value, onChange, long, type = 'text', hint }) {
   );
 }
 
-// A link to a picture, with a preview to show that the link works. With video, a video link is fine too
-function Picture({ label, value, onChange, video }) {
-  const isFilm = video && isVideo(value);
+// Shows that a link works
+function Preview({ value, video }) {
   const [broken, setBroken] = useState('');
+  if (!value) return <div className="pcapp-preview">No link yet</div>;
+  if (video && isVideo(value)) return <div className="pcapp-preview"><span aria-hidden="true">▶</span> Video link</div>;
+  if (broken === value) {
+    return (
+      <p className="pcapp-preview" role="status">
+        This link does not show a picture. Use the address of the image itself, not of a sharing page.
+      </p>
+    );
+  }
+  return <img className="pcapp-preview" src={value} alt="Preview" onError={() => setBroken(value)} />;
+}
 
+// A link to a picture, with a preview. With video, a video link is fine too
+function Picture({ label, value, onChange, video }) {
   return (
     <div className="pcapp-picture">
+      {value && <Preview value={value} video={video} />}
       <label>
         {label} link
         <input type="url" value={value} placeholder="https://..." onChange={(e) => onChange(e.target.value)} />
       </label>
-      {value && !isFilm && <img key={value} src={value} alt="Preview" onError={() => setBroken(value)} />}
-      {value && !isFilm && broken === value && (
-        <p role="status">This link does not show a picture. Use the address of the image itself, not of a sharing page.</p>
-      )}
     </div>
   );
 }
 
-// Items that can be added, removed and moved up
-function List({ name, items, blank, onChange, children }) {
+// Items that can be added, removed and reordered. With cards, they sit side by side.
+// adder replaces the usual Add button and goes above the items
+function List({ name, items, blank, onChange, cards, adder, children }) {
   // Each row keeps its own key, so what it shows moves with it
   const [keys, setKeys] = useState(() => items.map(() => crypto.randomUUID()));
 
-  const swapUp = (list, i) => list.map((x, n) => (n === i - 1 ? list[i] : n === i ? list[i - 1] : x));
+  const add = (item) => {
+    setKeys([...keys, crypto.randomUUID()]);
+    onChange([...items, item]);
+  };
+  const move = (i, by) => {
+    const swap = (list) => {
+      const copy = [...list];
+      [copy[i], copy[i + by]] = [copy[i + by], copy[i]];
+      return copy;
+    };
+    setKeys(swap(keys));
+    onChange(swap(items));
+  };
+  const [back, forward] = cards ? ['←', '→'] : ['↑', '↓'];
 
   return (
     <>
-      {items.map((item, i) => (
-        <div className="pcapp-item" key={keys[i]}>
-          <strong>{name} {i + 1}</strong>
-          {children(item, i)}
-          <div className="form-actions">
-            {i > 0 && (
-              <button type="button" onClick={() => { setKeys(swapUp(keys, i)); onChange(swapUp(items, i)); }}>
-                Move up
+      {adder?.(add)}
+      <div className={cards ? 'pcapp-cards' : 'pcapp-rows'}>
+        {items.map((item, i) => (
+          <div className="pcapp-item" key={keys[i]}>
+            <strong>{name} {i + 1}</strong>
+            {children(item, i)}
+            <div className="pcapp-item-tools">
+              <button type="button" aria-label={`Move ${name} ${i + 1} earlier`} disabled={i === 0} onClick={() => move(i, -1)}>
+                {back}
               </button>
-            )}
-            <button
-              type="button"
-              onClick={() => {
-                setKeys(keys.filter((_, n) => n !== i));
-                onChange(items.filter((_, n) => n !== i));
-              }}
-            >
-              Remove
-            </button>
+              <button type="button" aria-label={`Move ${name} ${i + 1} later`} disabled={i === items.length - 1} onClick={() => move(i, 1)}>
+                {forward}
+              </button>
+              <button
+                type="button"
+                className="pcapp-remove"
+                onClick={() => {
+                  setKeys(keys.filter((_, n) => n !== i));
+                  onChange(items.filter((_, n) => n !== i));
+                }}
+              >
+                Remove
+              </button>
+            </div>
           </div>
-        </div>
-      ))}
-      <button
-        type="button"
-        onClick={() => {
-          setKeys([...keys, crypto.randomUUID()]);
-          onChange([...items, blank]);
-        }}
-      >
-        Add {name.toLowerCase()}
-      </button>
+        ))}
+      </div>
+      {!adder && (
+        <button type="button" className="pcapp-add" onClick={() => add(blank)}>
+          Add {name.toLowerCase()}
+        </button>
+      )}
     </>
+  );
+}
+
+// Paste a link, then add it to the page
+function AddLink({ onAdd, full }) {
+  const [link, setLink] = useState('');
+  const [hint, setHint] = useState('');
+  const submit = () => {
+    const url = link.trim();
+    if (!/^https?:\/\/\S+$/i.test(url)) {
+      setHint('Paste a full link that starts with https://');
+      return;
+    }
+    onAdd(url);
+    setLink('');
+    setHint('');
+  };
+
+  return (
+    <div className="pcapp-add-link">
+      <input
+        type="text"
+        inputMode="url"
+        aria-label="New photo or video link"
+        placeholder="https://..."
+        value={link}
+        onChange={(e) => setLink(e.target.value)}
+        onKeyDown={(e) => {
+          // Enter adds the link rather than saving the page
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (!full) submit();
+          }
+        }}
+      />
+      <button type="button" onClick={submit} disabled={full}>Add to page</button>
+      {hint && <p role="alert" className="form-error">{hint}</p>}
+      {full && <p role="status">The gallery holds 60 items. Remove one to add another.</p>}
+    </div>
   );
 }
 
@@ -94,10 +157,24 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
     closingTitle: content.closingTitle || 'What I carried into code',
     whatIMade: content.whatIMade.join(', '),
     cardImages: [0, 1, 2, 3].map((i) => content.cardImages?.[i] ?? ''),
+    moreTitle: content.moreTitle || 'Additional work',
+    moreIntro: content.moreIntro ?? 'More photos and videos from my time on the project.',
+    more: content.more ?? [],
   }));
+  const [initial] = useState(() => JSON.stringify(page));
+  const [current, setCurrent] = useState('top');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [placing, setPlacing] = useState(0); // the numbered point being placed on the photo
+
+  const [navHeight, setNavHeight] = useState(0);
+  useEffect(() => {
+    const nav = document.querySelector('.navbar');
+    if (!nav) return undefined;
+    const watch = new ResizeObserver(() => setNavHeight(nav.offsetHeight));
+    watch.observe(nav);
+    return () => watch.disconnect();
+  }, []);
 
   const { campaign } = page;
   const shot = campaign.behindTheShot;
@@ -131,13 +208,33 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
     set('campaign', 'behindTheShot', 'points')(points);
   };
 
+  const dirty = JSON.stringify(page) !== initial;
+
+  const cancel = () => {
+    if (!dirty || window.confirm('Leave without saving your changes?')) onCancel();
+  };
+
   const save = async (e) => {
     e.preventDefault();
     setError('');
+    // A bad link may be in a section that is not showing, so go to it first
+    const bad = e.currentTarget.querySelector('input:invalid');
+    if (bad) {
+      setCurrent(bad.closest('[data-section]').dataset.section);
+      setError('Check the highlighted box.');
+      requestAnimationFrame(() => bad.reportValidity());
+      return;
+    }
     setSaving(true);
     try {
       const whatIMade = page.whatIMade.split(',').map((s) => s.trim()).filter(Boolean);
-      onSaved(await savePcapp({ ...page, whatIMade }));
+      const saved = await savePcapp({ ...page, whatIMade });
+      // A server that has not updated yet drops what it does not know about
+      if (page.more.length > 0 && !saved.more) {
+        setError('Additional work was not saved because the server has not updated yet. Wait for Render to finish, then save again.');
+        return;
+      }
+      onSaved(saved);
     } catch (err) {
       setError(err.response?.data?.message || 'Could not save the page.');
     } finally {
@@ -145,31 +242,85 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
     }
   };
 
+  // [id, name, how many items it holds]
+  const sections = [
+    ['card', 'Graphic Design card', page.cardImages.filter(Boolean).length],
+    ['top', 'Top of the page', ''],
+    ['facts', 'Client and role', page.facts.length],
+    ['photo', 'Main photo', ''],
+    ['chapters', 'Chapters', page.chapters.length],
+    ['jobs', 'Responsibilities', page.responsibilities.length],
+    ['plain', 'Plain language', ''],
+    ['study', 'Case study', ''],
+    ['video', 'Campaign video', ''],
+    ['feed', 'Feed posts', campaign.posts.length],
+    ['insta', 'Story and carousels', campaign.carousels.length + 1],
+    ['shot', 'Behind the shot', shot.points.length],
+    ['more', 'Additional work', page.more.length],
+    ['closing', 'Closing and references', page.references.length],
+  ];
+  const panel = (id, children) => (
+    <section className="pcapp-panel" data-section={id} hidden={current !== id}>
+      <h2>{sections.find(([key]) => key === id)[1]}</h2>
+      {children}
+    </section>
+  );
+
   return (
-    <form className="project-page-form pcapp-editor" onSubmit={save}>
-      <h1>Edit PCAPP page</h1>
-      <p>Add photos and videos as links. Empty ones are not shown to visitors.</p>
+    <form className="project-page-form pcapp-editor" onSubmit={save} noValidate style={{ '--nav': `${navHeight}px` }}>
+      <div className="pcapp-bar">
+        <h1>Edit PCAPP page</h1>
+        <span role="status">{dirty ? 'Unsaved changes' : ''}</span>
+        <button type="button" onClick={cancel} disabled={saving}>Cancel</button>
+        <button type="submit" className="pcapp-save" disabled={saving}>
+          {saving ? 'Saving...' : 'Save page'}
+        </button>
+        {error && <p role="alert">{error}</p>}
+      </div>
 
-      <fieldset>
-        <legend>Pictures on the Graphic Design page</legend>
+      <div className="pcapp-layout">
+        <nav className="pcapp-side" aria-label="Page sections">
+          {sections.map(([id, name, count]) => (
+            <button type="button" key={id} aria-pressed={current === id} onClick={() => setCurrent(id)}>
+              <span>{name}</span>
+              <small>{count}</small>
+            </button>
+          ))}
+        </nav>
+        <label className="pcapp-pick">
+          Section
+          <select value={current} onChange={(e) => setCurrent(e.target.value)}>
+            {sections.map(([id, name]) => (
+              <option key={id} value={id}>{name}</option>
+            ))}
+          </select>
+        </label>
+
+        <div className="pcapp-panels">
+          <p>Add photos and videos as links. Empty ones are not shown to visitors.</p>
+          {panel('card', <>
         <p>Up to four picture links. Leave all empty to use pictures from inside the project.</p>
+        <div className="pcapp-cards">
         {[0, 1, 2, 3].map((i) => (
-          <Picture key={i} label={`Picture ${i + 1}`} value={page.cardImages[i]} onChange={set('cardImages', i)} />
+          <div className="pcapp-item" key={i}>
+            <Picture label={`Picture ${i + 1}`} value={page.cardImages[i]} onChange={set('cardImages', i)} />
+          </div>
         ))}
-      </fieldset>
-
-      <fieldset>
-        <legend>Top of the page</legend>
+        </div>
+          </>)}
+          {panel('top', <>
         {text('Title', ['title'])}
         {text('Short summary', ['summary'], { long: true })}
         {text('What I made (separate with commas)', ['whatIMade'])}
+          </>)}
+          {panel('facts', <>
+        {pairs('Fact', ['facts'], 'Label', 'Details')}
+          </>)}
+          {panel('photo', <>
         {picture('Main photo', ['mainImage'])}
         {text('Main photo caption', ['mainCaption'])}
-        {pairs('Fact', ['facts'], 'Label', 'Details')}
-      </fieldset>
-
-      <fieldset>
-        <legend>How my role grew</legend>
+          </>)}
+          {panel('chapters', <>
         <List name="Chapter" items={page.chapters} blank={{ name: '', text: '', image: '', alt: '' }} onChange={set('chapters')}>
           {(_, i) => (
             <>
@@ -180,21 +331,15 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
             </>
           )}
         </List>
-      </fieldset>
-
-      <fieldset>
-        <legend>Key responsibilities</legend>
+          </>)}
+          {panel('jobs', <>
         {pairs('Responsibility', ['responsibilities'], 'Heading', 'Text', { long: true })}
-      </fieldset>
-
-      <fieldset>
-        <legend>Say it in plain language</legend>
+          </>)}
+          {panel('plain', <>
         {text('Engineer version', ['plainLanguage', 'engineer'], { long: true })}
         {text('Public version', ['plainLanguage', 'everyone'], { long: true })}
-      </fieldset>
-
-      <fieldset>
-        <legend>Case study</legend>
+          </>)}
+          {panel('study', <>
         {text('Case study title', ['campaign', 'title'])}
         {text('Milestone percentage (fills the progress bar)', ['campaign', 'percent'], { type: 'number' })}
         {text('Finish label', ['campaign', 'finished'])}
@@ -203,21 +348,17 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
         {text('My approach', ['campaign', 'approach'], { long: true })}
         {text('With the team', ['campaign', 'team'], { long: true })}
         {pairs('Result', ['campaign', 'results'], 'Number', 'What it counts')}
-      </fieldset>
-
-      <fieldset>
-        <legend>Main campaign picture or video</legend>
+          </>)}
+          {panel('video', <>
         {text('Title (shown under it)', ['campaign', 'mainVideo', 'title'])}
         {picture('Picture or video', ['campaign', 'mainVideo', 'url'], { video: true })}
         {text('Transcript (videos only)', ['campaign', 'mainVideo', 'transcript'], { long: true })}
-      </fieldset>
-
-      <fieldset>
-        <legend>The campaign feed</legend>
+          </>)}
+          {panel('feed', <>
         {text('Account name shown on posts', ['campaign', 'account', 'name'])}
         {text('Account handle', ['campaign', 'account', 'handle'])}
         {text('Note above the posts', ['campaign', 'feedNote'])}
-        <List name="Post" items={campaign.posts} blank={{ platform: 'Facebook', day: '', image: '', caption: '', alt: '' }} onChange={set('campaign', 'posts')}>
+        <List cards name="Post" items={campaign.posts} blank={{ platform: 'Facebook', day: '', image: '', caption: '', alt: '' }} onChange={set('campaign', 'posts')}>
           {(post, i) => (
             <>
               <label>
@@ -235,12 +376,11 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
             </>
           )}
         </List>
-      </fieldset>
-
-      <fieldset>
-        <legend>Instagram story</legend>
+          </>)}
+          {panel('insta', <>
+        <h3>Instagram story</h3>
         {text('Day', ['campaign', 'storyDay'], { hint: 'Day 2' })}
-        <List name="Slide" items={campaign.story} blank={{ url: '', alt: '' }} onChange={set('campaign', 'story')}>
+        <List cards name="Slide" items={campaign.story} blank={{ url: '', alt: '' }} onChange={set('campaign', 'story')}>
           {(_, i) => (
             <>
               {picture('Picture or video', ['campaign', 'story', i, 'url'], { video: true })}
@@ -248,17 +388,14 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
             </>
           )}
         </List>
-      </fieldset>
-
-      <fieldset>
-        <legend>Instagram carousels</legend>
+        <h3>Instagram carousels</h3>
         <List name="Carousel" items={campaign.carousels} blank={{ title: '', day: '', caption: '', images: [] }} onChange={set('campaign', 'carousels')}>
           {(_, i) => (
             <>
               {text('Heading', ['campaign', 'carousels', i, 'title'])}
               {text('Day', ['campaign', 'carousels', i, 'day'], { hint: 'Day 1' })}
               {text('Caption', ['campaign', 'carousels', i, 'caption'], { long: true })}
-              <List name="Image" items={campaign.carousels[i]?.images ?? []} blank={{ url: '', alt: '' }} onChange={set('campaign', 'carousels', i, 'images')}>
+              <List cards name="Image" items={campaign.carousels[i]?.images ?? []} blank={{ url: '', alt: '' }} onChange={set('campaign', 'carousels', i, 'images')}>
                 {(__, n) => (
                   <>
                     {picture('Picture or video', ['campaign', 'carousels', i, 'images', n, 'url'], { video: true })}
@@ -269,10 +406,8 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
             </>
           )}
         </List>
-      </fieldset>
-
-      <fieldset>
-        <legend>Behind the shot</legend>
+          </>)}
+          {panel('shot', <>
         {picture('On-site photo', ['campaign', 'behindTheShot', 'image'])}
         {text('Photo description (for screen readers)', ['campaign', 'behindTheShot', 'alt'])}
         {shot.image && shot.points.length > 0 && (
@@ -299,29 +434,38 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
             </>
           )}
         </List>
-      </fieldset>
-
-      <fieldset>
-        <legend>What I carried into code</legend>
+          </>)}
+          {panel('more', <>
+        {text('Heading', ['moreTitle'])}
+        {text('Line under the heading', ['moreIntro'])}
+        <p>Paste a link to a photo or video, then write its caption.</p>
+        <List
+          cards
+          name="Item"
+          items={page.more}
+          onChange={set('more')}
+          adder={(add) => <AddLink full={page.more.length >= 60} onAdd={(url) => add({ url, caption: '' })} />}
+        >
+          {(item, i) => (
+            <>
+              <Preview value={item.url} video />
+              {text('Caption', ['more', i, 'caption'], { long: true, hint: 'What is happening, where and when' })}
+              {text('Link', ['more', i, 'url'], { type: 'url' })}
+            </>
+          )}
+        </List>
+          </>)}
+          {panel('closing', <>
+        <h3>What I carried into code</h3>
         {text('Heading', ['closingTitle'])}
         {text('Paragraph', ['closing'], { long: true })}
         {text('Link words', ['closingLinkText'], { hint: 'Empty: Read my feature, then the project title' })}
         {text('Link address', ['closingLinkUrl'], { hint: 'https://... Empty: your M Magazine project' })}
         {text('Small note under it', ['disclaimer'], { long: true })}
-      </fieldset>
-
-      <fieldset>
-        <legend>References</legend>
+        <h3>References</h3>
         {pairs('Reference', ['references'], 'Name', 'Link', { type: 'url' })}
-      </fieldset>
-
-      {error && <p role="alert" className="form-error">{error}</p>}
-
-      <div className="form-actions pcapp-save">
-        <button type="submit" disabled={saving}>
-          {saving ? 'Saving...' : 'Save page'}
-        </button>
-        <button type="button" onClick={onCancel} disabled={saving}>Cancel</button>
+          </>)}
+        </div>
       </div>
     </form>
   );

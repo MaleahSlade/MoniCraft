@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import PcappEditor from '../components/graphic/PcappEditor';
+import AdditionalWork from '../components/graphic/AdditionalWork';
 import CampaignFeed from '../components/graphic/CampaignFeed';
 import { isVideo, Video } from '../components/graphic/Media';
 import usePcapp from '../hooks/usePcapp';
@@ -132,7 +133,7 @@ export default function Pcapp() {
 
   if (owner && editing && !failed) {
     return (
-      <section className="project-page">
+      <section className="project-page pcapp-editing">
         <PcappEditor
           content={PCAPP}
           onSaved={(saved) => {
@@ -273,6 +274,13 @@ export default function Pcapp() {
           )}
           <small>{PCAPP.disclaimer}</small>
         </section>
+
+        <AdditionalWork
+          title={PCAPP.moreTitle || 'Additional work'}
+          intro={PCAPP.moreIntro}
+          items={PCAPP.more ?? []}
+          owner={owner}
+        />
 
         <section className="pcapp-references">
           <h2>References</h2>

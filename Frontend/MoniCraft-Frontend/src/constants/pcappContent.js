@@ -151,6 +151,7 @@ export const PCAPP_DEFAULTS = {
     },
   },
 
+  closingTitle: 'What I carried into code',
   closing:
     'Clear explanations, many kinds of stakeholders, accuracy on deadline and learning fast. The same habits shape how I build software.',
   references: [

@@ -89,6 +89,7 @@ function List({ name, items, blank, onChange, children }) {
 export default function PcappEditor({ content, onSaved, onCancel }) {
   const [page, setPage] = useState(() => ({
     ...content,
+    closingTitle: content.closingTitle || 'What I carried into code',
     whatIMade: content.whatIMade.join(', '),
     cardImages: [0, 1, 2, 3].map((i) => content.cardImages?.[i] ?? ''),
   }));
@@ -299,10 +300,15 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
       </fieldset>
 
       <fieldset>
-        <legend>Bottom of the page</legend>
-        {text('What I carried into code', ['closing'], { long: true })}
+        <legend>What I carried into code</legend>
+        {text('Heading', ['closingTitle'])}
+        {text('Paragraph', ['closing'], { long: true })}
+        {text('Small note under it', ['disclaimer'], { long: true })}
+      </fieldset>
+
+      <fieldset>
+        <legend>References</legend>
         {pairs('Reference', ['references'], 'Name', 'Link', { type: 'url' })}
-        {text('Note under the closing text', ['disclaimer'], { long: true })}
       </fieldset>
 
       {error && <p role="alert" className="form-error">{error}</p>}

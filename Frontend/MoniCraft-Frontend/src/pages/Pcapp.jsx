@@ -256,7 +256,7 @@ export default function Pcapp() {
         </section>
 
         <section>
-          <h2>What I carried into code</h2>
+          <h2>{PCAPP.closingTitle || 'What I carried into code'}</h2>
           <p>{PCAPP.closing}</p>
           {magazine && (
             <p>

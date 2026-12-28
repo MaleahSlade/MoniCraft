@@ -35,6 +35,7 @@ const SHAPE = {
     carousels: [{ title: 's', day: 's', caption: 's', images: [{ url: 's', alt: 's' }] }],
     behindTheShot: { image: 's', alt: 's', points: [{ x: 'n', y: 'n', title: 's', text: 's' }] },
   },
+  closingTitle: 's',
   closing: 's',
   references: [['s']],
   disclaimer: 's',

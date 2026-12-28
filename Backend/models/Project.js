@@ -19,12 +19,12 @@ const projectSchema = new mongoose.Schema(
     // Position on its category page, set by the Site Owner. New projects have none and show first
     order: { type: Number },
     projectThumbnail: { type: String, required: true, trim: true }, // image URL
-    // Extra preview images for the overview card (graphic design shows 1-4 in total)
+    // Extra images for a graphic design project page (up to 4 with the thumbnail)
     detailImages: {
       type: [{ type: String, trim: true }],
       validate: {
         validator: (images) => images.length <= 3,
-        message: 'A project can have up to 4 preview images.',
+        message: 'A project can have up to 4 images here.',
       },
     },
     // The MS 447 newsletter project: View Live Project opens the newsletter page on this site

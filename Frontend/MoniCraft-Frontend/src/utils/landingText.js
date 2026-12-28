@@ -1,11 +1,11 @@
-// Turns the typed text on the Web Development page into the pieces the layout needs.
+// Turns typed text on the Web Development and Graphic Design pages into the pieces the layout needs.
 
 // The description may end with a toolkit:
 //   MY TOOLKIT
 //   Frontend Development:
 //   JavaScript, React
 // If it doesn't follow that pattern, all of it is shown as the introduction.
-export function splitToolkit(description = '') {
+function splitToolkit(description) {
   const lines = description.split('\n');
   const start = lines.findIndex((line) => /^\s*my toolkit\s*:?\s*$/i.test(line));
   const everything = { intro: description, groups: [] };
@@ -26,13 +26,17 @@ export function splitToolkit(description = '') {
   return { intro: lines.slice(0, start).join('\n').trim(), groups };
 }
 
-// Pulls a "Tech Stack: ..." line out of a project description, to show as tags
-export function splitTechStack(description = '') {
-  const tech = [];
-  const rest = description.split('\n').filter((line) => {
-    const match = line.match(/^\s*tech stack\s*:(.+)$/i);
-    if (match) tech.push(...match[1].split(',').map((s) => s.trim()).filter(Boolean));
-    return !match;
-  });
-  return { text: rest.join('\n').trim(), tech };
+// The first sentence goes at the top of the page (lead); the rest goes near the bottom (about)
+export function splitDescription(description = '') {
+  const { intro, groups } = splitToolkit(description);
+  const [, lead = intro, about = ''] = intro.trim().match(/^(.+?[.!?])(?:\s+(?=[A-Z])([\s\S]*))?$/) ?? [];
+  return { lead, about: about.trim(), groups };
+}
+
+// A short name for the banner: "Name: the rest", or "The Long Name (NAME)"
+export function splitTitle(title = '') {
+  const acronym = title.match(/^(?:The\s+)?(.+?)\s*\(([^)]+)\)\s*$/);
+  if (acronym) return { name: acronym[2], subtitle: acronym[1] };
+  const [, name = title, subtitle = ''] = title.match(/^([^:]+):\s*(.+)$/) ?? [];
+  return { name, subtitle };
 }

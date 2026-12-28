@@ -1,0 +1,269 @@
+/* Web Development and Graphic Design pages */
+.landing {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 2rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  text-align: left;
+}
+
+.landing h1,
+.landing h2,
+.landing h3 {
+  margin: 0;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.landing p {
+  margin: 0;
+  color: inherit;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* ---------- Heading and first sentence ---------- */
+.landing-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 2.5rem;
+}
+
+.landing-lead {
+  flex: 1 1 360px;
+}
+
+.landing .landing-lead p {
+  font-size: 20px;
+}
+
+/* ---------- Featured banner ---------- */
+.landing-featured {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  background: var(--color-dark-gray);
+  color: var(--color-home-text);
+  border-radius: 20px;
+}
+
+.landing-featured-picture {
+  position: relative;
+  flex: 1 1 520px;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  font-size: 48px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.landing-featured-picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.landing-webdev .landing-featured-picture img {
+  object-position: top;
+}
+
+.landing-featured-text {
+  flex: 1 1 340px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.landing .landing-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.landing .landing-featured h2 {
+  font-size: clamp(36px, 5vw, 52px);
+}
+
+.landing .landing-subtitle {
+  font-weight: 700;
+}
+
+.landing-results {
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 0;
+  padding: 14px 0;
+  border-block: 1px solid #6b6f78;
+  list-style: none;
+}
+
+/* Side by side, wrapping their captions */
+.landing-results li {
+  flex: 1 1 90px;
+}
+
+.landing-results strong {
+  display: block;
+  font-size: 30px;
+}
+
+.landing-results span {
+  line-height: 1.35;
+  font-size: 15px;
+}
+
+.landing-button {
+  padding: 12px 24px;
+  background: var(--color-home-text);
+  color: var(--color-dark-gray);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.landing-link {
+  padding: 10px 0;
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+/* ---------- More work ---------- */
+.landing-more {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.landing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+}
+
+.landing-graphicart .landing-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+}
+
+.landing-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.landing-webdev .landing-card {
+  padding: 18px;
+  background: var(--color-dark-gray);
+  color: var(--color-home-text);
+  border-radius: 18px;
+}
+
+.landing-card > a:first-child {
+  align-self: stretch;
+}
+
+.landing-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.landing-webdev .landing-card img {
+  aspect-ratio: 16 / 10;
+  object-position: top;
+  border-radius: 10px;
+}
+
+.landing .landing-card h3 {
+  font-size: 27px;
+}
+
+.landing .landing-card p {
+  font-size: 16px;
+}
+
+/* Sits at the bottom, so links line up across a row */
+.landing-card .landing-link {
+  margin-top: auto;
+}
+
+/* Graphic Design lists its tags as one plain line */
+.landing-graphicart .landing-card .skill-tags {
+  gap: 0;
+}
+
+.landing-graphicart .landing-card .skill-tags li {
+  padding: 0;
+  border: 0;
+}
+
+.landing-graphicart .landing-card .skill-tags li:not(:last-child)::after {
+  content: '·';
+  margin: 0 0.5em;
+}
+
+/* ---------- How I work and toolkit ---------- */
+.landing-about {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 32px;
+  border-top: 2px solid var(--color-home-text);
+}
+
+.landing-about .paragraphs {
+  max-width: 820px;
+}
+
+.landing-toolkit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+/* Small headings in the body font */
+.landing .landing-toolkit h3 {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.landing .landing-toolkit p {
+  font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .landing {
+    padding: 2rem 1.25rem;
+    gap: 2.5rem;
+  }
+
+  .landing-featured-picture {
+    flex-basis: 100%;
+    min-height: 240px;
+  }
+
+  .landing-featured-text {
+    padding: 24px;
+  }
+}

@@ -5,7 +5,6 @@ import { SECTION_DEFAULTS } from '../constants/sectionDefaults';
 const SectionsContext = createContext(null);
 
 const SECTIONS = Object.keys(SECTION_DEFAULTS); // ['webdev', 'fineart', 'graphicart']
-const EMPTY = { title: null, description: null };
 
 export function SectionsProvider({ children }) {
   // What's saved in the database. null means "use the default".

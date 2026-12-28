@@ -7,7 +7,6 @@ export const PCAPP_DEFAULTS = {
   title: 'The Pueblo Chemical Agent-Destruction Pilot Plant (PCAPP)',
   summary:
     'For nearly nine years I helped a community understand how chemical weapons in its backyard were being safely destroyed.',
-  whatIMade: ['Social media campaigns', 'Photography', 'Video', 'Articles', 'Presentations'],
 
   facts: [
     ['Client', 'Pueblo Chemical Stockpile Outreach Office (IEM)'],

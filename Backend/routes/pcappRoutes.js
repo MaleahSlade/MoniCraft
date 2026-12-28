@@ -9,7 +9,6 @@ const video = { title: 's', url: 's', transcript: 's' };
 const SHAPE = {
   title: 's',
   summary: 's',
-  whatIMade: ['s'],
   facts: [['s']],
   cardImages: ['s'],
   mainImage: 's',

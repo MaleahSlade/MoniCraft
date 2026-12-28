@@ -155,8 +155,7 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
     closingLinkText: content.closingLinkText ?? '',
     closingLinkUrl: content.closingLinkUrl ?? '',
     closingTitle: content.closingTitle || 'What I carried into code',
-    whatIMade: content.whatIMade.join(', '),
-    cardImages: [0, 1, 2, 3].map((i) => content.cardImages?.[i] ?? ''),
+    cardImages: [content.cardImages?.find(Boolean) ?? ''],
     moreTitle: content.moreTitle || 'Additional work',
     moreIntro: content.moreIntro ?? 'More photos and videos from my time on the project.',
     more: content.more ?? [],
@@ -227,8 +226,7 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
     }
     setSaving(true);
     try {
-      const whatIMade = page.whatIMade.split(',').map((s) => s.trim()).filter(Boolean);
-      const saved = await savePcapp({ ...page, whatIMade });
+      const saved = await savePcapp(page);
       // A server that has not updated yet drops what it does not know about
       if (page.more.length > 0 && !saved.more) {
         setError('Additional work was not saved because the server has not updated yet. Wait for Render to finish, then save again.');
@@ -244,7 +242,7 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
 
   // [id, name, how many items it holds]
   const sections = [
-    ['card', 'Graphic Design card', page.cardImages.filter(Boolean).length],
+    ['card', 'Graphic Design banner', page.cardImages[0] ? 1 : 0],
     ['top', 'Top of the page', ''],
     ['facts', 'Client and role', page.facts.length],
     ['photo', 'Main photo', ''],
@@ -299,19 +297,12 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
         <div className="pcapp-panels">
           <p>Add photos and videos as links. Empty ones are not shown to visitors.</p>
           {panel('card', <>
-        <p>Up to four picture links. Leave all empty to use pictures from inside the project.</p>
-        <div className="pcapp-cards">
-        {[0, 1, 2, 3].map((i) => (
-          <div className="pcapp-item" key={i}>
-            <Picture label={`Picture ${i + 1}`} value={page.cardImages[i]} onChange={set('cardImages', i)} />
-          </div>
-        ))}
-        </div>
+        <p>One picture link for the banner on the Graphic Design page. Leave empty to use one from inside the project.</p>
+        <Picture label="Banner picture" value={page.cardImages[0]} onChange={set('cardImages', 0)} />
           </>)}
           {panel('top', <>
         {text('Title', ['title'])}
         {text('Short summary', ['summary'], { long: true })}
-        {text('What I made (separate with commas)', ['whatIMade'])}
           </>)}
           {panel('facts', <>
         {pairs('Fact', ['facts'], 'Label', 'Details')}

@@ -1,50 +1,50 @@
-import { useEffect } from 'react';                                   // ← NEW
-import { Link } from 'react-router-dom';
 import useProjects from '../hooks/useProjects';
-import GraphicProjectList from '../components/graphic/GraphicProjectList';
-import Toolkit from '../components/webdev/Toolkit';
-import EditableHeading from '../components/projects/EditableHeading';
-import EditableDescription from '../components/projects/EditableDescription';
-import ReorderProjects from '../components/projects/ReorderProjects';
-import { splitToolkit } from '../utils/webdevText';
-import './GraphicArt.css';
+import usePcapp from '../hooks/usePcapp';
+import LandingPage from '../components/landing/LandingPage';
+import { useAuth } from '../context/AuthContext';
+import { PCAPP_PATH } from '../constants/pcappContent';
+import pcappPicture from '../utils/pcappPicture';
+import { splitTagLine } from '../utils/tagLine';
 
 export default function GraphicArt() {
   const { projects, setProjects, loading, error } = useProjects('graphicart');
+  const { content: pcapp, loading: pcappLoading } = usePcapp();
+  const { isOwner } = useAuth();
 
-  useEffect(() => {                                                  // ← NEW (5 lines)
-    document.body.dataset.theme = 'graphicart';
-    return () => {
-      delete document.body.dataset.theme;
+  // The PCAPP project has its own page and editor, and is always the featured one
+  const featured = {
+    key: 'pcapp',
+    to: PCAPP_PATH,
+    title: pcapp.title,
+    text: pcapp.summary,
+    image: pcappPicture(pcapp),
+    results: pcapp.campaign.results.filter(([value]) => value).slice(0, 3),
+    editTo: isOwner ? PCAPP_PATH : null,
+  };
+
+  const cards = projects.map((project) => {
+    const { text, tags } = splitTagLine(project.projectDescription, 'what i made');
+    return {
+      key: project._id,
+      to: `/projects/${project._id}`,
+      title: project.projectTitle,
+      image: project.projectThumbnail,
+      text,
+      tags,
     };
-  }, []);
+  });
 
   return (
-    <section className="graphic-page">
-      <header className="projects-intro">
-        <EditableHeading section="graphicart" />
-        <EditableDescription
-          section="graphicart"
-          renderShown={(description) => {
-            // The same "MY TOOLKIT" layout as the Web Development page
-            const { intro, groups } = splitToolkit(description);
-            return (
-              <>
-                <p>{intro}</p>
-                {groups.length > 0 && <Toolkit groups={groups} collapsible={false} />}
-              </>
-            );
-          }}
-        />
-      </header>
-
-      <ReorderProjects projects={projects} onSaved={setProjects} />
-
-      <GraphicProjectList projects={projects} loading={loading} error={error} />
-
-      <footer className="projects-footer">
-        <Link className="back-link" to="/">Back to Home</Link>
-      </footer>
-    </section>
+    <LandingPage
+      section="graphicart"
+      featuredLabel="Featured case study"
+      linkText="See the case study"
+      aboutTitle="How I design"
+      items={[featured, ...cards]}
+      loading={loading || pcappLoading}
+      error={error}
+      projects={projects}
+      onReordered={setProjects}
+    />
   );
 }

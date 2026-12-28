@@ -9,13 +9,13 @@ import {
 } from '../../api/projectsApi';
 import { PCAPP_PATH } from '../../constants/pcappContent';
 import usePcapp from '../../hooks/usePcapp';
-import pcappPictures from '../../utils/pcappPictures';
+import pcappPicture from '../../utils/pcappPicture';
 
 // The PCAPP project has its own page and editor, so it is listed here without Delete
 function PcappRow() {
   const { content, loading } = usePcapp();
   if (loading) return null;
-  const [image] = pcappPictures(content);
+  const image = pcappPicture(content);
 
   return (
     <li>

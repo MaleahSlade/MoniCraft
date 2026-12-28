@@ -57,7 +57,7 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel, submitt
       </label>
 
       <label>
-        {isGraphic ? 'Preview image 1 (main) URL' : 'Thumbnail image URL'}
+        {isGraphic ? 'Main image URL' : 'Thumbnail image URL'}
         <input
           type="url"
           name="projectThumbnail"
@@ -70,7 +70,7 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel, submitt
       {isGraphic &&
         form.detailImages.map((url, i) => (
           <label key={i}>
-            Preview image {i + 2} URL (optional)
+            Image {i + 2} URL (optional, shown on the project page)
             <input type="url" value={url} onChange={(e) => changeDetailImage(i, e.target.value)} />
           </label>
         ))}

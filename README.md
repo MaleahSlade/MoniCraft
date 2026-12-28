@@ -19,8 +19,7 @@ The home page is a brownstone at night, full of confused neighbors. Pull the lev
 
 ### For visitors
 - **Animated home page:** layered, hand-drawn brownstone art with a lever, flickering windows, streetlights and speech bubbles. Phones show the three people; larger screens add the dog and cat.
-- **Web Development page:** a skills toolkit and a two-column project grid. On phones, the toolkit shows core skills first, with a button for the full list.
-- **Graphic Design page:** editorial-style spreads with one to four preview images per project.
+- **Web Development and Graphic Design pages:** a short introduction, a featured project banner, a grid of more work, and the toolkit. The Web Development banner shows the first project in your order; the Graphic Design banner always shows the PCAPP case study.
 - **Project pages:** web projects read as case studies (problem, feedback and changes, hardest part, result). Design projects show the purpose, the process, the linked work and client feedback.
 - **MS 447 Weekly PTA Newsletter:** an inbox-style reader at `/newsletter/ms447`.
 - **About Me page** with testimonials.
@@ -39,7 +38,7 @@ The home page is a brownstone at night, full of confused neighbors. Pull the lev
 - A visible focus ring on the lever, and Escape to close the menu
 
 ### Making it your own 🪴
-Much of the text is editable on the site. Some things still live in the code: the logo, your name in several places, the home page art and speech bubble lines, the newsletter name and sender, and the core skills list (`components/webdev/Toolkit.jsx`).
+Much of the text is editable on the site. Some things still live in the code: the logo, your name in several places, the home page art and speech bubble lines, and the newsletter name and sender.
 
 ## 🧰 Tech Stack
 
@@ -201,7 +200,7 @@ A project needs a `category` (`webdev` or `graphicart`) and a `projectThumbnail`
 | --- | --- |
 | `projectTitle`, `projectDescription` | Title and short summary for the overview card |
 | `projectUrl`, `repoUrl` | Live link and repository link |
-| `detailImages` | Up to 3 extra preview images |
+| `detailImages` | Up to 3 extra images for a graphic design project page |
 | `newsletter` | Points "View Live Project" at the newsletter page |
 | `pageDescription`, `sections` | Page text and image blocks |
 | `caseStudy` | Web case study: role, problem, feedback and changes, hardest part, result |

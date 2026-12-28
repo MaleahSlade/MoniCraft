@@ -104,6 +104,10 @@ export default function Pcapp() {
   const { projects } = useProjects('graphicart');
   const magazine = projects.find((p) => /m magazine/i.test(p.projectTitle || ''));
   const { campaign } = PCAPP;
+  // The link under "What I carried into code". Only web addresses and pages of this site are used
+  const typed = (PCAPP.closingLinkUrl || '').trim();
+  const linkUrl = /^(https?:\/\/|\/(?!\/))/i.test(typed) ? typed : magazine && `/projects/${magazine._id}`;
+  const linkText = PCAPP.closingLinkText?.trim() || (!typed && magazine ? `Read my feature: ${magazine.projectTitle}` : 'Read more');
 
   usePageTitle(PCAPP.title);
 
@@ -258,9 +262,13 @@ export default function Pcapp() {
         <section>
           <h2>{PCAPP.closingTitle || 'What I carried into code'}</h2>
           <p>{PCAPP.closing}</p>
-          {magazine && (
+          {linkUrl && (
             <p>
-              <Link to={`/projects/${magazine._id}`}>Read my feature: {magazine.projectTitle} →</Link>
+              {linkUrl.startsWith('/') ? (
+                <Link to={linkUrl}>{linkText} →</Link>
+              ) : (
+                <a href={linkUrl} target="_blank" rel="noopener noreferrer">{linkText} ↗</a>
+              )}
             </p>
           )}
           <small>{PCAPP.disclaimer}</small>

@@ -37,6 +37,8 @@ const SHAPE = {
   },
   closingTitle: 's',
   closing: 's',
+  closingLinkText: 's',
+  closingLinkUrl: 's',
   references: [['s']],
   disclaimer: 's',
 };

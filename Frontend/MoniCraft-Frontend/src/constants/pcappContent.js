@@ -160,6 +160,9 @@ export const PCAPP_DEFAULTS = {
     ['Wikipedia (Pueblo Chemical Agent-Destruction Pilot Plant)', 'https://en.wikipedia.org/wiki/Pueblo_Chemical_Agent-Destruction_Pilot_Plant'],
     ['Program Executive Office, Assembled Chemical Weapons Alternatives', 'https://www.dvidshub.net/unit/PEO-CHEMWEAPONS-ALT'],
   ],
+  // Left empty, the link goes to the M Magazine project and uses its title
+  closingLinkText: '',
+  closingLinkUrl: '',
   disclaimer:
     'This page reflects my own work and views. It is not an official U.S. Army or PCAPP publication.',
 };

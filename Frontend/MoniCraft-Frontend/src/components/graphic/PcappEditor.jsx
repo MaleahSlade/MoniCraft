@@ -89,6 +89,8 @@ function List({ name, items, blank, onChange, children }) {
 export default function PcappEditor({ content, onSaved, onCancel }) {
   const [page, setPage] = useState(() => ({
     ...content,
+    closingLinkText: content.closingLinkText ?? '',
+    closingLinkUrl: content.closingLinkUrl ?? '',
     closingTitle: content.closingTitle || 'What I carried into code',
     whatIMade: content.whatIMade.join(', '),
     cardImages: [0, 1, 2, 3].map((i) => content.cardImages?.[i] ?? ''),
@@ -303,6 +305,8 @@ export default function PcappEditor({ content, onSaved, onCancel }) {
         <legend>What I carried into code</legend>
         {text('Heading', ['closingTitle'])}
         {text('Paragraph', ['closing'], { long: true })}
+        {text('Link words', ['closingLinkText'], { hint: 'Empty: Read my feature, then the project title' })}
+        {text('Link address', ['closingLinkUrl'], { hint: 'https://... Empty: your M Magazine project' })}
         {text('Small note under it', ['disclaimer'], { long: true })}
       </fieldset>
 

@@ -24,7 +24,7 @@ function Text({ label, value, onChange, long, type = 'text', hint }) {
 }
 
 // Shows that a link works
-function Preview({ value, video }) {
+export function Preview({ value, video }) {
   const [broken, setBroken] = useState('');
   if (!value) return <div className="pcapp-preview">No link yet</div>;
   if (video && isVideo(value)) return <div className="pcapp-preview"><span aria-hidden="true">▶</span> Video link</div>;

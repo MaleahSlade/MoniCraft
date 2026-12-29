@@ -20,7 +20,7 @@ function ProjectView({ id }) {
   const { state } = useLocation();
   const [project, setProject] = useState(null);
   const [error, setError] = useState('');
-  const [editing, setEditing] = useState(Boolean(state?.edit));
+  const [editing, setEditing] = useState(state?.edit ? 'top' : null) // the section being edited;
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
 
@@ -47,7 +47,7 @@ function ProjectView({ id }) {
     setSaving(true);
     try {
       setProject(await updateProject(id, data));
-      setEditing(false);
+      setEditing(null);
       window.scrollTo({ top: 0 });
     } catch (err) {
       setSaveError(err.response?.data?.message || 'Could not save the page.');
@@ -63,8 +63,9 @@ function ProjectView({ id }) {
     return (
       <ProjectPageForm
         project={project}
+        startAt={editing}
         onSave={handleSave}
-        onCancel={() => setEditing(false)}
+        onCancel={() => setEditing(null)}
         saving={saving}
         error={saveError}
       />
@@ -80,9 +81,10 @@ function ProjectView({ id }) {
             ← Back to {getTitle('webdev')}
           </Link>
         }
+        onEdit={isOwner ? setEditing : undefined}
         ownerTools={
           isOwner && (
-            <button type="button" onClick={() => setEditing(true)}>
+            <button type="button" onClick={() => setEditing('top')}>
               Edit page
             </button>
           )
@@ -99,9 +101,10 @@ function ProjectView({ id }) {
           ← Back to {getTitle('graphicart')}
         </Link>
       }
+      onEdit={isOwner ? setEditing : undefined}
       ownerTools={
         isOwner && (
-          <button type="button" onClick={() => setEditing(true)}>
+          <button type="button" onClick={() => setEditing('top')}>
             Edit page
           </button>
         )

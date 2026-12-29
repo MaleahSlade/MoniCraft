@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Paragraphs from '../common/Paragraphs';
 import Blocks from '../common/Blocks';
+import EditSection from '../common/EditSection';
 import { splitFoldOut } from '../../utils/projectBlocks';
 import { splitTagLine } from '../../utils/tagLine';
 import '../webdev/CaseStudy.css';
@@ -39,13 +40,16 @@ function Prompt({ children }) {
 }
 
 // A heading with its text beside it
-function Row({ title, text, prompt }) {
+function Row({ title, text, prompt, id, onEdit }) {
   if (!text?.trim() && !prompt) return null;
   // Text below a "-----" line goes into a fold-out, as on Web Development pages
   const { main, foldTitle, fold } = splitFoldOut(text ?? '');
   return (
     <section className="graphic-row">
-      <h2>{title}</h2>
+      <div className="case-heading">
+        <h2>{title}</h2>
+        <EditSection id={id} name={title || 'this text'} onEdit={onEdit} />
+      </div>
       {text?.trim() ? (
         <div>
           <Blocks text={main} />
@@ -64,7 +68,7 @@ function Row({ title, text, prompt }) {
 }
 
 // The layout every Graphic Design project page uses
-export default function GraphicStudy({ project, backLink, ownerTools }) {
+export default function GraphicStudy({ project, backLink, ownerTools, onEdit }) {
   // ownerTools is only passed to the Site Owner
   const owner = Boolean(ownerTools);
   const hint = (words) => (owner ? words : undefined);
@@ -134,16 +138,20 @@ export default function GraphicStudy({ project, backLink, ownerTools }) {
           ))}
         </dl>
       )}
+      {facts.length > 0 && <EditSection id="facts" name="facts bar" label="Edit facts bar" onEdit={onEdit} />}
 
       {main && <Picture {...main} alt={name} className="graphic-main" />}
 
-      <Row title="The purpose" text={project.pageDescription} prompt={hint('Why did the client need this? Who was it meant to reach, and what should they do after seeing it?')} />
-      <Row title="How I made it" text={story.process} prompt={hint('The brief, sketches or references, the choices you made and why, and what changed between drafts')} />
-      {notes.map((s, i) => <Row key={i} title={s.title} text={s.text} />)}
+      <Row id="purpose" onEdit={onEdit} title="The purpose" text={project.pageDescription} prompt={hint('Why did the client need this? Who was it meant to reach, and what should they do after seeing it?')} />
+      <Row id="process" onEdit={onEdit} title="How I made it" text={story.process} prompt={hint('The brief, sketches or references, the choices you made and why, and what changed between drafts')} />
+      {notes.map((s, i) => <Row key={i} id="images" onEdit={onEdit} title={s.title} text={s.text} />)}
 
       {work.length > 0 && (
         <section>
-          <h2>The work</h2>
+          <div className="case-heading">
+            <h2>The work</h2>
+            <EditSection id="images" name="The work" onEdit={onEdit} />
+          </div>
           <div className="graphic-gallery">
             {work.map((s, i) => <Picture key={i} {...s} alt={`${name}, image ${i + 2}`} />)}
           </div>
@@ -152,7 +160,10 @@ export default function GraphicStudy({ project, backLink, ownerTools }) {
 
       {(hasFeedback || owner) && (
         <section>
-          <h2>Client feedback</h2>
+          <div className="case-heading">
+            <h2>Client feedback</h2>
+            <EditSection id="feedback" name="Client feedback" onEdit={onEdit} />
+          </div>
           {story.quote ? (
             <figure className="graphic-quote">
               <blockquote>“{story.quote}”</blockquote>

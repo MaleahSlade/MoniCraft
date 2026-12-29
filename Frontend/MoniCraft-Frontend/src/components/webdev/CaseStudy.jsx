@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { NEWSLETTER_PATH } from '../newsletter/constants';
 import Paragraphs from '../common/Paragraphs';
 import Blocks from '../common/Blocks';
+import EditSection from '../common/EditSection';
 import { splitFoldOut } from '../../utils/projectBlocks';
 import { splitTagLine } from '../../utils/tagLine';
 import './CaseStudy.css';
@@ -48,7 +49,7 @@ function Part({ title, text, number, prompt }) {
 }
 
 // The layout every Web Development project page uses
-export default function CaseStudy({ project, backLink, ownerTools }) {
+export default function CaseStudy({ project, backLink, ownerTools, onEdit }) {
   // ownerTools is only passed to the Site Owner
   const owner = Boolean(ownerTools);
   const study = project.caseStudy ?? {};
@@ -70,6 +71,13 @@ export default function CaseStudy({ project, backLink, ownerTools }) {
 
   const saved = (study.iterations ?? []).filter((i) => i.feedback || i.change);
   const iterations = owner && saved.length === 0 ? [{}] : saved;
+
+  const heading = (title, id) => (
+    <div className="case-heading">
+      <h2>{title}</h2>
+      <EditSection id={id} name={title} onEdit={onEdit} />
+    </div>
+  );
 
   // Cream background for case study pages (see CaseStudy.css)
   useEffect(() => {
@@ -118,10 +126,11 @@ export default function CaseStudy({ project, backLink, ownerTools }) {
           ))}
         </dl>
       )}
+      {facts.length > 0 && <EditSection id="facts" name="facts bar" label="Edit facts bar" onEdit={onEdit} />}
 
       {(study.problem || owner) && (
       <section>
-          <h2>The Problem</h2>
+          {heading('The Problem', 'problem')}
           {study.problem ? (
             <Paragraphs text={study.problem} />
           ) : (
@@ -135,14 +144,14 @@ export default function CaseStudy({ project, backLink, ownerTools }) {
 
       {main.trim() && (
         <section>
-          <h2>About the Project</h2>
+          {heading('About the Project', 'about')}
           <Blocks text={main} />
         </section>
       )}
 
       {iterations.length > 0 && (
       <section>
-          <h2>Feedback and Changes</h2>
+          {heading('Feedback and Changes', 'feedback')}
           {iterations.map((item, i) => (
             <div className="case-columns" key={i}>
               <Part title="What they said or struggled with" text={item.feedback} number={2} prompt={owner ? "Something they struggled with, in their words if you have them" : undefined} />
@@ -154,7 +163,7 @@ export default function CaseStudy({ project, backLink, ownerTools }) {
 
       {(owner || study.challenge || study.tried || study.fix) && (
       <section>
-          <h2>The Hardest Part</h2>
+          {heading('The Hardest Part', 'hardest')}
           <div className="case-columns">
             <Part title="What went wrong" text={study.challenge} number={3} prompt={owner ? "The thing that was hardest to get working" : undefined} />
             <Part title="What I tried" text={study.tried} number={3} prompt={owner ? "Your attempts, including any that missed" : undefined} />
@@ -164,8 +173,11 @@ export default function CaseStudy({ project, backLink, ownerTools }) {
       )}
 
       {others.length > 0 && (
-        <section className="case-gallery">
-          {others.map((s, i) => <Figure key={i} {...s} />)}
+        <section className="case-gallery-section">
+          <EditSection id="images" name="images" label="Edit images" onEdit={onEdit} />
+          <div className="case-gallery">
+            {others.map((s, i) => <Figure key={i} {...s} />)}
+          </div>
         </section>
       )}
 
@@ -178,7 +190,7 @@ export default function CaseStudy({ project, backLink, ownerTools }) {
 
       {(owner || study.quote || study.outcome || study.next) && (
       <section>
-          <h2>The Result</h2>
+          {heading('The Result', 'result')}
           {study.quote && (
             <figure className="case-quote">
               <blockquote>{study.quote}</blockquote>

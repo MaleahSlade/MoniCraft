@@ -1,19 +1,22 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Preview } from '../graphic/PcappEditor';
+import './ProjectPageForm.css';
 
-// Optional case study boxes for Web Development projects
-const STUDY_FIELDS = {
-  heroImage: 'Top image URL (leave empty to use the card thumbnail)',
+// Case study boxes for Web Development projects, named as their headings on the page
+const STUDY_LABELS = {
+  heroImage: 'Top picture link (leave empty to use the card thumbnail)',
   role: 'My role',
   collaborator: 'Collaborator',
   problem: 'The problem you were solving',
-  challenge: 'Hardest part: what went wrong',
-  tried: 'Hardest part: what I tried',
-  fix: 'Hardest part: what fixed it',
+  challenge: 'What went wrong',
+  tried: 'What I tried',
+  fix: 'What fixed it',
   quote: 'Quote from a user or tester',
-  quoteBy: 'Client name (who said the quote)',
+  quoteBy: 'Who said it (client name)',
   outcome: 'What happened',
   next: 'What is next',
 };
+const STUDY_SHORT = ['heroImage', 'role', 'collaborator', 'quoteBy'];
 
 const STUDY_HINTS = {
   problem: 'What you wanted to solve, in one or two sentences. What was your user finding hard, and why did the existing options not work for them?',
@@ -37,7 +40,8 @@ const GRAPHIC_FIELDS = {
 };
 const SHORT_FIELDS = ['client', 'role', 'quoteBy'];
 
-export default function ProjectPageForm({ project, onSave, onCancel, saving, error }) {
+// startAt is the section to open first, so an Edit button on the page can lead straight to it
+export default function ProjectPageForm({ project, startAt = 'top', onSave, onCancel, saving, error }) {
   const nextKey = useRef(0);
   const newBlock = (s = {}) => ({
     key: nextKey.current++,
@@ -59,7 +63,7 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
   );
 
   const [study, setStudy] = useState(() => ({
-    ...Object.fromEntries(Object.keys(STUDY_FIELDS).map((f) => [f, project.caseStudy?.[f] ?? ''])),
+    ...Object.fromEntries(Object.keys(STUDY_LABELS).map((f) => [f, project.caseStudy?.[f] ?? ''])),
     iterations: (project.caseStudy?.iterations ?? []).map((i) => ({
       feedback: i.feedback ?? '',
       change: i.change ?? '',
@@ -83,14 +87,45 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
   const changeBlock = (key, field, value) =>
     setBlocks(blocks.map((b) => (b.key === key ? { ...b, [field]: value } : b)));
 
-  const moveUp = (i) => {
+  const move = (i, by) => {
     const next = [...blocks];
-    [next[i - 1], next[i]] = [next[i], next[i - 1]];
+    [next[i], next[i + by]] = [next[i + by], next[i]];
     setBlocks(next);
   };
 
+  const [current, setCurrent] = useState(startAt);
+  const [problem, setProblem] = useState('');
+
+  const snapshot = JSON.stringify({ form, study, graphic, blocks: blocks.map(({ image, title, text, link }) => [image, title, text, link]) });
+  const [initial] = useState(snapshot);
+  const dirty = snapshot !== initial;
+
+  const cancel = () => {
+    if (!dirty || window.confirm('Leave without saving your changes?')) onCancel();
+  };
+
+  // The top bar sits under the site's navigation bar
+  const [navHeight, setNavHeight] = useState(0);
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+    const nav = document.querySelector('.navbar');
+    if (!nav) return undefined;
+    const watch = new ResizeObserver(() => setNavHeight(nav.offsetHeight));
+    watch.observe(nav);
+    return () => watch.disconnect();
+  }, []);
+
   const handleSubmit = (e) => {
     e.preventDefault();
+    setProblem('');
+    // A missing or bad entry may be in a section that is not showing, so go to it first
+    const bad = e.currentTarget.querySelector('input:invalid, textarea:invalid');
+    if (bad) {
+      setCurrent(bad.closest('[data-section]').dataset.section);
+      setProblem('Check the highlighted box.');
+      requestAnimationFrame(() => bad.reportValidity());
+      return;
+    }
     // Blocks left completely empty are not saved
     const sections = blocks
       .map(({ image, title, text, link }) => ({ image, title, text, link }))
@@ -100,166 +135,300 @@ export default function ProjectPageForm({ project, onSave, onCancel, saving, err
     onSave({ ...form, sections, caseStudy, graphic: isGraphic ? graphic : undefined });
   };
 
-  return (
-    <form className="project-page-form" onSubmit={handleSubmit}>
-      <h1>Edit project page</h1>
+  const isWebdev = project.category === 'webdev';
 
+  const formBox = (name, label, { rows, ...props } = {}) => {
+    const shared = { name, value: form[name], onChange: handleChange, ...props };
+    return (
       <label>
-        Title
-        <input name="projectTitle" value={form.projectTitle} onChange={handleChange} />
+        {label}
+        {rows ? <textarea rows={rows} {...shared} /> : <input {...shared} />}
       </label>
+    );
+  };
 
-      <label>
-        Short summary (also shown on the overview card)
-        {isGraphic && '. A line such as "What I made: Flyer, Logo" lists what you made.'}
-        <textarea
-          name="projectDescription"
-          value={form.projectDescription}
-          onChange={handleChange}
-          rows={3}
-          required
+  const studyBox = (field) => (
+    <label key={field}>
+      {STUDY_LABELS[field]}
+      {STUDY_SHORT.includes(field) ? (
+        <input
+          type={field === 'heroImage' ? 'url' : 'text'}
+          value={study[field]}
+          onChange={(e) => setStudy({ ...study, [field]: e.target.value })}
         />
-      </label>
-
-      <label>
-        {isGraphic ? 'The purpose' : 'Project description'}
+      ) : (
         <textarea
-          name="pageDescription"
-          value={form.pageDescription}
-          onChange={handleChange}
-          rows={8}
+          rows={4}
+          placeholder={STUDY_HINTS[field]}
+          value={study[field]}
+          onChange={(e) => setStudy({ ...study, [field]: e.target.value })}
         />
+      )}
+    </label>
+  );
+
+  const graphicBox = (field) => {
+    const [label, hint] = GRAPHIC_FIELDS[field];
+    const props = {
+      value: graphic[field],
+      placeholder: hint,
+      onChange: (e) => setGraphic({ ...graphic, [field]: e.target.value }),
+    };
+    return (
+      <label key={field}>
+        {label}
+        {SHORT_FIELDS.includes(field) ? <input {...props} /> : <textarea rows={5} {...props} />}
       </label>
+    );
+  };
 
-      {!project.newsletter && (
-        <label>
-          Live project link {project.category === 'webdev' ? '' : '(optional)'}
-          <input
-            type="url"
-            name="projectUrl"
-            value={form.projectUrl}
-            onChange={handleChange}
-            required={project.category === 'webdev'}
-          />
-        </label>
-      )}
+  const formatting = (
+    <p>
+      Start a line with * for a bullet or 1. for a step. End a short line with : for a heading. A
+      line of dashes (-----) folds away everything below it.
+    </p>
+  );
 
-      <label>
-        Repository link (optional)
-        <input type="url" name="repoUrl" value={form.repoUrl} onChange={handleChange} />
-      </label>
+  const used = blocks.filter((b) => b.image.trim() || b.title.trim() || b.text.trim()).length;
 
-      {project.category === 'webdev' && (
-        <fieldset>
-          <legend>Case study (optional, empty boxes are not shown)</legend>
-          <p>
-            In the project description, start a line with * for a bullet or 1. for a step. End a
-            short line with : for a heading. A line of dashes (-----) folds away everything below it.
-          </p>
-          {Object.entries(STUDY_FIELDS).map(([field, label]) => (
-            <label key={field}>
-              {label}
-              {field === 'heroImage' || field === 'role' || field === 'collaborator' || field === 'quoteBy' ? (
-                <input
-                  type={field === 'heroImage' ? 'url' : 'text'}
-                  value={study[field]}
-                  onChange={(e) => setStudy({ ...study, [field]: e.target.value })}
-                />
-              ) : (
-                <textarea
-                  rows={3}
-                  placeholder={STUDY_HINTS[field]}
-                  value={study[field]}
-                  onChange={(e) => setStudy({ ...study, [field]: e.target.value })}
-                />
-              )}
-            </label>
-          ))}
-          {iterations.map((item, i) => (
-            <div key={i}>
-              <label>
-                Feedback {i + 1}
-                <textarea rows={2} placeholder="Something they struggled with, in their words if you have them" value={item.feedback} onChange={(e) => changeIteration(i, 'feedback', e.target.value)} />
-              </label>
-              <label>
-                What I changed
-                <textarea rows={2} placeholder="The change you made, and whether it helped" value={item.change} onChange={(e) => changeIteration(i, 'change', e.target.value)} />
-              </label>
-            </div>
-          ))}
-          <button
-            type="button"
-            onClick={() => setStudy({ ...study, iterations: [...iterations, { feedback: '', change: '' }] })}
-          >
-            Add feedback and change
-          </button>
-        </fieldset>
-      )}
-
-      {isGraphic && (
-        <fieldset>
-          <legend>Project story (optional, empty boxes are not shown to visitors)</legend>
-          {Object.entries(GRAPHIC_FIELDS).map(([field, [label, hint]]) => {
-            const props = {
-              value: graphic[field],
-              placeholder: hint,
-              onChange: (e) => setGraphic({ ...graphic, [field]: e.target.value }),
-            };
-            return (
-              <label key={field}>
-                {label}
-                {SHORT_FIELDS.includes(field) ? <input {...props} /> : <textarea rows={3} {...props} />}
-              </label>
-            );
-          })}
-        </fieldset>
-      )}
-
-      {blocks.map((b, i) => (
-        <fieldset key={b.key}>
-          <legend>Image block {i + 1}</legend>
-          <label>
-            Image URL
-            <input type="url" value={b.image} onChange={(e) => changeBlock(b.key, 'image', e.target.value)} />
-          </label>
-          <label>
-            Image title
-            <input value={b.title} onChange={(e) => changeBlock(b.key, 'title', e.target.value)} />
-          </label>
-          <label>
-            Text
-            <textarea value={b.text} rows={4} onChange={(e) => changeBlock(b.key, 'text', e.target.value)} />
-          </label>
-          {isGraphic && (
+  const imageBlocks = (
+    <>
+      <div className="pcapp-rows">
+        {blocks.map((b, i) => (
+          <div className="pcapp-item" key={b.key}>
+            <strong>Image block {i + 1}</strong>
+            {b.image && <Preview value={b.image} />}
             <label>
-              Link when clicked (optional, leave empty to open the full-size image)
-              <input type="url" value={b.link} onChange={(e) => changeBlock(b.key, 'link', e.target.value)} />
+              Image link
+              <input type="url" value={b.image} onChange={(e) => changeBlock(b.key, 'image', e.target.value)} />
             </label>
-          )}
-          <div className="form-actions">
-            {i > 0 && (
-              <button type="button" onClick={() => moveUp(i)}>Move up</button>
+            <label>
+              Image title
+              <input value={b.title} onChange={(e) => changeBlock(b.key, 'title', e.target.value)} />
+            </label>
+            <label>
+              Text
+              <textarea value={b.text} rows={4} onChange={(e) => changeBlock(b.key, 'text', e.target.value)} />
+            </label>
+            {isGraphic && (
+              <label>
+                Link when clicked (optional, leave empty to open the full-size image)
+                <input type="url" value={b.link} onChange={(e) => changeBlock(b.key, 'link', e.target.value)} />
+              </label>
             )}
-            <button type="button" onClick={() => setBlocks(blocks.filter((x) => x.key !== b.key))}>
-              Remove block
-            </button>
+            <div className="pcapp-item-tools">
+              <button type="button" aria-label={`Move image block ${i + 1} earlier`} disabled={i === 0} onClick={() => move(i, -1)}>
+                ↑
+              </button>
+              <button type="button" aria-label={`Move image block ${i + 1} later`} disabled={i === blocks.length - 1} onClick={() => move(i, 1)}>
+                ↓
+              </button>
+              <button type="button" className="pcapp-remove" onClick={() => setBlocks(blocks.filter((x) => x.key !== b.key))}>
+                Remove
+              </button>
+            </div>
           </div>
-        </fieldset>
-      ))}
-
-      <button type="button" onClick={() => setBlocks([...blocks, newBlock()])}>
+        ))}
+      </div>
+      <button type="button" className="pcapp-add" onClick={() => setBlocks([...blocks, newBlock()])}>
         Add image block
       </button>
+    </>
+  );
 
-      {error && <p role="alert" className="form-error">{error}</p>}
+  const anyText = (...values) => values.some((value) => value.trim());
 
-      <div className="form-actions">
-        <button type="submit" disabled={saving}>
+  const top = {
+    id: 'top',
+    name: 'Top of the page',
+    filled: true,
+    body: (
+      <>
+        {formBox('projectTitle', 'Title')}
+        {formBox('projectDescription', 'Short summary (also shown on the overview card)', { rows: 4, required: true })}
+        <p>
+          {isWebdev
+            ? 'A line such as "Tech Stack: React, Node.js" shows as "Built with" in the facts bar.'
+            : 'A line such as "What I made: Flyer, Logo" shows as "What I made" in the facts bar.'}
+        </p>
+        {!project.newsletter &&
+          formBox('projectUrl', isWebdev ? 'Live project link' : 'Live project link (optional)', {
+            type: 'url',
+            required: isWebdev,
+          })}
+        {formBox('repoUrl', 'Repository link (optional)', { type: 'url' })}
+        {isWebdev && studyBox('heroImage')}
+        <p>The card thumbnail is changed in Manage Projects.</p>
+      </>
+    ),
+  };
+
+  // In the order the headings appear on the page
+  const sections = isWebdev
+    ? [
+        top,
+        {
+          id: 'facts',
+          name: 'Facts bar',
+          filled: anyText(study.role, study.collaborator),
+          body: (
+            <>
+              {studyBox('role')}
+              {studyBox('collaborator')}
+              <p>
+                "Built with" comes from the Tech Stack line under Top of the page. "Skills" comes
+                from a "Skills demonstrated:" line under About the Project.
+              </p>
+            </>
+          ),
+        },
+        { id: 'problem', name: 'The Problem', filled: anyText(study.problem), body: studyBox('problem') },
+        {
+          id: 'about',
+          name: 'About the Project',
+          filled: anyText(form.pageDescription),
+          body: (
+            <>
+              {formatting}
+              {formBox('pageDescription', 'Project description', { rows: 18 })}
+            </>
+          ),
+        },
+        {
+          id: 'feedback',
+          name: 'Feedback and Changes',
+          filled: iterations.some((item) => anyText(item.feedback, item.change)),
+          body: (
+            <>
+              <div className="pcapp-rows">
+                {iterations.map((item, i) => (
+                  <div className="pcapp-item" key={i}>
+                    <label>
+                      What they said or struggled with
+                      <textarea rows={3} placeholder="Something they struggled with, in their words if you have them" value={item.feedback} onChange={(e) => changeIteration(i, 'feedback', e.target.value)} />
+                    </label>
+                    <label>
+                      What I changed
+                      <textarea rows={3} placeholder="The change you made, and whether it helped" value={item.change} onChange={(e) => changeIteration(i, 'change', e.target.value)} />
+                    </label>
+                  </div>
+                ))}
+              </div>
+              <button type="button" className="pcapp-add" onClick={() => setStudy({ ...study, iterations: [...iterations, { feedback: '', change: '' }] })}>
+                Add feedback and change
+              </button>
+            </>
+          ),
+        },
+        {
+          id: 'hardest',
+          name: 'The Hardest Part',
+          filled: anyText(study.challenge, study.tried, study.fix),
+          body: ['challenge', 'tried', 'fix'].map(studyBox),
+        },
+        {
+          id: 'images',
+          name: 'Images',
+          count: used,
+          body: (
+            <>
+              <p>The picture at the top is set under Top of the page. Blocks without a picture link are not shown.</p>
+              {imageBlocks}
+            </>
+          ),
+        },
+        {
+          id: 'result',
+          name: 'The Result',
+          filled: anyText(study.quote, study.quoteBy, study.outcome, study.next),
+          body: ['quote', 'quoteBy', 'outcome', 'next'].map(studyBox),
+        },
+      ]
+    : [
+        top,
+        { id: 'facts', name: 'Facts bar', filled: anyText(graphic.client, graphic.role), body: ['client', 'role'].map(graphicBox) },
+        {
+          id: 'purpose',
+          name: 'The purpose',
+          filled: anyText(form.pageDescription),
+          body: (
+            <>
+              {formatting}
+              {formBox('pageDescription', 'The purpose', { rows: 14 })}
+            </>
+          ),
+        },
+        {
+          id: 'process',
+          name: 'How I made it',
+          filled: anyText(graphic.process),
+          body: (
+            <>
+              {formatting}
+              {graphicBox('process')}
+            </>
+          ),
+        },
+        {
+          id: 'images',
+          name: 'The work',
+          count: used,
+          body: (
+            <>
+              <p>
+                The large main picture is the card thumbnail. A block with words but no picture
+                shows as its own heading under How I made it.
+              </p>
+              {imageBlocks}
+            </>
+          ),
+        },
+        {
+          id: 'feedback',
+          name: 'Client feedback',
+          filled: anyText(graphic.quote, graphic.quoteBy, graphic.request, graphic.response),
+          body: ['quote', 'quoteBy', 'request', 'response'].map(graphicBox),
+        },
+      ];
+
+  return (
+    <form className="project-page-form pcapp-editor" onSubmit={handleSubmit} noValidate style={{ '--nav': `${navHeight}px` }}>
+      <div className="pcapp-bar">
+        <h1>Edit project page</h1>
+        <span role="status">{dirty ? 'Unsaved changes' : ''}</span>
+        <button type="button" onClick={cancel} disabled={saving}>Cancel</button>
+        <button type="submit" className="pcapp-save" disabled={saving}>
           {saving ? 'Saving...' : 'Save page'}
         </button>
-        <button type="button" onClick={onCancel} disabled={saving}>
-          Cancel
-        </button>
+        {(problem || error) && <p role="alert">{problem || error}</p>}
+      </div>
+
+      <div className="pcapp-layout">
+        <nav className="pcapp-side" aria-label="Page sections">
+          {sections.map(({ id, name, filled, count }) => (
+            <button type="button" key={id} aria-pressed={current === id} onClick={() => setCurrent(id)}>
+              <span>{name}</span>
+              <small>{count ?? (filled ? '' : 'Empty')}</small>
+            </button>
+          ))}
+        </nav>
+        <label className="pcapp-pick">
+          Section
+          <select value={current} onChange={(e) => setCurrent(e.target.value)}>
+            {sections.map(({ id, name }) => (
+              <option key={id} value={id}>{name}</option>
+            ))}
+          </select>
+        </label>
+
+        <div className="pcapp-panels">
+          {sections.map(({ id, name, body }) => (
+            <section className="pcapp-panel" key={id} data-section={id} hidden={current !== id}>
+              <h2>{name}</h2>
+              {body}
+            </section>
+          ))}
+        </div>
       </div>
     </form>
   );

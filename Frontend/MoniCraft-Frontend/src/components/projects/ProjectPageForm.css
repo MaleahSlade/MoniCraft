@@ -1,0 +1,2 @@
+/* The project page editor shares its layout with the PCAPP editor (PcappEditor.css) */
+.project-page:has(.pcapp-editor) { max-width: 1240px; }

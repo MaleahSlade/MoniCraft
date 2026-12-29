@@ -19,17 +19,23 @@ The home page is a brownstone at night, full of confused neighbors. Pull the lev
 
 ### For visitors
 - **Animated home page:** layered, hand-drawn brownstone art with a lever, flickering windows, streetlights and speech bubbles. Phones show the three people; larger screens add the dog and cat.
-- **Web Development and Graphic Design pages:** a short introduction, a featured project banner, a grid of more work, and the toolkit. The Web Development banner shows the first project in your order; the Graphic Design banner always shows the PCAPP case study.
+- **Web Development and Graphic Design pages:** a short introduction, a featured project banner, a grid of more work, and the toolkit, plus how I build or design. The Web Development banner shows the first project in your order; the Graphic Design banner always shows the PCAPP case study.
 - **Project pages:** web projects read as case studies (problem, feedback and changes, hardest part, result). Design projects show the purpose, the process, the linked work and client feedback.
+- **PCAPP case study:** a public affairs campaign with its chapters, social media feeds, a behind-the-shot photo and more photos and videos.
+- **Fine Art page:** charcoal, collage and mixed media pieces in picture frames, with category filters and a large view (arrow keys and Escape work).
 - **MS 447 Weekly PTA Newsletter:** an inbox-style reader at `/newsletter/ms447`.
-- **About Me page** with testimonials.
-- Sign up and log in with email and password, or with GitHub. Logged-in users can add testimonials and edit or delete their own.
+- **About Me page** with testimonials, and buttons to view or download the resume.
+- Sign up and log in with email and password, or with GitHub, and reset a forgotten password by email. Logged-in users can add a testimonial under their name and edit or delete it. New and edited testimonials appear after the Site Owner approves them.
 
 ### For the Site Owner 👑
-- Add, edit and delete projects, and fill in each project page. Empty sections stay hidden from visitors.
+- Add, edit, reorder and delete projects.
+- Fill in each project page one section at a time, with an **Edit** button beside each section on the page. Empty sections stay hidden from visitors.
+- Edit the PCAPP case study, adding photos and videos as links.
+- Add, edit, reorder and delete Fine Art pieces by uploading a picture or pasting a link.
+- Upload, replace or remove the resume.
 - Write, save drafts of and publish newsletter issues.
 - Edit the home text, About Me page, section headings and descriptions, and footer.
-- Edit or remove users, and manage any testimonial.
+- Edit or remove users, and approve or delete testimonials.
 
 ### Accessibility ♿
 - A page-specific browser tab title
@@ -42,8 +48,8 @@ Much of the text is editable on the site. Some things still live in the code: th
 
 ## 🧰 Tech Stack
 
-- **Frontend:** React 19, Vite, React Router 7, Axios
-- **Backend:** Node.js, Express 5, Mongoose
+- **Frontend:** React 19, Vite, React Router 7, Axios, heic-to (converts HEIC photos)
+- **Backend:** Node.js, Express 5, Mongoose, Nodemailer (password reset email)
 - **Database:** MongoDB Atlas
 - **Auth:** JSON Web Tokens (JWT), bcrypt password hashing, GitHub OAuth through Passport
 - **Hosting:** Render (backend), Vercel (frontend)
@@ -56,10 +62,11 @@ The frontend is what visitors see (the storefront). The backend is the stockroom
 MoniCraft/
 ├── Backend/
 │   ├── config/        passport (GitHub OAuth) setup
-│   ├── models/        User, Project, Testimonial, NewsletterIssue,
-│   │                  HomeContent, AboutContent, FooterContent, SectionContent
+│   ├── models/        User, Project, Testimonial, NewsletterIssue, PcappPage,
+│   │                  ArtPiece, ArtImage, Resume, HomeContent, AboutContent,
+│   │                  FooterContent, SectionContent
 │   ├── routes/        API route files
-│   ├── utils/         auth helpers (JWT, Site Owner check)
+│   ├── utils/         auth helpers (JWT, Site Owner check) and mailer
 │   └── server.js
 └── Frontend/MoniCraft-Frontend/
     ├── src/           api, assets, components, constants, context,
@@ -104,6 +111,12 @@ Open `Backend/.env` and fill in your own values. This file is your secret recipe
 | `GITHUB_CALLBACK_URL` | `http://localhost:3001/api/users/auth/github/callback` |
 | `CLIENT_URL` | The frontend address(es) allowed to talk to the API. Separate several with commas. Locally: `http://localhost:5173` |
 | `CLIENT_REDIRECT_URL` | Where GitHub login sends you afterward. Locally: `http://localhost:5173/auth/callback` |
+| `GMAIL_USER` | The Gmail address that sends password reset emails |
+| `GMAIL_APP_PASSWORD` | A Gmail app password for that address, never your normal password |
+| `SITE_URL` | The website the reset link opens. Locally: `http://localhost:5173` |
+| `TRUST_PROXY_HOPS` | Optional. How many proxies sit in front of the API, for rate limiting. Defaults to 3 on Render and 0 elsewhere. |
+
+The GitHub values are optional (the server runs without them, with GitHub login off). The Gmail values are only needed for password reset. Some hosts block email ports on free plans.
 
 Start the server:
 
@@ -180,17 +193,19 @@ Protected routes need this header: `Authorization: Bearer <token>`. You get a to
 
 | Method | Endpoint | Access | What it does |
 | --- | --- | --- | --- |
-| POST | `/api/users/register` | 🌍 Public | Create an account. Body: `username`, `email`, `password` (min 8 characters). Returns a token and the user. |
+| POST | `/api/users/register` | 🌍 Public | Create an account. Body: `firstName`, `lastName`, `username`, `email`, `password` (min 8 characters). Returns a token and the user. |
 | POST | `/api/users/login` | 🌍 Public | Log in. Body: `email`, `password`. Returns a token and the user. |
+| POST | `/api/users/forgot-password` | 🌍 Public | Email a reset link. Body: `email`. The answer is the same whether or not the account exists. |
+| POST | `/api/users/reset-password` | 🌍 Public | Set a new password. Body: `token`, `password`. The link works once and expires after 30 minutes. |
 | GET | `/api/users/me` | 🔑 User | Get the user you're logged in as. |
 | GET | `/api/users/auth/github` | 🌍 Public | Starts GitHub login (sends you to GitHub). |
 | GET | `/api/users/auth/github/callback` | 🌍 Public | GitHub sends you back here, then you're redirected to the frontend with a token. |
 | GET | `/api/users/auth/failure` | 🌍 Public | What you get when GitHub login fails (401). |
-| GET | `/api/users` | 👑 Owner | List all users (username, email, classification). |
-| PUT | `/api/users/:id` | 👑 Owner | Edit a user's `username` or `email`. |
+| GET | `/api/users` | 👑 Owner | List all users (names, username, email, classification). |
+| PUT | `/api/users/:id` | 👑 Owner | Edit a user's `firstName`, `lastName`, `username` or `email`. |
 | DELETE | `/api/users/:id` | 👑 Owner | Delete a user and their testimonials. You can't delete your own account. |
 
-Register and login are rate limited (10 attempts per IP every 15 minutes), so no spamming the door. 🚪
+Register, login and reset-password share a limit of 10 attempts per IP every 15 minutes, and forgot-password allows 5, so no spamming the door. 🚪
 
 ### 🖼️ Projects: `/api/projects`
 
@@ -208,8 +223,9 @@ A project needs a `category` (`webdev` or `graphicart`) and a `projectThumbnail`
 
 | Method | Endpoint | Access | What it does |
 | --- | --- | --- | --- |
-| GET | `/api/projects` | 🌍 Public | List projects, newest first. Filter with `?category=webdev` or `?category=graphicart`. |
+| GET | `/api/projects` | 🌍 Public | List projects in the owner's order (new ones first). Filter with `?category=webdev` or `?category=graphicart`. |
 | GET | `/api/projects/:id` | 🌍 Public | Get one project. |
+| PUT | `/api/projects/order` | 👑 Owner | Save the order. Body: `ids`. |
 | POST | `/api/projects` | 👑 Owner | Create a project. |
 | PUT | `/api/projects/:id` | 👑 Owner | Update a project. |
 | DELETE | `/api/projects/:id` | 👑 Owner | Delete a project. |
@@ -218,8 +234,11 @@ A project needs a `category` (`webdev` or `graphicart`) and a `projectThumbnail`
 
 | Method | Endpoint | Access | What it does |
 | --- | --- | --- | --- |
-| GET | `/api/testimonials` | 🌍 Public | List all testimonials with their authors. |
-| POST | `/api/testimonials` | 🔑 User | Add a testimonial. Body: `testimonial`. Your name comes from your token, so no pretending to be someone else. |
+| GET | `/api/testimonials` | 🌍 Public | List approved testimonials with their authors. |
+| GET | `/api/testimonials/mine` | 🔑 User | Get your own, even while it is pending. |
+| GET | `/api/testimonials/all` | 👑 Owner | List all, pending included. |
+| PUT | `/api/testimonials/:id/approve` | 👑 Owner | Approve one. Body: the `testimonial` text you read. |
+| POST | `/api/testimonials` | 🔑 User | Add a testimonial. Body: `testimonial`, plus `firstName` and `lastName` if your account has none. Your account comes from your token, so no pretending to be someone else. |
 | PUT | `/api/testimonials/:id` | ✍️ Author or 👑 Owner | Edit a testimonial's text. |
 | DELETE | `/api/testimonials/:id` | ✍️ Author or 👑 Owner | Delete a testimonial. |
 
@@ -236,6 +255,31 @@ A project needs a `category` (`webdev` or `graphicart`) and a `projectThumbnail`
 | --- | --- | --- | --- |
 | GET | `/api/about` | 🌍 Public | Get the `title`, `subtitle`, `body` and `photo`. Null means use the default. |
 | PUT | `/api/about` | 👑 Owner | Save the About Me page. Max lengths: title 80, subtitle 100, body 10,000. |
+| GET | `/api/about/resume/info` | 🌍 Public | The resume's file name and type (null if none). |
+| GET | `/api/about/resume` | 🌍 Public | View the resume. Add `?download=1` to save it. |
+| PUT | `/api/about/resume?name=file.pdf` | 👑 Owner | Upload a PDF, DOC, DOCX, JPEG or PNG (up to 5 MB). |
+| DELETE | `/api/about/resume` | 👑 Owner | Remove the resume. |
+
+### 🎨 Fine Art: `/api/art`
+
+A piece needs a `category` (`charcoal`, `collage` or `mixedmedia`) and an `image`. `title` and `caption` are optional.
+
+| Method | Endpoint | Access | What it does |
+| --- | --- | --- | --- |
+| GET | `/api/art` | 🌍 Public | List pieces. |
+| GET | `/api/art/images/:id` | 🌍 Public | Get an uploaded picture. |
+| POST | `/api/art/images` | 👑 Owner | Upload a JPEG or PNG (up to 5 MB). |
+| POST | `/api/art` | 👑 Owner | Add a piece. |
+| PUT | `/api/art/order` | 👑 Owner | Save the order. Body: `ids`. |
+| PUT | `/api/art/:id` | 👑 Owner | Update a piece. |
+| DELETE | `/api/art/:id` | 👑 Owner | Delete a piece. |
+
+### 📋 PCAPP case study: `/api/pcapp`
+
+| Method | Endpoint | Access | What it does |
+| --- | --- | --- | --- |
+| GET | `/api/pcapp` | 🌍 Public | Get the saved page (`content` is null until first saved). |
+| PUT | `/api/pcapp` | 👑 Owner | Save the page. Pictures and videos are links. |
 
 ### 📰 Newsletter: `/api/newsletter`
 
@@ -262,13 +306,13 @@ Pasted newsletter code is shown in a sandboxed frame: scripts don't run, and lin
 
 ### 🏷️ Section headings: `/api/sections`
 
-`:section` is either `webdev` or `graphicart`.
+`:section` is `webdev`, `graphicart` or `fineart`.
 
 | Method | Endpoint | Access | What it does |
 | --- | --- | --- | --- |
 | GET | `/api/sections/:section` | 🌍 Public | Get a section's custom `title` and `description` (null means use the default). |
-| PUT | `/api/sections/:section` | 👑 Owner | Save a custom title and description. |
-| DELETE | `/api/sections/:section` | 👑 Owner | Remove the custom text and go back to the default. |
+| PUT | `/api/sections/:section` | 👑 Owner | Save a custom title, description or both. |
+| DELETE | `/api/sections/:section` | 👑 Owner | Remove the custom description and go back to the default. |
 
 ### 🚦 Common responses
 

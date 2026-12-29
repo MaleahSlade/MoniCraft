@@ -16,6 +16,10 @@ import cors from 'cors';
 
 const app = express();
 
+// Render puts proxies in front of the server. Without this, every visitor looks like the
+// same address and shares one login limit. Render's chain is 3 long; none when run locally
+app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS ?? (process.env.RENDER ? 3 : 0)));
+
 app.use(passport.initialize());
 // CLIENT_URL can list several sites, separated by commas
 const allowedOrigins = (process.env.CLIENT_URL || '')

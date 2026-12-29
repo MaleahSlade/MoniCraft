@@ -3,7 +3,7 @@ import express from 'express';
 import { sendMail } from '../utils/mailer.js';
 import User from '../models/User.js';
 import Testimonial from '../models/Testimonial.js';
-import passport from '../config/passport.js';
+import passport, { githubEnabled } from '../config/passport.js';
 import { signToken, authMiddleware, requireOwner } from '../utils/auth.js';
 //Rate limiting stops someone from guessing by trying thousands of times.
 import rateLimit from 'express-rate-limit';
@@ -158,6 +158,11 @@ router.get('/me', authMiddleware, async (req, res) => {
 });
 
 // GitHub login
+router.use('/auth/github', (req, res, next) => {
+  if (githubEnabled) return next();
+  res.status(404).json({ message: 'GitHub login is not set up.' });
+});
+
 router.get('/auth/github', passport.authenticate('github', { session: false }));
 
 router.get(

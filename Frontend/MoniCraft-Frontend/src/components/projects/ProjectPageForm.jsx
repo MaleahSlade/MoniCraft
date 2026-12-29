@@ -76,6 +76,11 @@ export default function ProjectPageForm({ project, startAt = 'top', onSave, onCa
   );
   const changeIdea = (index, field, value) =>
     setIdeas(ideas.map((item, i) => (i === index ? { ...item, [field]: value } : item)));
+  const moveIdea = (i, by) => {
+    const next = [...ideas];
+    [next[i], next[i + by]] = [next[i + by], next[i]];
+    setIdeas(next);
+  };
   const [graphic, setGraphic] = useState(() =>
     Object.fromEntries(Object.keys(GRAPHIC_FIELDS).map((f) => [f, project.graphic?.[f] ?? '']))
   );
@@ -380,6 +385,12 @@ export default function ProjectPageForm({ project, startAt = 'top', onSave, onCa
                       <textarea rows={3} value={item.text} onChange={(e) => changeIdea(i, 'text', e.target.value)} />
                     </label>
                     <div className="pcapp-item-tools">
+                      <button type="button" aria-label={`Move idea ${i + 1} earlier`} disabled={i === 0} onClick={() => moveIdea(i, -1)}>
+                        ↑
+                      </button>
+                      <button type="button" aria-label={`Move idea ${i + 1} later`} disabled={i === ideas.length - 1} onClick={() => moveIdea(i, 1)}>
+                        ↓
+                      </button>
                       <button type="button" className="pcapp-remove" onClick={() => setIdeas(ideas.filter((_, n) => n !== i))}>
                         Remove
                       </button>

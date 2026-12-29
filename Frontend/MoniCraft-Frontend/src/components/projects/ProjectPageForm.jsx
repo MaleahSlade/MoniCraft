@@ -304,8 +304,8 @@ export default function ProjectPageForm({ project, startAt = 'top', onSave, onCa
                 {iterations.map((item, i) => (
                   <div className="pcapp-item" key={i}>
                     <label>
-                      What they said or struggled with
-                      <textarea rows={3} placeholder="Something they struggled with, in their words if you have them" value={item.feedback} onChange={(e) => changeIteration(i, 'feedback', e.target.value)} />
+                      What I Struggled With
+                      <textarea rows={3} placeholder="Something you struggled with" value={item.feedback} onChange={(e) => changeIteration(i, 'feedback', e.target.value)} />
                     </label>
                     <label>
                       What I changed

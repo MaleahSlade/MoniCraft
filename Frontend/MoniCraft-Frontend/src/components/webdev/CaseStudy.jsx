@@ -154,7 +154,7 @@ export default function CaseStudy({ project, backLink, ownerTools, onEdit }) {
           {heading('Feedback and Changes', 'feedback')}
           {iterations.map((item, i) => (
             <div className="case-columns" key={i}>
-              <Part title="What they said or struggled with" text={item.feedback} number={2} prompt={owner ? "Something they struggled with, in their words if you have them" : undefined} />
+              <Part title="What I Struggled With" text={item.feedback} number={2} prompt={owner ? "Something you struggled with" : undefined} />
               <Part title="What I changed" text={item.change} number={2} prompt={owner ? "The change you made, and whether it helped" : undefined} />
             </div>
           ))}

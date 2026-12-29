@@ -11,11 +11,11 @@ import './CaseStudy.css';
 // Only allow real web links (blocks things like javascript: URLs)
 const isWeb = (url) => /^https?:\/\//i.test(url || '');
 
-function Figure({ image, title, text, className }) {
+function Figure({ image, title, text, alt, className }) {
   return (
     <figure className={className}>
       <a href={image} target="_blank" rel="noopener noreferrer">
-        <img src={image} alt={title || 'Project screenshot'} />
+        <img src={image} alt={alt || title || 'Project screenshot'} />
       </a>
       {(title || text) && (
         <figcaption>
@@ -61,6 +61,12 @@ export default function CaseStudy({ project, backLink, ownerTools, onEdit }) {
   const heroUrl = [study.heroImage, project.projectThumbnail].find(isWeb);
   const hero = images.find((s) => s.image === heroUrl) ?? { image: heroUrl };
   const others = images.filter((s) => s.image !== heroUrl);
+
+  // "Emoti Do: Task Manager App" becomes "Emoti Do" in the heading
+  const shortName = project.projectTitle?.split(':')[0].trim() || 'This Project';
+  const ideasTitle = `Where I'd Take ${shortName} Next`;
+  const ideasIntro = project.nextSteps?.intro?.trim();
+  const ideas = project.nextSteps?.items ?? [];
 
   const facts = [
     ['My role', study.role],
@@ -202,6 +208,27 @@ export default function CaseStudy({ project, backLink, ownerTools, onEdit }) {
             <Part title="What happened" text={study.outcome} number={4} prompt={owner ? "What you saw: how long they used it, what they came back to, what improved" : undefined} />
             <Part title="What is next" text={study.next} number={4} prompt={owner ? "What they asked for next, or what you would change" : undefined} />
           </div>
+        </section>
+      )}
+
+      {(owner || ideasIntro || ideas.length > 0) && (
+        <section>
+          {heading(ideasTitle, 'next-steps')}
+          <Paragraphs text={ideasIntro} />
+          {ideas.length === 0 && !ideasIntro && owner && (
+            <Prompt number={5}>How you would improve this project, with mockups</Prompt>
+          )}
+          {ideas.length > 0 && (
+            <div className="case-gallery">
+              {ideas.map((idea, i) => (
+                <article className="case-part" key={i}>
+                  {isWeb(idea.image) && <Figure image={idea.image} alt={`Mockup: ${idea.title || ideasTitle}`} />}
+                  {idea.title && <h3>{idea.title}</h3>}
+                  <Paragraphs text={idea.text} />
+                </article>
+              ))}
+            </div>
+          )}
         </section>
       )}
 

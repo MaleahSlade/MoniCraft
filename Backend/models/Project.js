@@ -52,6 +52,11 @@ const projectSchema = new mongoose.Schema(
       request: { type: String, trim: true }, // what the client asked me to change
       response: { type: String, trim: true }, // what I did
     },
+    // Web development: ideas not built yet, shown at the bottom of the page (optional)
+    nextSteps: {
+      intro: { type: String, trim: true },
+      items: [sectionSchema],
+    },
     // Web development case study (all optional; empty parts are not shown)
     caseStudy: {
       heroImage: { type: String, trim: true }, // large image URL at the top

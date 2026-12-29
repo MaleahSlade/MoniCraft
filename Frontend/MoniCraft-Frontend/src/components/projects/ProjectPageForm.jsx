@@ -70,6 +70,12 @@ export default function ProjectPageForm({ project, startAt = 'top', onSave, onCa
     })),
   }));
   const isGraphic = project.category === 'graphicart';
+  const [ideasIntro, setIdeasIntro] = useState(project.nextSteps?.intro ?? '');
+  const [ideas, setIdeas] = useState(() =>
+    (project.nextSteps?.items ?? []).map((i) => ({ image: i.image ?? '', title: i.title ?? '', text: i.text ?? '' }))
+  );
+  const changeIdea = (index, field, value) =>
+    setIdeas(ideas.map((item, i) => (i === index ? { ...item, [field]: value } : item)));
   const [graphic, setGraphic] = useState(() =>
     Object.fromEntries(Object.keys(GRAPHIC_FIELDS).map((f) => [f, project.graphic?.[f] ?? '']))
   );
@@ -96,7 +102,7 @@ export default function ProjectPageForm({ project, startAt = 'top', onSave, onCa
   const [current, setCurrent] = useState(startAt);
   const [problem, setProblem] = useState('');
 
-  const snapshot = JSON.stringify({ form, study, graphic, blocks: blocks.map(({ image, title, text, link }) => [image, title, text, link]) });
+  const snapshot = JSON.stringify({ form, study, graphic, ideasIntro, ideas, blocks: blocks.map(({ image, title, text, link }) => [image, title, text, link]) });
   const [initial] = useState(snapshot);
   const dirty = snapshot !== initial;
 
@@ -132,7 +138,10 @@ export default function ProjectPageForm({ project, startAt = 'top', onSave, onCa
       .filter((b) => b.image.trim() || b.title.trim() || b.text.trim());
     const iterations = study.iterations.filter((i) => i.feedback.trim() || i.change.trim());
     const caseStudy = project.category === 'webdev' ? { ...study, iterations } : undefined;
-    onSave({ ...form, sections, caseStudy, graphic: isGraphic ? graphic : undefined });
+    const nextSteps = project.category === 'webdev'
+      ? { intro: ideasIntro, items: ideas.filter((i) => i.image.trim() || i.title.trim() || i.text.trim()) }
+      : undefined;
+    onSave({ ...form, sections, caseStudy, nextSteps, graphic: isGraphic ? graphic : undefined });
   };
 
   const isWebdev = project.category === 'webdev';
@@ -342,6 +351,47 @@ export default function ProjectPageForm({ project, startAt = 'top', onSave, onCa
           name: 'The Result',
           filled: anyText(study.quote, study.quoteBy, study.outcome, study.next),
           body: ['quote', 'quoteBy', 'outcome', 'next'].map(studyBox),
+        },
+        {
+          id: 'next-steps',
+          name: "Where I'd take it next",
+          filled: anyText(ideasIntro) || ideas.length > 0,
+          body: (
+            <>
+              <label>
+                Introduction
+                <textarea rows={3} placeholder="Say whether these are concepts or already built" value={ideasIntro} onChange={(e) => setIdeasIntro(e.target.value)} />
+              </label>
+              <div className="pcapp-rows">
+                {ideas.map((item, i) => (
+                  <div className="pcapp-item" key={i}>
+                    <strong>Idea {i + 1}</strong>
+                    {item.image && <Preview value={item.image} />}
+                    <label>
+                      Mockup image link
+                      <input type="url" value={item.image} onChange={(e) => changeIdea(i, 'image', e.target.value)} />
+                    </label>
+                    <label>
+                      Heading
+                      <input value={item.title} onChange={(e) => changeIdea(i, 'title', e.target.value)} />
+                    </label>
+                    <label>
+                      Text
+                      <textarea rows={3} value={item.text} onChange={(e) => changeIdea(i, 'text', e.target.value)} />
+                    </label>
+                    <div className="pcapp-item-tools">
+                      <button type="button" className="pcapp-remove" onClick={() => setIdeas(ideas.filter((_, n) => n !== i))}>
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <button type="button" className="pcapp-add" onClick={() => setIdeas([...ideas, { image: '', title: '', text: '' }])}>
+                Add idea
+              </button>
+            </>
+          ),
         },
       ]
     : [

@@ -13,7 +13,7 @@
 :root {
   /* Page colors (each one matches a turtle) */
   --color-webdev: #35523F;
-  --color-graphic: #604439;
+  --color-graphic: #3F4A56;
   --color-fineart: #1E2A47;
   --color-testimonials: #FFC59A;
   --color-users: #C9D8B6;
@@ -81,7 +81,7 @@ select {
 /* ---------- 3. Page themes ----------
    Each page sets data-theme on <body>. The html rules
    paint the layer behind it so no dark edge shows. */
-/* Web Development (forest) and Graphic Design (mocha brown) are dark enough for the cream text */
+/* Web Development (forest) and Graphic Design (slate) are dark enough for the cream text */
 body[data-theme='webdev'] {
   background: var(--color-webdev);
   color: var(--color-home-text);
@@ -806,7 +806,7 @@ body[data-theme='projectpage']:not([data-theme='home']) {
   background-blend-mode: normal;
 }
 
-/* Graphic Design uses soft waves, between the dim and full ones, so cream text stays readable on the mocha */
+/* Graphic Design uses soft waves, between the dim and full ones, so cream text stays readable on the slate */
 body[data-theme='graphicart']:not([data-theme='home']) {
   background-image: url('../assets/white-wave-soft.png');
 }

@@ -33,8 +33,8 @@ export const DFTD_DEFAULTS = {
     ['Inventory and shipping', 'Tracked stock and got orders out the door.'],
     ['Customer care', 'Handled customer messages and questions.'],
   ],
-  marketingIntro: 'We promoted the shop on TikTok, Instagram, Facebook and YouTube.',
-  channels: { tiktok: [], instagram: [], facebook: [], youtube: [] },
+  marketingIntro: 'We promoted the shop on TikTok, Instagram, Facebook and YouTube. Here are a few of our videos.',
+  videos: [],
   market: {
     intro: 'We bought a booth at a maker market, set up our tent and sold face to face.',
     photo: noPicture,
@@ -42,10 +42,3 @@ export const DFTD_DEFAULTS = {
     screenshots: [],
   },
 };
-
-export const CHANNELS = [
-  ['tiktok', 'TikTok'],
-  ['instagram', 'Instagram'],
-  ['facebook', 'Facebook'],
-  ['youtube', 'YouTube'],
-];

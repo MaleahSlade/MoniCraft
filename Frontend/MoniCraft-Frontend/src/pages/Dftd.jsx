@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import DftdEditor from '../components/graphic/DftdEditor';
 import { isVideo, Video } from '../components/graphic/Media';
-import { CHANNELS } from '../constants/dftdContent';
 import useDftd from '../hooks/useDftd';
 import { useAuth } from '../context/AuthContext';
 import { useSections } from '../context/SectionsContext';
@@ -107,38 +106,68 @@ function Steps({ steps, owner }) {
   );
 }
 
-function Marketing({ intro, channels, owner }) {
-  // Visitors only get buttons for the platforms that have something to show
-  const shown = CHANNELS.filter(([key]) => owner || channels[key]?.some((item) => item.url));
-  const [picked, setPicked] = useState('');
-  const current = shown.find(([key]) => key === picked) ?? shown[0];
-  const items = current ? channels[current[0]].filter((item) => item.url) : [];
+// The platform a video link points to, used when none is typed in
+function platformOf(url) {
+  if (/tiktok\.com/i.test(url)) return 'TikTok';
+  if (/youtu\.?be/i.test(url)) return 'YouTube';
+  return '';
+}
 
+function Marketing({ intro, videos, owner }) {
+  const shown = videos.filter((video) => video.url);
   return (
     <section className="dftd-dark">
       <h2>Getting the word out</h2>
       <p>{intro}</p>
-      {current && (
-        <>
-          <div className="pcapp-chips">
-            {shown.map(([key, name]) => (
-              <button type="button" key={key} aria-pressed={key === current[0]} onClick={() => setPicked(key)}>
-                {name}
-              </button>
-            ))}
-          </div>
-          {items.length ? (
-            <div className="dftd-media">
-              {items.map((item, i) => (
-                <Item key={`${item.url} ${i}`} url={item.url} alt={item.alt || `${current[1]} post ${i + 1}`} />
-              ))}
-            </div>
-          ) : (
-            <Slot owner={owner}>{current[1]} videos or pictures</Slot>
-          )}
-        </>
+      {shown.length ? (
+        <div className="dftd-videos">
+          {shown.map((video, i) => {
+            const platform = video.platform || platformOf(video.url);
+            return (
+              <figure key={`${video.url} ${i}`}>
+                <Item url={video.url} alt={video.alt || video.caption || `Video ${i + 1}`} />
+                {(platform || video.caption) && (
+                  <figcaption>
+                    {platform && <strong>{platform}</strong>}
+                    {video.caption}
+                  </figcaption>
+                )}
+              </figure>
+            );
+          })}
+        </div>
+      ) : (
+        <Slot owner={owner}>your videos</Slot>
       )}
     </section>
+  );
+}
+
+// Screenshots of real reviews. A review typed in without one shows as a card of words
+function Reviews({ reviews }) {
+  return (
+    <div className="dftd-reviews">
+      {reviews.map((review, i) => {
+        const stars = Math.min(5, Math.max(0, parseInt(review.stars, 10) || 0));
+        return (
+          <figure key={i}>
+            {review.image ? (
+              <img src={review.image} alt={review.quote || `Customer review ${i + 1}`} loading="lazy" />
+            ) : (
+              <>
+                {stars > 0 && (
+                  <div className="dftd-review-stars" role="img" aria-label={`${stars} out of 5 stars`}>
+                    {'★'.repeat(stars)}
+                  </div>
+                )}
+                <blockquote>{review.quote}</blockquote>
+                {review.name && <figcaption>{review.name}</figcaption>}
+              </>
+            )}
+          </figure>
+        );
+      })}
+    </div>
   );
 }
 
@@ -190,7 +219,7 @@ export default function Dftd() {
   }
 
   const { stats, market } = page;
-  const reviews = page.reviews.filter((r) => r.quote);
+  const reviews = page.reviews.filter((r) => r.image || r.quote);
   const designs = page.designs.filter((d) => d.url);
   const screenshots = market.screenshots.filter((s) => s.url);
   const countryNames = stats.countryNames.trim();
@@ -248,25 +277,11 @@ export default function Dftd() {
           {reviews.length > 0 ? (
             <>
               <h3>In our customers' words</h3>
-              <div className="dftd-reviews">
-                {reviews.map((review, i) => {
-                  const stars = Math.min(5, Math.max(0, parseInt(review.stars, 10) || 0));
-                  return (
-                    <figure className="case-part" key={i}>
-                      {stars > 0 && (
-                        <div className="dftd-review-stars" role="img" aria-label={`${stars} out of 5 stars`}>
-                          {'★'.repeat(stars)}
-                        </div>
-                      )}
-                      <blockquote>{review.quote}</blockquote>
-                      {review.name && <figcaption>{review.name}</figcaption>}
-                    </figure>
-                  );
-                })}
-              </div>
+              <p>Real reviews from our Etsy shop.</p>
+              <Reviews reviews={reviews} />
             </>
           ) : (
-            <Slot owner={owner}>real reviews from Etsy</Slot>
+            <Slot owner={owner}>screenshots of real reviews</Slot>
           )}
         </section>
 
@@ -300,7 +315,7 @@ export default function Dftd() {
           </ul>
         </section>
 
-        <Marketing intro={page.marketingIntro} channels={page.channels} owner={owner} />
+        <Marketing intro={page.marketingIntro} videos={page.videos} owner={owner} />
 
         <section className="dftd-market">
           <span className="pcapp-eyebrow">In person</span>

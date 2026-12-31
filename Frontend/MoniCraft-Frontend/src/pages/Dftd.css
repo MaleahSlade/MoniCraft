@@ -13,7 +13,10 @@
 .dftd-reach > svg { flex: 1 1 280px; width: 100%; max-width: 420px; height: auto; }
 .dftd-reach p strong { font-size: 40px; }
 
-.dftd-reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); align-items: start; gap: 1rem; }
+.dftd-reviews { columns: 3 240px; column-gap: 1.125rem; padding: 0.25rem; }
+.case .dftd-reviews figure { break-inside: avoid; box-sizing: border-box; margin: 0 0 1.125rem; padding: 0.625rem; background: #fff; border: 1px solid #e3dcc8; border-radius: 0.875rem; box-shadow: 0 4px 12px rgba(27, 30, 36, 0.14); transform: rotate(-1deg); }
+.case .dftd-reviews figure:nth-child(even) { transform: rotate(1deg); }
+.case .dftd-reviews img { display: block; width: 100%; height: auto; border-radius: 0.5rem; }
 .case .dftd-reviews blockquote { margin: 0 0 0.5rem; font-size: 19px; font-style: normal; }
 .dftd-review-stars { color: #8a5a00; letter-spacing: 3px; }
 
@@ -26,8 +29,12 @@
 .project-page .dftd .dftd-dark h2 { margin-top: 0; color: var(--color-home-text); }
 .pcapp.dftd .dftd-dark button[aria-pressed] { border-radius: 999px; border-color: var(--color-home-text); background: transparent; color: var(--color-home-text); }
 .pcapp.dftd .dftd-dark button[aria-pressed='true'] { background: var(--color-home-text); color: var(--color-dark-gray); }
-/* TikTok's player needs about this much width to show its controls */
-.dftd-media { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); align-items: start; gap: 1rem; }
+/* Four across on a wide screen, two on a phone */
+.dftd-videos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.case .dftd-videos figure { width: min(215px, calc(50% - 0.5rem)); margin: 0; }
+.case .dftd-videos figcaption { margin-top: 0.5rem; font-size: 15px; line-height: 1.4; color: var(--color-home-text); overflow-wrap: anywhere; }
+.dftd-videos figcaption strong { display: block; color: #ffd66b; }
+.dftd-videos img { display: block; width: 100%; border-radius: 0.75rem; }
 
 .dftd-video iframe, .dftd-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 0.75rem; background: #000; }
 .dftd-tall iframe, .dftd-tall video { aspect-ratio: 9 / 16; }

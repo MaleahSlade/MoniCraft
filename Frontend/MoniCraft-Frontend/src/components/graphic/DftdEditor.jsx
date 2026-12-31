@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { saveDftd } from '../../api/dftdApi';
-import { CHANNELS } from '../../constants/dftdContent';
+import dftdUpgrade from '../../utils/dftdUpgrade';
 import setAt from '../../utils/setAt';
 import { List, Picture, Text } from './PcappEditor';
 import './PcappEditor.css';
@@ -72,7 +72,13 @@ export default function DftdEditor({ content, onSaved, onCancel }) {
     }
     setSaving(true);
     try {
-      onSaved(await saveDftd(page));
+      const saved = await saveDftd(page);
+      // A server that has not been updated would quietly drop the videos
+      if (!Array.isArray(saved.videos)) {
+        setError('The server has not updated yet. Restart or redeploy it, then save again.');
+        return;
+      }
+      onSaved(dftdUpgrade(saved));
     } catch (err) {
       setError(
         err.response?.status === 404
@@ -94,7 +100,7 @@ export default function DftdEditor({ content, onSaved, onCancel }) {
     ['steps', 'Keyword to mailbox', page.steps.length],
     ['designs', 'The designs', page.designs.length],
     ['jobs', 'What I handled', page.handled.length],
-    ['marketing', 'Getting the word out', CHANNELS.reduce((sum, [key]) => sum + page.channels[key].length, 0)],
+    ['marketing', 'Getting the word out', page.videos.length],
     ['market', 'Market day', page.market.screenshots.length],
   ];
   const panel = (id, children) => (
@@ -162,13 +168,18 @@ export default function DftdEditor({ content, onSaved, onCancel }) {
             {text('Names of the countries', ['stats', 'countryNames'])}
           </>)}
           {panel('reviews', <>
-            <p>Use real reviews, word for word. A first name or initial is enough.</p>
-            <List name="Review" items={page.reviews} blank={{ quote: '', name: '', stars: '5' }} onChange={set('reviews')}>
+            <p>Add a screenshot of each review. Hide customer names, profile photos and order details first.</p>
+            <List cards name="Review" items={page.reviews} blank={{ image: '', quote: '', name: '', stars: '5' }} onChange={set('reviews')}>
               {(_, i) => (
                 <>
-                  {text('Review', ['reviews', i, 'quote'], { long: true })}
-                  {text('Who and when', ['reviews', i, 'name'], { hint: 'J., May 2024' })}
-                  {text('Stars (1 to 5)', ['reviews', i, 'stars'], { type: 'number' })}
+                  <Picture label="Screenshot" value={page.reviews[i].image ?? ''} onChange={set('reviews', i, 'image')} />
+                  {text('The words in the review (for screen readers)', ['reviews', i, 'quote'], { long: true })}
+                  {!page.reviews[i].image && (
+                    <>
+                      {text('Who and when', ['reviews', i, 'name'], { hint: 'J., May 2024' })}
+                      {text('Stars (1 to 5)', ['reviews', i, 'stars'], { type: 'number' })}
+                    </>
+                  )}
                 </>
               )}
             </List>
@@ -192,13 +203,17 @@ export default function DftdEditor({ content, onSaved, onCancel }) {
           {panel('jobs', pairs('Job', ['handled'], 'Heading', 'Text', { long: true }))}
           {panel('marketing', <>
             {text('Line under the heading', ['marketingIntro'], { long: true })}
-            <p>For TikTok, paste the full video link: the one with /video/ and a long number in it.</p>
-            {CHANNELS.map(([key, name]) => (
-              <div key={key}>
-                <h3>{name}</h3>
-                {gallery(`${name} item`, ['channels', key])}
-              </div>
-            ))}
+            <p>Up to four videos. For TikTok, paste the full video link: the one with /video/ and a long number in it.</p>
+            <List cards name="Video" items={page.videos} max={4} blank={{ url: '', alt: '', platform: '', caption: '' }} onChange={set('videos')}>
+              {(_, i) => (
+                <>
+                  <Picture label="Video" value={page.videos[i].url} onChange={set('videos', i, 'url')} video />
+                  {text('Short line under it', ['videos', i, 'caption'])}
+                  {text('Platform', ['videos', i, 'platform'], { hint: 'Filled in for TikTok and YouTube' })}
+                  {text('Description (for screen readers)', ['videos', i, 'alt'])}
+                </>
+              )}
+            </List>
           </>)}
           {panel('market', <>
             {text('Introduction', ['market', 'intro'], { long: true })}

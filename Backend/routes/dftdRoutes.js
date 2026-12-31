@@ -14,13 +14,13 @@ const SHAPE = {
   facts: [['s']],
   mainImage: picture,
   stats: { sales: 's', rating: 's', reviews: 's', cities: 's', countries: 's', countryNames: 's' },
-  reviews: [{ quote: 's', name: 's', stars: 's' }],
+  reviews: [{ image: 's', quote: 's', name: 's', stars: 's' }],
   steps: [{ name: 's', text: 's', image: 's', alt: 's' }],
   designsIntro: 's',
   designs: [picture],
   handled: [['s']],
   marketingIntro: 's',
-  channels: { tiktok: [picture], instagram: [picture], facebook: [picture], youtube: [picture] },
+  videos: [{ url: 's', alt: 's', platform: 's', caption: 's' }],
   market: { intro: 's', photo: picture, details: 's', screenshots: [picture] },
 };
 

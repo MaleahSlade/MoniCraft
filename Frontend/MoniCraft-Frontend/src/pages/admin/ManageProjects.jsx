@@ -10,6 +10,9 @@ import {
 import { PCAPP_PATH } from '../../constants/pcappContent';
 import usePcapp from '../../hooks/usePcapp';
 import pcappPicture from '../../utils/pcappPicture';
+import { DFTD_PATH } from '../../constants/dftdContent';
+import useDftd from '../../hooks/useDftd';
+import dftdPicture from '../../utils/dftdPicture';
 
 // The PCAPP project has its own page and editor, so it is listed here without Delete
 function PcappRow() {
@@ -26,6 +29,25 @@ function PcappRow() {
       </div>
       <Link to={PCAPP_PATH} className="btn">View page</Link>
       <Link to={PCAPP_PATH} state={{ edit: true }} className="btn">Edit</Link>
+    </li>
+  );
+}
+
+// Designs From the Desk has its own page and editor too
+function DftdRow() {
+  const { content, loading } = useDftd();
+  if (loading) return null;
+  const image = dftdPicture(content);
+
+  return (
+    <li>
+      {image ? <img src={image} alt="" width="80" /> : <span style={{ width: 80 }} aria-hidden="true" />}
+      <div>
+        <strong>{content.title}</strong>
+        <span>Graphic Design{content.published ? '' : ' (hidden from visitors)'}</span>
+      </div>
+      <Link to={DFTD_PATH} className="btn">View page</Link>
+      <Link to={DFTD_PATH} state={{ edit: true }} className="btn">Edit</Link>
     </li>
   );
 }
@@ -111,6 +133,7 @@ export default function ManageProjects() {
       {loading && <p>Loading...</p>}
       <ul className="project-admin-list">
         <PcappRow />
+        <DftdRow />
         {projects.map((p) => (
             <li key={p._id}>
               <img src={p.projectThumbnail} alt="" width="80" />

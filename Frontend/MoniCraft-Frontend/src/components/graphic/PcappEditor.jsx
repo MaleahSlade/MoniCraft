@@ -1,16 +1,10 @@
 import { useEffect, useState } from 'react';
 import { savePcapp } from '../../api/pcappApi';
 import { isVideo } from './Media';
+import setAt from '../../utils/setAt';
 import './PcappEditor.css';
 
-// A copy of the page with one value changed, for example at ['campaign', 'goal']
-function setAt(target, [key, ...rest], value) {
-  const copy = Array.isArray(target) ? [...target] : { ...target };
-  copy[key] = rest.length ? setAt(copy[key], rest, value) : value;
-  return copy;
-}
-
-function Text({ label, value, onChange, long, type = 'text', hint }) {
+export function Text({ label, value, onChange, long, type = 'text', hint }) {
   return (
     <label>
       {label}
@@ -39,7 +33,7 @@ export function Preview({ value, video }) {
 }
 
 // A link to a picture, with a preview. With video, a video link is fine too
-function Picture({ label, value, onChange, video }) {
+export function Picture({ label, value, onChange, video }) {
   return (
     <div className="pcapp-picture">
       {value && <Preview value={value} video={video} />}
@@ -54,7 +48,7 @@ function Picture({ label, value, onChange, video }) {
 // Items that can be added, removed and reordered. With cards, they sit side by side.
 // max is the most that can be added
 // adder replaces the usual Add button and goes above the items
-function List({ name, items, blank, onChange, cards, adder, max = Infinity, children }) {
+export function List({ name, items, blank, onChange, cards, adder, max = Infinity, children }) {
   // Each row keeps its own key, so what it shows moves with it
   const [keys, setKeys] = useState(() => items.map(() => crypto.randomUUID()));
 

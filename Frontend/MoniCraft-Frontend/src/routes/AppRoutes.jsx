@@ -9,6 +9,7 @@ import GraphicArt from '../pages/GraphicArt';
 import FineArt from '../pages/FineArt';
 import ProjectPage from '../pages/ProjectPage';
 import Pcapp from '../pages/Pcapp';
+import Dftd from '../pages/Dftd';
 import Newsletter from '../pages/Newsletter';
 import Login from '../pages/Login';
 import ForgotPassword from '../pages/ForgotPassword';
@@ -28,6 +29,7 @@ export default function AppRoutes() {
         <Route path="/web-development" element={<WebDev />} />
         <Route path="/graphic-design" element={<GraphicArt />} />
         <Route path="/graphic-design/pcapp" element={<Pcapp />} />
+        <Route path="/graphic-design/designs-from-the-desk" element={<Dftd />} />
         <Route path="/fine-art" element={<FineArt />} />
         <Route path="/projects/:id" element={<ProjectPage />} />
         <Route path="/newsletter/ms447" element={<Newsletter />} />

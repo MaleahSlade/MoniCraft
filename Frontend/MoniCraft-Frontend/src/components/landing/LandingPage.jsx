@@ -59,6 +59,12 @@ function Card({ item }) {
       <Link to={item.to} className="landing-link">
         Visit project →
       </Link>
+      {item.editTo && (
+        <Link to={item.editTo} state={{ edit: true }} className="landing-link">
+          Edit project and pictures
+        </Link>
+      )}
+      {item.note && <p>{item.note}</p>}
     </article>
   );
 }

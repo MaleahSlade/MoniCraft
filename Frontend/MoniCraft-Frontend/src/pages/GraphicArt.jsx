@@ -1,5 +1,8 @@
 import useProjects from '../hooks/useProjects';
 import usePcapp from '../hooks/usePcapp';
+import useDftd from '../hooks/useDftd';
+import { DFTD_PATH } from '../constants/dftdContent';
+import dftdPicture from '../utils/dftdPicture';
 import LandingPage from '../components/landing/LandingPage';
 import { useAuth } from '../context/AuthContext';
 import { PCAPP_PATH } from '../constants/pcappContent';
@@ -9,6 +12,7 @@ import { splitTagLine } from '../utils/tagLine';
 export default function GraphicArt() {
   const { projects, setProjects, loading, error } = useProjects('graphicart');
   const { content: pcapp, loading: pcappLoading } = usePcapp();
+  const { content: dftd, loading: dftdLoading } = useDftd();
   const { isOwner } = useAuth();
 
   // The PCAPP project has its own page and editor, and is always the featured one
@@ -20,6 +24,18 @@ export default function GraphicArt() {
     image: pcappPicture(pcapp),
     results: pcapp.campaign.results.filter(([value]) => value).slice(0, 3),
     editTo: isOwner ? PCAPP_PATH : null,
+  };
+
+  // Designs From the Desk also has its own page. Visitors see it once the owner turns it on
+  const shop = {
+    key: 'dftd',
+    to: DFTD_PATH,
+    title: dftd.title,
+    text: dftd.summary,
+    image: dftdPicture(dftd),
+    tags: ['Sticker design', 'Project management', 'Marketing'],
+    editTo: isOwner ? DFTD_PATH : null,
+    note: isOwner && !dftd.published ? 'Only you can see this until you turn it on.' : '',
   };
 
   const cards = projects.map((project) => {
@@ -41,8 +57,8 @@ export default function GraphicArt() {
       linkText="See the case study"
       aboutTitle="How I design"
       aboutLink={{ to: '/fine-art', text: 'See my studio practice' }}
-      items={[featured, ...cards]}
-      loading={loading || pcappLoading}
+      items={[featured, ...(dftd.published || isOwner ? [shop] : []), ...cards]}
+      loading={loading || pcappLoading || dftdLoading}
       error={error}
       projects={projects}
       onReordered={setProjects}

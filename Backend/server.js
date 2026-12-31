@@ -12,6 +12,7 @@ import aboutRoutes from './routes/aboutRoutes.js';
 import artRoutes from './routes/artRoutes.js';
 import newsletterRoutes from './routes/newsletterRoutes.js';
 import pcappRoutes from './routes/pcappRoutes.js';
+import dftdRoutes from './routes/dftdRoutes.js';
 import cors from 'cors'; 
 
 const app = express();
@@ -31,6 +32,7 @@ app.use(cors(allowedOrigins.length ? { origin: allowedOrigins } : {}));
 app.use('/api/newsletter', express.json({ limit: '1mb' }), newsletterRoutes);
 app.use(express.json());
 app.use('/api/pcapp', pcappRoutes);
+app.use('/api/dftd', dftdRoutes);
 app.use('/api/testimonials', testimonialRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/sections', sectionRoutes);

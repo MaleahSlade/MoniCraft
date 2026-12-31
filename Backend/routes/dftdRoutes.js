@@ -32,7 +32,7 @@ const handleError = (res, err) => {
 router.get('/', async (req, res) => {
   try {
     const page = await DftdPage.findOne();
-    res.json({ content: page?.content ?? null });
+    res.json({ content: page?.content ?? null, position: page?.position ?? 0 });
   } catch (err) {
     handleError(res, err);
   }
@@ -47,6 +47,20 @@ router.put('/', authMiddleware, requireOwner, async (req, res) => {
     const content = fit(req.body.content, SHAPE);
     await DftdPage.findOneAndUpdate({}, { content }, { upsert: true });
     res.json({ content });
+  } catch (err) {
+    handleError(res, err);
+  }
+});
+
+// PUT /api/dftd/position : Site Owner only. Saved apart from the content, so neither overwrites the other
+router.put('/position', authMiddleware, requireOwner, async (req, res) => {
+  try {
+    const { position } = req.body ?? {};
+    if (!Number.isInteger(position) || position < 0) {
+      return res.status(400).json({ message: 'A position is required.' });
+    }
+    await DftdPage.updateOne({}, { position }, { upsert: true });
+    res.json({ position });
   } catch (err) {
     handleError(res, err);
   }

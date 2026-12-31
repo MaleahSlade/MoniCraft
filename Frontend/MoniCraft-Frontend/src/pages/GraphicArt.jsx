@@ -2,6 +2,8 @@ import useProjects from '../hooks/useProjects';
 import usePcapp from '../hooks/usePcapp';
 import useDftd from '../hooks/useDftd';
 import { DFTD_PATH } from '../constants/dftdContent';
+import { saveDftdPosition } from '../api/dftdApi';
+import { saveProjectOrder } from '../api/projectsApi';
 import dftdPicture from '../utils/dftdPicture';
 import LandingPage from '../components/landing/LandingPage';
 import { useAuth } from '../context/AuthContext';
@@ -12,7 +14,7 @@ import { splitTagLine } from '../utils/tagLine';
 export default function GraphicArt() {
   const { projects, setProjects, loading, error } = useProjects('graphicart');
   const { content: pcapp, loading: pcappLoading } = usePcapp();
-  const { content: dftd, loading: dftdLoading } = useDftd();
+  const { content: dftd, position, setPosition, loading: dftdLoading, failed: dftdFailed } = useDftd();
   const { isOwner } = useAuth();
 
   // The PCAPP project has its own page and editor, and is always the featured one
@@ -49,6 +51,25 @@ export default function GraphicArt() {
     };
   });
 
+  // Everything under More work can be reordered, Designs From the Desk included
+  const at = Math.min(position, cards.length);
+  const more = [...cards.slice(0, at), shop, ...cards.slice(at)];
+
+  const shopRow = { _id: shop.key, projectTitle: shop.title, projectThumbnail: shop.image };
+  const reorderable = [...projects.slice(0, at), shopRow, ...projects.slice(at)];
+
+  const saveOrder = async (ids) => {
+    await saveDftdPosition(ids.indexOf(shop.key));
+    await saveProjectOrder(ids.filter((id) => id !== shop.key));
+  };
+
+  const reordered = (list) => {
+    setPosition(list.findIndex((p) => p._id === shop.key));
+    setProjects(list.filter((p) => p._id !== shop.key));
+  };
+
+  const busy = loading || pcappLoading || dftdLoading;
+
   return (
     <LandingPage
       section="graphicart"
@@ -56,11 +77,13 @@ export default function GraphicArt() {
       linkText="See the case study"
       aboutTitle="How I design"
       aboutLink={{ to: '/fine-art', text: 'See my studio practice' }}
-      items={[featured, shop, ...cards]}
-      loading={loading || pcappLoading || dftdLoading}
+      items={[featured, ...more]}
+      loading={busy}
       error={error}
-      projects={projects}
-      onReordered={setProjects}
+      // Nothing to reorder until the saved positions have arrived
+      projects={busy || error || dftdFailed ? [] : reorderable}
+      onReordered={reordered}
+      saveOrder={saveOrder}
     />
   );
 }

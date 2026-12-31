@@ -73,7 +73,7 @@ function Card({ item }) {
 // section: whose saved heading, description and theme to use
 // items: what to show, the featured one first
 export default function LandingPage({
-  section, featuredLabel, linkText, aboutTitle, aboutLink, items, loading, error, projects, onReordered,
+  section, featuredLabel, linkText, aboutTitle, aboutLink, items, loading, error, projects, onReordered, saveOrder,
 }) {
   const { loading: textLoading, getDescription } = useSections();
   const { about, groups } = splitDescription(getDescription(section));
@@ -90,7 +90,7 @@ export default function LandingPage({
     <section className={`landing landing-${section}`}>
       <PageHeader section={section} />
 
-      <ReorderProjects projects={projects} onSaved={onReordered} />
+      <ReorderProjects projects={projects} onSaved={onReordered} save={saveOrder} />
 
       {error && <p role="alert" className="form-error">{error}</p>}
       {loading && <p>Loading projects...</p>}

@@ -6,6 +6,7 @@ import dftdUpgrade from '../utils/dftdUpgrade';
 // The saved Designs From the Desk page, or the starting text if it has never been saved
 export default function useDftd() {
   const [content, setContent] = useState(DFTD_DEFAULTS);
+  const [position, setPosition] = useState(0);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
 
@@ -14,7 +15,9 @@ export default function useDftd() {
 
     getDftd()
       .then((saved) => {
-        if (!ignore && saved) setContent(dftdUpgrade(saved));
+        if (ignore) return;
+        setPosition(saved.position ?? 0);
+        if (saved.content) setContent(dftdUpgrade(saved.content));
       })
       .catch(() => {
         if (!ignore) setFailed(true);
@@ -28,5 +31,5 @@ export default function useDftd() {
     };
   }, []);
 
-  return { content, setContent, loading, failed };
+  return { content, setContent, position, setPosition, loading, failed };
 }

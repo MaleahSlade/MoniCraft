@@ -1,12 +1,12 @@
 /* Designs From the Desk page. Shared pieces come from CaseStudy.css and Pcapp.css */
 .dftd-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.75rem; margin-bottom: 1.75rem; }
-.dftd-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 250px; aspect-ratio: 1; box-sizing: border-box; border: 10px solid #fff; border-radius: 50%; background: var(--color-graphic); color: var(--color-home-text); box-shadow: 0 6px 18px rgba(27, 30, 36, 0.25); transform: rotate(-5deg); font-size: 20px; font-weight: 700; }
+.dftd-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 250px; aspect-ratio: 1; box-sizing: border-box; border: 10px solid #fff; border-radius: 50%; background: #9ce88d; color: var(--color-dark-gray); box-shadow: 0 6px 18px rgba(27, 30, 36, 0.25); transform: rotate(-5deg); font-size: 20px; font-weight: 700; }
 .dftd-badge strong { font-size: 68px; line-height: 1; }
 .dftd-badge small { font-size: 16px; font-weight: 400; }
-.dftd-badge-dark { background: var(--color-dark-gray); transform: rotate(4deg); }
-.dftd-badge-gold { background: #ffd66b; color: var(--color-dark-gray); transform: rotate(-3deg); }
-.dftd-stars { position: relative; font-size: 26px; font-weight: 400; letter-spacing: 3px; color: #8a8070; line-height: 1.3; }
-.dftd-stars > span { position: absolute; top: 0; left: 0; overflow: hidden; white-space: nowrap; color: #ffd66b; }
+.dftd-badge-dark { background: #ffde59; transform: rotate(4deg); }
+.dftd-badge-gold { background: #ff5757; transform: rotate(-3deg); }
+.dftd-stars { position: relative; font-size: 26px; font-weight: 400; letter-spacing: 3px; color: rgba(27, 30, 36, 0.25); line-height: 1.3; }
+.dftd-stars > span { position: absolute; top: 0; left: 0; overflow: hidden; white-space: nowrap; color: var(--color-dark-gray); }
 
 .case .dftd-reach { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; margin-bottom: 1.5rem; padding: 1.75rem; }
 .dftd-reach > div { flex: 1 1 280px; }

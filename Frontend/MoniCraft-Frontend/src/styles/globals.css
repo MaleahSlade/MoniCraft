@@ -13,7 +13,7 @@
 :root {
   /* Page colors (each one matches a turtle) */
   --color-webdev: #35523F;
-  --color-graphic: #8F3F2B;
+  --color-graphic: #63473B;
   --color-fineart: #1E2A47;
   --color-testimonials: #FFC59A;
   --color-users: #C9D8B6;
@@ -81,7 +81,7 @@ select {
 /* ---------- 3. Page themes ----------
    Each page sets data-theme on <body>. The html rules
    paint the layer behind it so no dark edge shows. */
-/* Web Development (forest) and Graphic Design (brownstone brick) are dark enough for the cream text */
+/* Web Development (forest) and Graphic Design (mocha brown) are dark enough for the cream text */
 body[data-theme='webdev'] {
   background: var(--color-webdev);
   color: var(--color-home-text);
@@ -804,6 +804,11 @@ body[data-theme='projectpage']:not([data-theme='home']) {
   background-size: auto;
   background-repeat: repeat;
   background-blend-mode: normal;
+}
+
+/* Graphic Design uses the dimmer waves, so the texture stays soft on the mocha */
+body[data-theme='graphicart']:not([data-theme='home']) {
+  background-image: url('../assets/white-wave-dim.png');
 }
 
 /* Manage Users and Manage Projects: the same faint wave texture as the Home page, laid on normally */

@@ -120,6 +120,21 @@
   text-underline-offset: 4px;
 }
 
+/* Graphic Design is a light page: the banner stays dark, so its heading stays cream,
+   and the lines and buttons outside it turn dark */
+.landing-graphicart .landing-featured h2 {
+  color: var(--color-home-text);
+}
+
+.landing-graphicart .page-about {
+  border-top-color: var(--color-dark-gray);
+}
+
+.landing-graphicart .page-about .page-button {
+  background: var(--color-dark-gray);
+  color: var(--color-home-text);
+}
+
 /* ---------- More work ---------- */
 .landing-more {
   display: flex;

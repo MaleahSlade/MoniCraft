@@ -13,7 +13,7 @@
 :root {
   /* Page colors (each one matches a turtle) */
   --color-webdev: #35523F;
-  --color-graphic: #3F4A56;
+  --color-graphic: #E3E8EE;
   --color-fineart: #1E2A47;
   --color-testimonials: #FFC59A;
   --color-users: #C9D8B6;
@@ -81,7 +81,7 @@ select {
 /* ---------- 3. Page themes ----------
    Each page sets data-theme on <body>. The html rules
    paint the layer behind it so no dark edge shows. */
-/* Web Development (forest) and Graphic Design (slate) are dark enough for the cream text */
+/* Web Development (forest) is dark enough for the cream text. Graphic Design (cloud grey) takes dark text */
 body[data-theme='webdev'] {
   background: var(--color-webdev);
   color: var(--color-home-text);
@@ -89,12 +89,25 @@ body[data-theme='webdev'] {
 
 body[data-theme='graphicart'] {
   background: var(--color-graphic);
+  color: var(--color-dark-gray);
+}
+
+body[data-theme='webdev'] :is(h1, h2, h3) {
   color: var(--color-home-text);
 }
 
-body[data-theme='webdev'] :is(h1, h2, h3),
 body[data-theme='graphicart'] :is(h1, h2, h3) {
+  color: var(--color-dark-gray);
+}
+
+/* The footer is still dark */
+body[data-theme='graphicart'] footer h2 {
   color: var(--color-home-text);
+}
+
+/* The cream outline behind h1 is for dark pages */
+body[data-theme='graphicart'] h1 {
+  -webkit-text-stroke: 0;
 }
 
 html:has(body[data-theme='webdev']) {
@@ -794,21 +807,15 @@ html:has(body[data-theme='home']) {
   background-blend-mode: normal;
 }
 
-/* Web Development, Graphic Design and single project pages texture: small waves laid over the page color.
+/* Web Development and single project pages texture: small waves laid over the page color.
    The body paints the color, so the texture goes on the body, and it is laid on normally
    (multiply would hide it on these dark colors). */
 body[data-theme='webdev']:not([data-theme='home']),
-body[data-theme='graphicart']:not([data-theme='home']),
 body[data-theme='projectpage']:not([data-theme='home']) {
   background-image: url('../assets/white-wave.png');
   background-size: auto;
   background-repeat: repeat;
   background-blend-mode: normal;
-}
-
-/* Graphic Design uses soft waves, between the dim and full ones, so cream text stays readable on the slate */
-body[data-theme='graphicart']:not([data-theme='home']) {
-  background-image: url('../assets/white-wave-soft.png');
 }
 
 /* Manage Users and Manage Projects: the same faint wave texture as the Home page, laid on normally */

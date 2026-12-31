@@ -125,7 +125,9 @@ function Marketing({ intro, videos, owner }) {
             const platform = video.platform || platformOf(video.url);
             return (
               <figure key={`${video.url} ${i}`}>
-                <Item url={video.url} alt={video.alt || video.caption || `Video ${i + 1}`} />
+                <div className="dftd-phone">
+                  <Item url={video.url} alt={video.alt || video.caption || `Video ${i + 1}`} />
+                </div>
                 {(platform || video.caption) && (
                   <figcaption>
                     {platform && <strong>{platform}</strong>}

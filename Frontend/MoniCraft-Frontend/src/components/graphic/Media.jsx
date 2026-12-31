@@ -8,11 +8,15 @@ const tiktokId = (url) =>
 export const isVideo = (url) =>
   Boolean(youtubeId(url)) || Boolean(tiktokId(url)) || /vimeo\.com\/(?:video\/)?\d+|\.(?:mp4|webm|mov|m4v)(?:\?|$)/i.test(url);
 
+// Cloudinary can serve any uploaded video as MP4, which more browsers play, and a still from it
+const cloudinary = (url) => url.match(/^(https:\/\/res\.cloudinary\.com\/.+\/video\/upload\/.+)\.(?:mov|mp4|m4v|webm)$/i)?.[1];
+
 // A YouTube, TikTok, Vimeo or video file link
 export function Video({ url, title }) {
   const youtube = youtubeId(url);
   const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-z0-9]+))?/i);
   const tiktok = tiktokId(url);
+  const file = cloudinary(url);
   const player = youtube
     ? `https://www.youtube-nocookie.com/embed/${youtube}`
     : tiktok
@@ -27,6 +31,13 @@ export function Video({ url, title }) {
       loading="lazy"
     />
   ) : (
-    <video src={url} controls preload="metadata" playsInline aria-label={title} />
+    <video
+      src={file ? `${file}.mp4` : url}
+      poster={file ? `${file}.jpg` : undefined}
+      controls
+      preload="metadata"
+      playsInline
+      aria-label={title}
+    />
   );
 }

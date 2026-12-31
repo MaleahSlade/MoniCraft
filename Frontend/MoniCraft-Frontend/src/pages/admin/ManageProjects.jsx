@@ -44,7 +44,7 @@ function DftdRow() {
       {image ? <img src={image} alt="" width="80" /> : <span style={{ width: 80 }} aria-hidden="true" />}
       <div>
         <strong>{content.title}</strong>
-        <span>Graphic Design{content.published ? '' : ' (hidden from visitors)'}</span>
+        <span>Graphic Design</span>
       </div>
       <Link to={DFTD_PATH} className="btn">View page</Link>
       <Link to={DFTD_PATH} state={{ edit: true }} className="btn">Edit</Link>

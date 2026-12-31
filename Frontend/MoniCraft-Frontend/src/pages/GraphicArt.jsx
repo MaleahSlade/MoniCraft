@@ -26,7 +26,7 @@ export default function GraphicArt() {
     editTo: isOwner ? PCAPP_PATH : null,
   };
 
-  // Designs From the Desk also has its own page. Visitors see it once the owner turns it on
+  // Designs From the Desk also has its own page and editor
   const shop = {
     key: 'dftd',
     to: DFTD_PATH,
@@ -35,7 +35,6 @@ export default function GraphicArt() {
     image: dftdPicture(dftd),
     tags: ['Sticker design', 'Project management', 'Marketing'],
     editTo: isOwner ? DFTD_PATH : null,
-    note: isOwner && !dftd.published ? 'Only you can see this until you turn it on.' : '',
   };
 
   const cards = projects.map((project) => {
@@ -57,7 +56,7 @@ export default function GraphicArt() {
       linkText="See the case study"
       aboutTitle="How I design"
       aboutLink={{ to: '/fine-art', text: 'See my studio practice' }}
-      items={[featured, ...(dftd.published || isOwner ? [shop] : []), ...cards]}
+      items={[featured, shop, ...cards]}
       loading={loading || pcappLoading || dftdLoading}
       error={error}
       projects={projects}

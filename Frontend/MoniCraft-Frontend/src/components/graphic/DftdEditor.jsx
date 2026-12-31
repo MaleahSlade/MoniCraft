@@ -92,7 +92,7 @@ export default function DftdEditor({ content, onSaved, onCancel }) {
 
   // [id, name, how many items it holds]
   const sections = [
-    ['show', 'Visibility and card', page.published ? 'On' : 'Off'],
+    ['show', 'Card picture', ''],
     ['top', 'Top of the page', ''],
     ['facts', 'Business and role', page.facts.length],
     ['stats', 'Etsy numbers', ''],
@@ -143,13 +143,6 @@ export default function DftdEditor({ content, onSaved, onCancel }) {
         <div className="pcapp-panels">
           <p>Add photos and videos as links. Empty ones are not shown to visitors.</p>
           {panel('show', <>
-            <label>
-              Visitors can see this page
-              <select value={page.published ? 'yes' : 'no'} onChange={(e) => set('published')(e.target.value === 'yes')}>
-                <option value="no">No, only me</option>
-                <option value="yes">Yes</option>
-              </select>
-            </label>
             <p>One picture link for the card on the Graphic Design page. Leave empty to use one from inside the project.</p>
             <Picture label="Card picture" value={page.cardImage} onChange={set('cardImage')} />
           </>)}

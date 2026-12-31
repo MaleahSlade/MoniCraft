@@ -4,7 +4,6 @@ const noPicture = { url: '', alt: '' };
 
 // The starting text. Once the page is saved, the saved copy is used instead
 export const DFTD_DEFAULTS = {
-  published: false,
   cardImage: '',
   title: 'Designs From the Desk',
   summary: 'A co-owned sticker shop I helped run for three years, from the first sketch to the package in the mail.',

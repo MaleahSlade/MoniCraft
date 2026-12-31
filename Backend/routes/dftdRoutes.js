@@ -7,7 +7,6 @@ const router = express.Router();
 
 const picture = { url: 's', alt: 's' };
 const SHAPE = {
-  published: 'b',
   cardImage: 's',
   title: 's',
   summary: 's',

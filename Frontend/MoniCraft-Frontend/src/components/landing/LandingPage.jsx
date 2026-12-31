@@ -64,7 +64,6 @@ function Card({ item }) {
           Edit project and pictures
         </Link>
       )}
-      {item.note && <p>{item.note}</p>}
     </article>
   );
 }

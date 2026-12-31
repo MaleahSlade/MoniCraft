@@ -174,15 +174,14 @@ function Reviews({ reviews }) {
 }
 
 export default function Dftd() {
-  const { isOwner: owner, loading: signingIn } = useAuth();
+  const { isOwner: owner } = useAuth();
   const { content: page, setContent, loading, failed } = useDftd();
   // Edit on Manage Projects opens the editor straight away
   const { state } = useLocation();
   const [editing, setEditing] = useState(() => Boolean(state?.edit));
   const { getTitle } = useSections();
-  const visible = page.published || owner;
 
-  usePageTitle(visible ? page.title : 'Page not found');
+  usePageTitle(page.title);
 
   // Same cream background as the other project pages
   useEffect(() => {
@@ -200,9 +199,7 @@ export default function Dftd() {
     </Link>
   );
 
-  // Waits for sign-in too, so the owner does not see "Page not found" first
-  if (loading || signingIn) return <section className="project-page"><p>Loading project...</p></section>;
-  if (!visible) return <section className="project-page"><h1>Page not found</h1>{backLink}</section>;
+  if (loading) return <section className="project-page"><p>Loading project...</p></section>;
 
   if (owner && editing && !failed) {
     return (
@@ -240,7 +237,6 @@ export default function Dftd() {
               Edit page
             </button>
           )}
-          {owner && !failed && !page.published && <p role="status">Visitors cannot see this page yet.</p>}
           {owner && failed && <p role="alert" className="form-error">Could not load your saved page, so editing is off. Try reloading.</p>}
         </header>
 

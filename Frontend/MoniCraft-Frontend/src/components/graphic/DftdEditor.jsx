@@ -164,7 +164,7 @@ export default function DftdEditor({ content, onSaved, onCancel }) {
             {text('Average rating, out of 5', ['stats', 'rating'])}
             {text('Reviews', ['stats', 'reviews'])}
             {text('U.S. cities (one dot each)', ['stats', 'cities'])}
-            {text('Other countries (one gold dot each)', ['stats', 'countries'])}
+            {text('Other countries (one yellow dot each)', ['stats', 'countries'])}
             {text('Names of the countries', ['stats', 'countryNames'])}
           </>)}
           {panel('reviews', <>

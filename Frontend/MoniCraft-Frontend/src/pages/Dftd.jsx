@@ -26,7 +26,7 @@ function Item({ url, alt }) {
   );
 }
 
-// One gold dot for each other country, under one dot for each U.S. city
+// One yellow dot for each other country, under one dot for each U.S. city
 function Dots({ cities, countries }) {
   const towns = Math.min(600, Math.max(0, parseInt(cities, 10) || 0));
   const others = Math.min(13, Math.max(0, parseInt(countries, 10) || 0));
@@ -36,14 +36,14 @@ function Dots({ cities, countries }) {
   return (
     <svg
       role="img"
-      aria-label={`${towns} dots for U.S. cities and ${others} gold dots for other countries`}
+      aria-label={`${towns} dots for U.S. cities and ${others} yellow dots for other countries`}
       viewBox={`0 0 ${columns * 28} ${rows * 28 + 52}`}
     >
       {Array.from({ length: towns }, (_, i) => (
-        <circle key={i} cx={(i % columns) * 28 + 14} cy={Math.floor(i / columns) * 28 + 14} r="9" fill="#604439" />
+        <circle key={i} cx={(i % columns) * 28 + 14} cy={Math.floor(i / columns) * 28 + 14} r="9" fill="#9ce88d" stroke="#1b1e24" strokeWidth="1.5" />
       ))}
       {Array.from({ length: others }, (_, i) => (
-        <circle key={i} cx={(columns - 1 - i) * 28 + 14} cy={rows * 28 + 36} r="11" fill="#e0a100" />
+        <circle key={i} cx={(columns - 1 - i) * 28 + 14} cy={rows * 28 + 36} r="11" fill="#ffde59" stroke="#1b1e24" strokeWidth="1.5" />
       ))}
     </svg>
   );
@@ -269,7 +269,7 @@ export default function Dftd() {
                 {stats.cities && <p><strong>{stats.cities}</strong> cities across the United States</p>}
                 {stats.countries && <p><strong>{stats.countries}</strong> countries outside the U.S.</p>}
                 {countryNames && <p>{countryNames}</p>}
-                <small>Each dot is one U.S. city. The gold dots are the other countries.</small>
+                <small>Each green dot is one U.S. city. The yellow dots are the other countries.</small>
               </div>
               <Dots cities={stats.cities} countries={stats.countries} />
             </div>

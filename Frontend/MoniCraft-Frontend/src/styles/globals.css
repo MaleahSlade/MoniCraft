@@ -81,60 +81,7 @@ select {
 /* ---------- 3. Page themes ----------
    Each page sets data-theme on <body>. The html rules
    paint the layer behind it so no dark edge shows. */
-/* Web Development (forest) is dark enough for the cream text. Graphic Design (cloud grey) takes dark text */
-body[data-theme='webdev'] {
-  background: var(--color-webdev);
-  color: var(--color-home-text);
-}
-
-body[data-theme='graphicart'] {
-  background: var(--color-graphic);
-  color: var(--color-dark-gray);
-}
-
-body[data-theme='webdev'] :is(h1, h2, h3) {
-  color: var(--color-home-text);
-}
-
-body[data-theme='graphicart'] :is(h1, h2, h3) {
-  color: var(--color-dark-gray);
-}
-
-/* The footer is still dark */
-body[data-theme='graphicart'] footer h2 {
-  color: var(--color-home-text);
-}
-
-/* The cream outline behind h1 is for dark pages */
-body[data-theme='graphicart'] h1 {
-  -webkit-text-stroke: 0;
-}
-
-html:has(body[data-theme='webdev']) {
-  background: var(--color-webdev);
-}
-
-html:has(body[data-theme='graphicart']) {
-  background: var(--color-graphic);
-}
-
-body[data-theme='manageusers'] {
-  background: var(--color-users);
-  color: var(--color-ink);
-}
-
-body[data-theme='manageprojects'] {
-  background: var(--color-projects-admin);
-  color: var(--color-ink);
-}
-
-html:has(body[data-theme='manageusers']) {
-  background: var(--color-users);
-}
-
-html:has(body[data-theme='manageprojects']) {
-  background: var(--color-projects-admin);
-}
+/* Web Development, Graphic Design, Studio Practice and the management pages are at the end of this file */
 
 body[data-theme='home'] {
   color: var(--color-home-text);
@@ -807,22 +754,11 @@ html:has(body[data-theme='home']) {
   background-blend-mode: normal;
 }
 
-/* Web Development, Graphic Design and single project pages texture: small waves laid over the page color.
+/* Single project pages texture: small waves laid over the page color.
    The body paints the color, so the texture goes on the body, and it is laid on normally
-   (multiply would hide it on these dark colors). */
-body[data-theme='webdev']:not([data-theme='home']),
-body[data-theme='graphicart']:not([data-theme='home']),
+   (multiply would hide it on dark colors). */
 body[data-theme='projectpage']:not([data-theme='home']) {
   background-image: url('../assets/white-wave.png');
-  background-size: auto;
-  background-repeat: repeat;
-  background-blend-mode: normal;
-}
-
-/* Manage Users and Manage Projects: the same faint wave texture as the Home page, laid on normally */
-body[data-theme='manageusers']:not([data-theme='home']),
-body[data-theme='manageprojects']:not([data-theme='home']) {
-  background-image: url('../assets/home-texture-soft.png');
   background-size: auto;
   background-repeat: repeat;
   background-blend-mode: normal;
@@ -963,17 +899,30 @@ html:has(body[data-theme='home'] .about) {
   margin: 0 0.5rem;
 }
 
-/* Fine Art: the same navy and dim waves as the About Me page (the body is see-through, so the html texture shows) */
-body[data-theme='fineart']:not([data-theme='home']) {
+/* Studio Practice (fineart), Web Development, Graphic Design and the management pages:
+   the same navy and dim waves as the About Me page (the body is see-through, so the html texture shows) */
+body[data-theme='fineart']:not([data-theme='home']),
+body[data-theme='webdev']:not([data-theme='home']),
+body[data-theme='graphicart']:not([data-theme='home']),
+body[data-theme='manageusers']:not([data-theme='home']),
+body[data-theme='manageprojects']:not([data-theme='home']) {
   background: none;
   color: var(--color-home-text);
 }
 
-body[data-theme='fineart'] :is(h1, h2, h3) {
+body[data-theme='fineart'] :is(h1, h2, h3),
+body[data-theme='webdev'] :is(h1, h2, h3),
+body[data-theme='graphicart'] :is(h1, h2, h3),
+body[data-theme='manageusers'] :is(h1, h2, h3),
+body[data-theme='manageprojects'] :is(h1, h2, h3) {
   color: var(--color-home-text);
 }
 
-html:has(body[data-theme='fineart']) {
+html:has(body[data-theme='fineart']),
+html:has(body[data-theme='webdev']),
+html:has(body[data-theme='graphicart']),
+html:has(body[data-theme='manageusers']),
+html:has(body[data-theme='manageprojects']) {
   background-color: var(--color-fineart);
   background-image: url('../assets/white-wave-dim.png');
   background-size: auto;

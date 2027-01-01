@@ -40,7 +40,10 @@ export default function GraphicArt() {
   };
 
   const cards = projects.map((project) => {
-    const { text, tags } = splitTagLine(project.projectDescription, 'what i made');
+    const { text, tags } = splitTagLine(
+      project.projectDescription,
+      project.newsletter ? 'tech stack' : 'what i made'
+    );
     return {
       key: project._id,
       to: `/projects/${project._id}`,

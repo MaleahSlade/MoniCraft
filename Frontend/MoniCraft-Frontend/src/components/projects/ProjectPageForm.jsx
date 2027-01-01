@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import usesCaseStudy from '../../utils/usesCaseStudy';
 import { Preview } from '../graphic/PcappEditor';
 import './ProjectPageForm.css';
 
@@ -69,7 +70,8 @@ export default function ProjectPageForm({ project, startAt = 'top', onSave, onCa
       change: i.change ?? '',
     })),
   }));
-  const isGraphic = project.category === 'graphicart';
+  const isWebdev = usesCaseStudy(project); // case study boxes
+  const isGraphic = !isWebdev;
   const [ideasIntro, setIdeasIntro] = useState(project.nextSteps?.intro ?? '');
   const [ideas, setIdeas] = useState(() =>
     (project.nextSteps?.items ?? []).map((i) => ({ image: i.image ?? '', title: i.title ?? '', text: i.text ?? '' }))
@@ -142,14 +144,12 @@ export default function ProjectPageForm({ project, startAt = 'top', onSave, onCa
       .map(({ image, title, text, link }) => ({ image, title, text, link }))
       .filter((b) => b.image.trim() || b.title.trim() || b.text.trim());
     const iterations = study.iterations.filter((i) => i.feedback.trim() || i.change.trim());
-    const caseStudy = project.category === 'webdev' ? { ...study, iterations } : undefined;
-    const nextSteps = project.category === 'webdev'
+    const caseStudy = isWebdev ? { ...study, iterations } : undefined;
+    const nextSteps = isWebdev
       ? { intro: ideasIntro, items: ideas.filter((i) => i.image.trim() || i.title.trim() || i.text.trim()) }
       : undefined;
     onSave({ ...form, sections, caseStudy, nextSteps, graphic: isGraphic ? graphic : undefined });
   };
-
-  const isWebdev = project.category === 'webdev';
 
   const formBox = (name, label, { rows, ...props } = {}) => {
     const shared = { name, value: form[name], onChange: handleChange, ...props };

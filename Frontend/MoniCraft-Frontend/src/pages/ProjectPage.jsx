@@ -7,6 +7,7 @@ import ProjectPageForm from '../components/projects/ProjectPageForm';
 import CaseStudy from '../components/webdev/CaseStudy';
 import GraphicStudy from '../components/graphic/GraphicStudy';
 import usePageTitle from '../hooks/usePageTitle';
+import usesCaseStudy from '../utils/usesCaseStudy';
 
 // The general project page for each category
 const CATEGORY_PAGES = {
@@ -72,13 +73,13 @@ function ProjectView({ id }) {
     );
   }
 
-  if (project.category === 'webdev') {
+  if (usesCaseStudy(project)) {
     return (
       <CaseStudy
         project={project}
         backLink={
-          <Link className="back-link" to={CATEGORY_PAGES.webdev}>
-            ← Back to {getTitle('webdev')}
+          <Link className="back-link" to={CATEGORY_PAGES[project.category]}>
+            ← Back to {getTitle(project.category)}
           </Link>
         }
         onEdit={isOwner ? setEditing : undefined}

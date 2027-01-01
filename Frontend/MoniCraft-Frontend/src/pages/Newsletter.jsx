@@ -12,7 +12,7 @@ import './Newsletter.css';
 // The live page behind "View Live Project" on the MS 447 newsletter project
 export default function Newsletter() {
   const { isOwner } = useAuth();
-  const { projects } = useProjects('webdev');
+  const { projects } = useProjects() // either category;
   const [managing, setManaging] = useState(false);
   usePageTitle(NEWSLETTER_TITLE);
 
@@ -32,7 +32,7 @@ export default function Newsletter() {
 
   return (
     <section className="project-page newsletter">
-      <Link className="back-link" to={project ? `/projects/${project._id}` : '/web-development'}>
+      <Link className="back-link" to={project ? `/projects/${project._id}` : '/graphic-design'}>
         ← Back to project overview
       </Link>
       <h1>{NEWSLETTER_TITLE}</h1>

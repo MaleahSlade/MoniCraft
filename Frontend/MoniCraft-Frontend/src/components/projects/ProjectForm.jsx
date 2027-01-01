@@ -27,13 +27,13 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel, submitt
 
   const isGraphic = form.category === 'graphicart';
   // The newsletter page is part of this site, so that project needs no link
-  const isNewsletter = !isGraphic && form.newsletter;
+  const isNewsletter = form.newsletter;
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const { detailImages, ...data } = form;
     // Only graphic design cards use the extra images
-    if (isGraphic) data.detailImages = detailImages.filter((url) => url.trim());
+    if (isGraphic && !isNewsletter) data.detailImages = detailImages.filter((url) => url.trim());
     data.newsletter = isNewsletter;
     if (isNewsletter) data.projectUrl = '';
     onSubmit(data);
@@ -67,7 +67,7 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel, submitt
         />
       </label>
 
-      {isGraphic &&
+      {isGraphic && !isNewsletter &&
         form.detailImages.map((url, i) => (
           <label key={i}>
             Image {i + 2} URL (optional, shown on the project page)
@@ -75,16 +75,14 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel, submitt
           </label>
         ))}
 
-      {!isGraphic && (
-        <label className="check-label">
-          <input
-            type="checkbox"
-            checked={form.newsletter}
-            onChange={(e) => setForm({ ...form, newsletter: e.target.checked })}
-          />
-          This is a newsletter (View Live Project opens the newsletter page)
-        </label>
-      )}
+      <label className="check-label">
+        <input
+          type="checkbox"
+          checked={form.newsletter}
+          onChange={(e) => setForm({ ...form, newsletter: e.target.checked })}
+        />
+        This is a newsletter (View Live Project opens the newsletter page)
+      </label>
 
       {!isNewsletter && (
         <label>
